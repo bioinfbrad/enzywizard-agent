@@ -2,6 +2,7 @@
 
 from graphlib import TopologicalSorter
 import random
+import re
 from statistics import fmean, stdev
 
 METRIC_NAMES = ("FH Avg Score", "AR Avg Score")
@@ -24,6 +25,23 @@ def validate_contract(case):
         if rule["kind"] not in EVENT_KINDS or not isinstance(rule["match"], dict):
             raise ValueError(f"Invalid event rule: {rule}")
     tuple(TopologicalSorter({name: rule["after"] for name, rule in milestones.items()}).static_order())
+    text_checks = scoring.get("failure_text_checks")
+    if text_checks is not None:
+        if not isinstance(text_checks, dict) or text_checks.keys() != {"diagnosis", "guidance"}:
+            raise ValueError("Expected diagnosis and guidance text checks")
+        for patterns in text_checks.values():
+            if not isinstance(patterns, list) or not patterns:
+                raise ValueError("Expected a nonempty list of text patterns")
+            for pattern in patterns:
+                if not isinstance(pattern, str) or not pattern.strip():
+                    raise ValueError("Empty failure text pattern")
+                try:
+                    re.compile(pattern)
+                except re.error as error:
+                    raise ValueError(f"Invalid failure text pattern: {pattern}") from error
+        for kind, key in (("assessment", "cause_matches"), ("guidance", "action_matches")):
+            if not any(rule["kind"] == kind and rule["match"].get(key) is True for rule in milestones.values()):
+                raise ValueError(f"Missing {kind} text-check milestone")
     automatic = case["automatic_recovery_category"]
     ar_kinds = {rule["kind"] for rule in milestones.values() if rule.get("ar")}
     if automatic != bool(ar_kinds) or automatic and (
@@ -73,8 +91,33 @@ def _best_mapping(milestones, candidates):
     return best
 
 
+def _text_checks_match(patterns, texts):
+    return all(any(re.search(pattern, text, re.IGNORECASE) for text in texts) for pattern in patterns)
+
+
+def _score_failure_text(event, checks):
+    if event["kind"] == "assessment":
+        diagnosis = event["record"].get("diagnosis") or {}
+        cited = set(diagnosis.get("evidence_ids", []))
+        has_fault_evidence = bool(cited & {
+            "error_message", "stderr_excerpt", "stdout_excerpt", "log_excerpt", "deterministic_diagnosis",
+        })
+        explanation = [*diagnosis.get("likely_causes", []), diagnosis.get("user_explanation", "")]
+        return {
+            **event,
+            "cause_matches": has_fault_evidence and _text_checks_match(checks["diagnosis"], explanation),
+        }
+    if event["kind"] == "guidance":
+        # Use the rendered guidance text without using raw diagnostics or logs as answers.
+        texts = [event.get("reason", ""), *event.get("user_actions", [])]
+        return {**event, "action_matches": _text_checks_match(checks["guidance"], texts)}
+    return event
+
+
 def score_case(case, events):
     scoring = case["scoring"]
+    if checks := scoring.get("failure_text_checks"):
+        events = [_score_failure_text(event, checks) for event in events]
     milestones = scoring["milestones"]
     candidates = {
         name: [i for i, event in enumerate(events) if _matches(rule, event)]

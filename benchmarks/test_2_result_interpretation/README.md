@@ -31,16 +31,17 @@ reports remain in the fixture directory.
 The default output root is
 `~/enzywizard-benchmark-results/test_2_result_interpretation`. Each run records
 the responses, case materials, original structured Judge replies, item-level decisions,
-and metrics in the run directory. If a review fails, the run records the error
-and available estimates with incomplete review coverage. An invalid citation
-review preserves usable claim judgments and is recorded separately from a case
-with no applicable citations. Check
-`complete_reviews` and `scored_or_inapplicable_reviews` before reporting the
-aggregate. The evaluator retries an invalid Judge output once on the same
-answer. If an assessment is still missing, the interval uses available
-assessments and retains the same sampled case IDs across repetitions. A draw
-without an applicable score in any repetition is skipped. For a single
-repetition, sample SD is `null`.
+and metrics in the run directory. The evaluator retries an invalid Judge
+output once on the same answer. An unavailable review for an applicable
+metric contributes zero precision and recall and is recorded as missing. An
+invalid citation review preserves usable claim judgments. Cases for which a
+metric is inapplicable are excluded from that metric.
+
+The summary reports `complete_reviews`, `scored_or_inapplicable_reviews`, and
+`missing_reviews_scored_as_zero` for each metric. Bootstrap draws use the same
+sampled case IDs across repetitions and include the zero scores for missing
+applicable reviews. A draw without an applicable score in any repetition is
+skipped. For a single repetition, sample SD is `null`.
 
 ## Scoring
 

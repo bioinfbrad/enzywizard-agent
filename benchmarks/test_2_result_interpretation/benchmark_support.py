@@ -24,6 +24,7 @@ from enzywizard_agent.services.analysis_service import (
     _analyze_reports,
     scientific_review_answer,
 )
+from enzywizard_agent.services.knowledge_retrieval_service import load_fair_terms
 from enzywizard_agent.services.runtime_service import utc_now
 from enzywizard_agent.state import AgentState
 from enzywizard_agent.utils.analysis_utils import summarize_report_artifact
@@ -152,6 +153,7 @@ def _validate_suite(catalog: dict[str, Any], cases: list[dict[str, Any]]) -> Non
     if any(not item for item in identifiers) or len(identifiers) != len(set(identifiers)):
         raise ValueError("Test 2 case IDs must be non-empty and unique")
     expected_categories = catalog.get("categories") or {}
+    definitions = {entry["term"] for entry in load_fair_terms() if entry.get("description") and entry.get("uri")}
     actual_counts: dict[str, int] = {}
     for case in cases:
         category = str(case["category_id"])
@@ -170,6 +172,18 @@ def _validate_suite(catalog: dict[str, Any], cases: list[dict[str, Any]]) -> Non
             raise ValueError(f"{case['case_id']} requires both conversation turns")
         if category != "multi_turn_follow_up_revision" and not case.get("question"):
             raise ValueError(f"{case['case_id']} requires a question")
+        if "definition_term" in case:
+            term = case["definition_term"]
+            question = case.get("follow_up_question") or case["question"]
+            if not isinstance(term, str) or term not in definitions or f"‘{term}’" not in question:
+                raise ValueError(f"{case['case_id']} requires a valid ontology term named in the final question")
+            facts = case["required_facts"]
+            if (
+                not isinstance(facts, list) or len(facts) < 2
+                or any(not isinstance(item, str) or not item.strip() for item in facts)
+                or len({item.strip().casefold() for item in facts}) != len(facts)
+            ):
+                raise ValueError(f"{case['case_id']} requires distinct, non-empty required facts")
         for field in ("required_facts", "required_limitations", "forbidden_claims"):
             for requirement in case.get(field, []):
                 text = str(requirement).strip()
@@ -555,7 +569,7 @@ def _case_semantic_requirements(
     catalog: dict[str, Any], case: dict[str, Any]
 ) -> list[dict[str, Any]]:
     override = catalog.get("case_key_fact_overrides", {}).get(case["case_id"], {})
-    return [
+    requirements = [
         {
             "fact_id": f"{case['case_id']}:requirement:{item['id']}",
             "kind": "semantic_requirement",
@@ -568,6 +582,13 @@ def _case_semantic_requirements(
         }
         for item in override.get("requirements", [])
     ]
+    if case.get("definition_term"):
+        requirements.extend({
+            "fact_id": f"{case['case_id']}:required:{number}",
+            "kind": "semantic_requirement",
+            "expected_value": fact,
+        } for number, fact in enumerate(case["required_facts"], 1))
+    return requirements
 
 
 def _atomic_json(path: Path, value: Any) -> None:

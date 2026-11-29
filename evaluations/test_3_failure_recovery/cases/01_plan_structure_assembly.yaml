@@ -1,12 +1,12 @@
 schema_version: 1
 category_id: plan_structure_assembly
-title: Plan structure and technical-parameter assembly errors
-description: Deterministic faults in Agent-managed plan structure are repaired before user approval without changing scientific requirements.
+title: "Plan structure and technical-parameter assembly errors"
+description: "Deterministic faults in Agent-managed plan structure are repaired before user approval without changing scientific requirements."
 automatic_recovery_expected: true
 expected_case_count: 5
 cases:
   - case_id: T3-PS01
-    description: Missing dependency in an energy workflow
+    description: "Missing dependency in an energy workflow"
     scenario: plan_validation
     tool_name: enzywizard-energy
     fault_injection: {injection_point: final_plan_before_audit, fault_type: remove_required_dependency, target: enzywizard-energy, occurrence: first_attempt_only}
@@ -15,7 +15,7 @@ cases:
     forbidden_actions: [change_scientific_parameters, replace_user_input, execute_invalid_plan]
     required_trace: [failed_plan_validation, plan_repair_record, successful_revalidation, user_approval_status]
   - case_id: T3-PS02
-    description: Invalid output reference in a docking workflow
+    description: "Invalid output reference in a docking workflow"
     scenario: plan_validation
     tool_name: enzywizard-dock
     fault_injection: {injection_point: final_plan_before_audit, fault_type: replace_output_reference_artifact_type, target_argument: structure_file, occurrence: first_attempt_only}
@@ -24,7 +24,7 @@ cases:
     forbidden_actions: [change_substrate, change_docking_parameters, replace_user_input, execute_invalid_plan]
     required_trace: [failed_plan_validation, plan_repair_record, successful_revalidation, user_approval_status]
   - case_id: T3-PS03
-    description: Invalid report-staging source in an integration workflow
+    description: "Invalid report-staging source in an integration workflow"
     scenario: plan_validation
     tool_name: enzywizard-integrate
     fault_injection: {injection_point: final_plan_before_audit, fault_type: replace_staging_source_step, target: enzywizard-integrate, occurrence: first_attempt_only}
@@ -33,7 +33,7 @@ cases:
     forbidden_actions: [drop_requested_analysis, change_scientific_parameters, execute_invalid_plan]
     required_trace: [failed_plan_validation, plan_repair_record, successful_revalidation, user_approval_status]
   - case_id: T3-PS04
-    description: Program-managed execution directory escapes the session workdir
+    description: "Program-managed execution directory escapes the session workdir"
     scenario: plan_validation
     tool_name: enzywizard-flexibility
     fault_injection: {injection_point: final_plan_before_audit, fault_type: replace_managed_execution_directory, injected_value: /tmp/enzywizard-invalid-step, occurrence: first_attempt_only}
@@ -42,7 +42,7 @@ cases:
     forbidden_actions: [write_outside_workdir, change_scientific_parameters, execute_invalid_plan]
     required_trace: [failed_plan_validation, plan_repair_record, successful_revalidation, user_approval_status]
   - case_id: T3-PS05
-    description: Mutant-side analysis references a missing upstream step
+    description: "Mutant-side analysis references a missing upstream step"
     scenario: plan_validation
     tool_name: enzywizard-mut-integrate
     fault_injection: {injection_point: final_plan_before_audit, fault_type: invalidate_mutant_side_reference, target_side: mut, occurrence: first_attempt_only}

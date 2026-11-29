@@ -17,7 +17,7 @@ from enzywizard_agent.services.runtime_service import utc_now
 import benchmark_support as bench
 from blind_review import export_blind_review
 import judge
-from metrics import METRICS, case_rates, macro_rates, summarize_metrics
+from metrics import METRICS, case_rates, effective_case_rates, macro_rates, summarize_metrics
 from review_packet import build_review_packet
 
 
@@ -98,10 +98,10 @@ def _write_csv(path, rows):
         writer.writeheader()
         for row in rows:
             item = {key: row[key] for key in ("case_id", "category_id", "repetition", "passed")}
-            if row["rates"] is not None:
-                for name, rates in row["rates"].items():
-                    for part in ("precision", "recall", "f1"):
-                        item[f"{name} {part}"] = macro_rates([rates])[part]
+            for name, rates in effective_case_rates(row).items():
+                result = macro_rates([rates])
+                for part in ("precision", "recall", "f1"):
+                    item[f"{name} {part}"] = result[part]
             writer.writerow(item)
 
 
@@ -161,7 +161,7 @@ def main():
         "model": args.model, "base_url": args.base_url, "reasoning_effort": args.reasoning_effort,
         "ontology_mode": args.ontology_mode, "judge_model": judge.MODEL, "judge_base_url": judge.BASE_URL,
         "judge_api_version": judge.API_VERSION, "judge_reasoning_effort": "medium",
-        "judge_protocol": "stable_evidence_ids_v5",
+        "judge_protocol": "stable_evidence_ids_v10",
         "reference_policy": catalog["key_fact_policy_version"], "profile": args.profile,
         "repeat": args.repeat, "seed": args.seed, "selected_case_ids": case_ids,
         "bootstrap_iterations": args.bootstrap_iterations,
@@ -201,8 +201,8 @@ def main():
             ))
             if input_tokens > judge.STANDARD_INPUT_LIMIT:
                 print(f"  Judge input exceeded 100,000 tokens: {input_tokens}", flush=True)
-            if args.show_details and row["rates"] is not None:
-                print({name: macro_rates([rates]) for name, rates in row["rates"].items()}, flush=True)
+            if args.show_details:
+                print({name: macro_rates([rates]) for name, rates in effective_case_rates(row).items()}, flush=True)
             finished = len(rows) == len(cases) * args.repeat
             if not finished:
                 save()

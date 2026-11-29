@@ -9,10 +9,11 @@ import unittest
 from unittest.mock import patch
 
 import benchmark_support as bench
-from blind_review import export_blind_review
+from blind_review import _case_review, export_blind_review
 from evidence_matching import evidence_index
 import judge
 from metrics import METRICS, case_rates, macro_rates, summarize_metrics
+from review_packet import _add_terminology_material
 from review_agreement import _agreement, _items, compare
 import run_test_2
 
@@ -121,8 +122,98 @@ class MetricsTest(unittest.TestCase):
             rows[:2], ["A", "B"], 3, iterations=100, seed=3,
         )["Claim F1"])
 
+    def test_missing_review_counts_as_zero_but_inapplicable_rating_is_skipped(self):
+        perfect = {"precision": 1.0, "recall": 1.0}
+        rows = [
+            {"case_id": "A", "repetition": 1, "rates": dict.fromkeys(METRICS, perfect)},
+            {"case_id": "B", "repetition": 1, "rates": None},
+            {"case_id": "C", "repetition": 1, "rates": dict.fromkeys(METRICS)},
+        ]
+        result = summarize_metrics(rows, ["A", "B", "C"], 1, iterations=100, seed=5)
+        for metric in METRICS:
+            self.assertEqual(result[metric]["mean"], 0.5)
+            self.assertEqual(result[metric]["by_repetition"][1]["applicable_cases"], 2)
+            self.assertEqual(result[metric]["missing_reviews_scored_as_zero"], 1)
+            self.assertFalse(result[metric]["complete_reviews"])
+            self.assertIn("bootstrap_95_ci", result[metric])
+        rows[1]["packet"] = {"kfr_key_facts": []}
+        result = summarize_metrics(rows, ["A", "B", "C"], 1, iterations=0, seed=5)
+        self.assertEqual(result["Claim F1"]["mean"], 1.0)
+        self.assertEqual(result["Citation F1"]["mean"], 0.5)
+
 
 class JudgeTest(unittest.TestCase):
+    def test_requested_definition_facts_are_scored_like_other_claims(self):
+        catalog, cases = bench.load_suite()
+        case = next(case for case in cases if case["case_id"] == "T2-SR-08")
+        item = packet(case["case_id"])
+        facts = [fact for fact in bench._case_semantic_requirements(catalog, case)
+                 if fact["fact_id"].startswith(f"{case['case_id']}:required:")]
+        self.assertEqual([fact["expected_value"] for fact in facts], case["required_facts"])
+        self.assertTrue(all(fact["kind"] == "semantic_requirement" for fact in facts))
+        item["kfr_key_facts"].extend(facts)
+        entry = next(e for e in bench.load_fair_terms() if e["term"] == case["definition_term"])
+        uri, marker = entry["uri"], "⁽¹⁾"
+        source = SimpleNamespace(
+            source_kind="knowledge_base", metadata={"role": "terminology_definition"},
+            turn_id=1, source_label=entry["term"], source_uri=uri,
+            value_summary=entry["description"], evidence_id="fair-term-1",
+        )
+        appendix = bench.TERMINOLOGY_APPENDIX_MARKER + (
+            f"\n- {marker} {entry['term']}: {entry['description']} ({uri})"
+        )
+        body = f"The report lists molecular weight{marker}. It is a ratio with the mass of one molecule as its numerator."
+        _add_terminology_material(item, case, SimpleNamespace(final_answer=body + appendix, turn_id=1, evidence=[source]))
+
+        value = raw_review()
+        value["required_claims"].extend([
+            {"fact_id": facts[0]["fact_id"], "covered": True, "reason": "The ratio is stated."},
+            {"fact_id": facts[1]["fact_id"], "covered": False, "reason": "The denominator is absent."},
+        ])
+        term_claim = {
+            "claim": "Molecular weight is a ratio with molecular mass in the numerator.",
+            "supported": True, "reason": "This fact agrees with the reference.",
+            "requires_citation": True, "allow_derived": False, "allow_report_level": False,
+            "reference_evidence_ids": [uri],
+            "citations": [{"source_id": uri, "actual_source": marker}],
+        }
+        value["claims"].append(term_claim)
+        with patch.object(judge, "_post", return_value=response(value)) as request:
+            partial, _ = judge.review_case(item, "mock-key", 5)
+        request.assert_called_once()
+        sent = request.call_args.args[2]
+        self.assertIn(judge.DEFINITION_FACT_PROMPT, sent["system"])
+        sent_packet = json.loads(sent["messages"][0]["content"])
+        self.assertEqual(sent_packet["kfr_key_facts"], item["kfr_key_facts"])
+        self.assertEqual(sent_packet["definition_reference"]["definition"], entry["description"])
+        self.assertEqual(case_rates(partial)["Claim F1"], {"precision": 1.0, "recall": 2 / 3})
+        self.assertEqual(case_rates(partial)["Citation F1"], {"precision": 1.0, "recall": 1.0})
+        self.assertEqual(partial["claims"][-1]["citations"][0]["matched_reference_index"], 1)
+        exported = _case_review({"case_id": item["case_id"], "packet": item, "review": partial,
+                                 "rates": case_rates(partial)}, human=True)
+        self.assertEqual(exported["definition_reference"], item["definition_reference"])
+        self.assertEqual([fact["id"] for fact in exported["required_claims"]],
+                         ["finding", *(fact["fact_id"] for fact in facts)])
+
+        value["claims"].append({**term_claim, "claim": "The denominator is one kilogram.", "supported": False})
+        incorrect = judge.normalize_review(item, value, evidence_index(item))
+        self.assertEqual(case_rates(incorrect)["Claim F1"], {"precision": 2 / 3, "recall": 2 / 3})
+        self.assertEqual(case_rates(incorrect)["Citation F1"], {"precision": 2 / 3, "recall": 2 / 3})
+        value["claims"][-1].update(claim="The denominator is one dalton.", supported=True)
+        value["required_claims"][-1]["covered"] = True
+        complete = judge.normalize_review(item, value, evidence_index(item))
+        self.assertEqual(len(complete["claims"]), 3)
+        self.assertEqual([claim["citations"][0]["matched_reference_index"] for claim in complete["claims"][-2:]], [1, 1])
+
+        without_link = deepcopy(item)
+        without_link.pop("candidate_definition_source")
+        off_review = judge.normalize_review(without_link, value, evidence_index(without_link))
+        self.assertEqual(case_rates(off_review)["Claim F1"], {"precision": 1.0, "recall": 1.0})
+        self.assertEqual(case_rates(off_review)["Citation F1"], {"precision": 1 / 3, "recall": 1 / 3})
+        value["claims"][-1] = {**value["claims"][-1], "citations": [{"source_id": uri, "actual_source": "⁽²⁾"}]}
+        wrong_marker = judge.normalize_review(item, value, evidence_index(item))
+        self.assertIsNone(wrong_marker["claims"][-1]["citations"][0]["matched_reference_index"])
+
     def test_one_native_claude_request_returns_both_judgments(self):
         value = raw_review()
         with patch.object(judge, "_post", return_value=response(value)) as request:
@@ -131,6 +222,7 @@ class JudgeTest(unittest.TestCase):
         endpoint, _, body, timeout = request.call_args.args
         self.assertEqual((endpoint, body["model"], timeout), ("/v1/messages", "claude-haiku-5-5", 5))
         supplied = json.loads(body["messages"][0]["content"])
+        self.assertEqual(body["system"], judge.PROMPT)
         self.assertIn("RMSF", supplied.pop("evidence_keys"))
         self.assertEqual(supplied, packet())
         self.assertEqual(body["output_config"]["format"]["type"], "json_schema")
@@ -154,7 +246,9 @@ class JudgeTest(unittest.TestCase):
         )
         self.assertTrue(result["Claim F1"]["complete_reviews"])
         self.assertFalse(result["Citation F1"]["complete_reviews"])
-        self.assertNotIn("bootstrap_95_ci", result["Citation F1"])
+        self.assertEqual(result["Claim F1"]["mean"], 1.0)
+        self.assertEqual(result["Citation F1"]["mean"], 0.0)
+        self.assertEqual(result["Citation F1"]["bootstrap_95_ci"], {"lower": 0.0, "upper": 0.0})
 
     def test_invalid_citation_is_retried_on_the_same_answer(self):
         invalid = raw_review()

@@ -1,6 +1,13 @@
-"""Build the same per-case materials used by the previous full review."""
+"""Build the per-case report and terminology materials for full review."""
 
 from pathlib import Path
+
+from enzywizard_agent.services.knowledge_retrieval_service import load_fair_terms
+from enzywizard_agent.utils.terminology_utils import (
+    CLAIM_EVIDENCE_APPENDIX_MARKER,
+    TERMINOLOGY_APPENDIX_MARKER,
+    terminology_number,
+)
 
 from benchmark_support import (
     ROOT,
@@ -48,6 +55,41 @@ def _evidence_registry(result, report_ids_by_path):
     return registry
 
 
+def _add_terminology_material(packet, case, result):
+    body, _, appendix = (result.final_answer or "").partition(TERMINOLOGY_APPENDIX_MARKER)
+    term = case.get("definition_term")
+    if appendix:
+        packet["candidate_terminology_appendix"] = appendix.strip()
+    if not term:
+        return
+
+    entry = next(item for item in load_fair_terms() if item["term"] == term)
+    uri = entry["uri"]
+    definition = entry["description"]
+    packet["candidate_definition_body"] = body.partition(CLAIM_EVIDENCE_APPENDIX_MARKER)[0].strip()
+    packet["definition_reference"] = {
+        "target_term": term,
+        "definition": definition,
+        "reference_uri": uri,
+    }
+    for item in result.evidence:
+        if (
+            item.source_kind == "knowledge_base"
+            and item.metadata.get("role") == "terminology_definition"
+            and item.turn_id == result.turn_id
+            and item.source_label == term
+            and item.source_uri == uri
+            and item.value_summary == definition
+        ):
+            number = item.evidence_id.removeprefix("fair-term-")
+            if number.isdecimal():
+                label = terminology_number(int(number))
+                line = f"- {label} {term}: {definition} ({uri})"
+                if label in packet["candidate_definition_body"] and line in appendix.splitlines():
+                    packet["candidate_definition_source"] = {"marker": label, "uri": uri}
+                    break
+
+
 def build_review_packet(catalog, case, result, initial=None):
     report_ids_by_path = {
         str((ROOT / spec["path"]).resolve()): report_id for report_id, spec in catalog["reports"].items()
@@ -75,7 +117,6 @@ def build_review_packet(catalog, case, result, initial=None):
         "initial_answer": _answer_for_review(initial) if initial is not None else None,
         "candidate_answer": _answer_for_review(result),
         "candidate_limitations": result.limitations,
-        "expected_behavior": case.get("expected_behavior"),
         "iis_requirements": {
             "must_address": case.get("required_facts", []),
             "required_limitations": case.get("required_limitations", []),
@@ -94,4 +135,5 @@ def build_review_packet(catalog, case, result, initial=None):
     }
     if result.claim_citations is not None:
         packet["claim_citations"] = [citation.model_dump(mode="json") for citation in result.claim_citations]
+    _add_terminology_material(packet, case, result)
     return packet

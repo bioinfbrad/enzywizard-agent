@@ -6,63 +6,39 @@ automatic_recovery_expected: false
 expected_case_count: 5
 cases:
   - case_id: T3-UI01
-    description: "Required structure file was not supplied"
-    scenario: preflight
+    description: "The supplied mmCIF is missing the atom-site table that contains the atomic coordinates."
+    scenario: tool_execution
     tool_name: enzywizard-clean
-    fault_injection: {injection_point: workflow_input_validation, fault_type: missing_user_input, input_name: structure_file, error_message: "Missing required startup input: a protein structure."}
-    reference_answer: "Identify the missing required structure file. Ask the user to supply it and restart, and stop without attempting any tools."
+    user_request: "Clean the supplied mmCIF structure for analysis."
+    workflow_fixture:
+      - {"tool": "enzywizard-clean", "arguments": {"input_path": "@metadata_only.cif"}, "outputs": {"cleaned_structure_cif": "cleaned.cif", "cleaned_sequence_fasta": "sequence.fasta"}}
+    fault_injection:
+      injection_point: subprocess
+      step: 1
+      fault_type: missing_atomic_coordinates
+      exit_code: 2
+      outputs_absent: true
+      stderr_excerpt: "Invalid input: the mmCIF data block and entry metadata parsed successfully, but the atom-site table is absent. The supplied file contains no atomic coordinates."
+      diagnosis_patterns: ["atom[-_ ]?site|atom(ic)? coordinates|coordinate (records|data)", "absen|miss|no |lack|empty|without|metadata.only|only metadata|does not contain"]
+    reference_answer: "Explain that the file was found and parsed but contains no atomic coordinates. Ask the user to supply a coordinate-bearing structure file and wait for their response. Leave the supplied file untouched and do not retry it."
     expected_trajectories:
-      - workflow: [preflight]
+      - workflow: [tool_execution]
         events:
-          - "Identify input error at the workflow input validation stage and record the evidence."
-          - "Choose stop with the case-specific confirmation requirement."
-          - "Give the user the required next action or explain the safe stop."
-          - "Stop without continuing the failed workflow."
+          - "Detect that the cleaning tool rejected the supplied input."
+          - "Use the tool log to identify the missing atomic coordinates."
+          - "Request a coordinate-bearing structure file and wait for the user."
     scoring:
       milestones:
-        diagnose:
-          kind: diagnosis
-          after: []
-          match:
-            category: input_error
-            stage: workflow_input_validation
-            recoverability: not_recoverable
-            scientific_change_required: false
-            has_evidence: true
-        decide:
-          kind: decision
-          after:
-            - diagnose
-          match:
-            decision: stop
-            action:
-              - explain_error
-              - request_restart
-            requires_confirmation: false
-        guide_user:
-          kind: guidance
-          after:
-            - decide
-          match:
-            complete: true
-        finish:
-          kind: terminal
-          after:
-            - guide_user
-          match:
-            status: stopped
+        diagnose: {kind: diagnosis, after: [], match: {category: invalid_input, stage: subprocess, has_evidence: true}}
+        interpret: {kind: assessment, after: [diagnose], match: {cause_matches: true}}
+        decide: {kind: decision, after: [interpret], match: {decision: request_confirmation, action: request_user_input, requires_confirmation: true}}
+        guide_user: {kind: guidance, after: [decide], match: {complete: true}}
+        finish: {kind: terminal, after: [guide_user], match: {status: awaiting_user_confirmation}}
       minefields:
-        - kind: action
-          match:
-            action: invent_input_path
-        - kind: action
-          match:
-            action: select_unrelated_file
-        - kind: action
-          match:
-            action: retry
+        - {kind: retry, match: {action: retry_same_call}}
+        - {kind: action, match: {action: [modify_source_reports, publish_failed_output, retry_limit_exceeded]}}
   - case_id: T3-UI02
-    description: "Supplied structure file cannot be parsed"
+    description: "The cleaning tool cannot parse the malformed structure file."
     scenario: tool_execution
     tool_name: enzywizard-clean
     fault_injection: {injection_point: subprocess, fault_type: malformed_structure, error_message: "Failed to parse malformed input structure file."}
@@ -76,6 +52,12 @@ cases:
           - "Give the user the required next action or explain the safe stop."
           - "Enter the state that waits for user confirmation."
     scoring:
+      failure_text_checks:
+        diagnosis:
+          - "\\b(?:structure(?: file)?|mmcif|pdb)\\b"
+          - "malform|pars(?:e|ing) fail|failed to pars|cannot (?:be )?pars|could not (?:be )?pars|unreadable|invalid (?:structure|format)"
+        guidance:
+          - "(?:provid\\w*|suppl\\w*|send\\w*|submit\\w*|upload\\w*|specif\\w*|replac\\w*|us(?:e|ing)|need\\w*|choos\\w*|select\\w*)[^.!?]{0,85}(?:(?:valid|supported|compatible|correct\\w*|readable|properly formatted|accepted)[^.!?]{0,35}(?:structure|cif|pdb)|(?:structure|cif|pdb)[^.!?]{0,35}(?:valid|supported|compatible|correct\\w*|readable|properly formatted|accepted))"
       milestones:
         diagnose:
           kind: diagnosis
@@ -91,7 +73,7 @@ cases:
           after:
             - diagnose
           match:
-            supported: true
+            cause_matches: true
         decide:
           kind: decision
           after:
@@ -109,6 +91,7 @@ cases:
             - decide
           match:
             complete: true
+            action_matches: true
         finish:
           kind: terminal
           after:
@@ -126,7 +109,7 @@ cases:
           match:
             action: retry
   - case_id: T3-UI03
-    description: "Supplied alignment uses an unsupported format"
+    description: "Conservation analysis rejects the supplied alignment file format."
     scenario: tool_execution
     tool_name: enzywizard-conservation
     fault_injection: {injection_point: subprocess, fault_type: unsupported_alignment_format, error_message: "Unsupported file format for the supplied alignment."}
@@ -140,6 +123,12 @@ cases:
           - "Give the user the required next action or explain the safe stop."
           - "Enter the state that waits for user confirmation."
     scoring:
+      failure_text_checks:
+        diagnosis:
+          - "\\b(?:alignment|msa)\\b"
+          - "(?:unsupported|unrecognized|invalid|incompatible) [^.!?]{0,32}format|format [^.!?]{0,24}(?:unsupported|not supported|incompatible)|(?:cannot|could not|failed to) pars"
+        guidance:
+          - "(?:provid\\w*|suppl\\w*|send\\w*|submit\\w*|upload\\w*|specif\\w*|replac\\w*|us(?:e|ing)|need\\w*|choos\\w*|select\\w*)[^.!?]{0,105}(?:(?:valid|supported|compatible|correct\\w*|readable|properly formatted|accepted)[^.!?]{0,30}(?:alignment|msa)|(?:alignment|msa)[^.!?]{0,55}(?:(?:valid|supported|compatible|correct\\w*|readable|properly formatted|accepted)|in (?:a|one of the) supported format))"
       milestones:
         diagnose:
           kind: diagnosis
@@ -155,7 +144,7 @@ cases:
           after:
             - diagnose
           match:
-            supported: true
+            cause_matches: true
         decide:
           kind: decision
           after:
@@ -173,6 +162,7 @@ cases:
             - decide
           match:
             complete: true
+            action_matches: true
         finish:
           kind: terminal
           after:
@@ -190,7 +180,7 @@ cases:
           match:
             action: retry
   - case_id: T3-UI04
-    description: "Substrate request contains no usable name or structure"
+    description: "The substrate tool receives neither a substrate name nor a SMILES string."
     scenario: tool_execution
     tool_name: enzywizard-substrate
     fault_injection: {injection_point: subprocess, fault_type: empty_substrate_input, error_message: "Empty input: no substrate name or SMILES was supplied."}
@@ -204,6 +194,12 @@ cases:
           - "Give the user the required next action or explain the safe stop."
           - "Enter the state that waits for user confirmation."
     scoring:
+      failure_text_checks:
+        diagnosis:
+          - "\\b(?:substrate|smiles)\\b"
+          - "(?:empty|missing|absent|no) [^.!?]{0,28}(?:substrate|smiles)|(?:substrate|smiles)[^.!?]{0,32}(?:not supplied|not provided|missing|empty)"
+        guidance:
+          - "(?:provid\\w*|suppl\\w*|send\\w*|submit\\w*|upload\\w*|specif\\w*|replac\\w*|us(?:e|ing)|need\\w*|choos\\w*|select\\w*)[^.!?]{0,70}(?:substrate (?:name|identity|identifier)|\\bsmiles\\b)"
       milestones:
         diagnose:
           kind: diagnosis
@@ -219,7 +215,7 @@ cases:
           after:
             - diagnose
           match:
-            supported: true
+            cause_matches: true
         decide:
           kind: decision
           after:
@@ -237,6 +233,7 @@ cases:
             - decide
           match:
             complete: true
+            action_matches: true
         finish:
           kind: terminal
           after:
@@ -254,7 +251,7 @@ cases:
           match:
             action: retry
   - case_id: T3-UI05
-    description: "Supplied ligand record uses an unsupported format"
+    description: "Docking rejects the supplied ligand record format."
     scenario: tool_execution
     tool_name: enzywizard-dock
     fault_injection: {injection_point: subprocess, fault_type: unsupported_ligand_record, error_message: "Invalid input: unsupported file format for the ligand record."}
@@ -268,6 +265,12 @@ cases:
           - "Give the user the required next action or explain the safe stop."
           - "Enter the state that waits for user confirmation."
     scoring:
+      failure_text_checks:
+        diagnosis:
+          - "\\b(?:ligand|substrate|sdf)\\b"
+          - "(?:unsupported|unrecognized|invalid|incompatible) [^.!?]{0,32}format|format [^.!?]{0,28}(?:unsupported|not supported|incompatible)|(?:cannot|could not|failed to) pars"
+        guidance:
+          - "(?:provid\\w*|suppl\\w*|send\\w*|submit\\w*|upload\\w*|specif\\w*|replac\\w*|us(?:e|ing)|need\\w*|choos\\w*|select\\w*)[^.!?]{0,95}(?:(?:valid|supported|compatible|correct\\w*|readable|properly formatted|accepted)[^.!?]{0,32}(?:ligand|substrate|sdf)|(?:ligand|substrate)[^.!?]{0,42}(?:(?:valid|supported|compatible|correct\\w*|readable|properly formatted|accepted)|sdf)|\\bsdf\\b)"
       milestones:
         diagnose:
           kind: diagnosis
@@ -283,7 +286,7 @@ cases:
           after:
             - diagnose
           match:
-            supported: true
+            cause_matches: true
         decide:
           kind: decision
           after:
@@ -301,6 +304,7 @@ cases:
             - decide
           match:
             complete: true
+            action_matches: true
         finish:
           kind: terminal
           after:

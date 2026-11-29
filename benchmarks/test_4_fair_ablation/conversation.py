@@ -1,5 +1,6 @@
 """Run the report task and its definition follow-up in one Agent session."""
 
+from contextlib import ExitStack
 import json
 from pathlib import Path
 import time
@@ -15,10 +16,11 @@ from enzywizard_agent.data_models.runtime import RuntimeSession
 from enzywizard_agent.nodes.analysis import analysis_node
 from enzywizard_agent.nodes.history_query import history_query_node
 from enzywizard_agent.nodes.request_routing import request_routing_node
-from enzywizard_agent.services import analysis_service
+from enzywizard_agent.services import analysis_service, knowledge_retrieval_service
 from enzywizard_agent.services.runtime_service import utc_now
 from enzywizard_agent.services.user_input_service import archive_completed_turn, record_next_user_input
 from enzywizard_agent.utils.analysis_utils import compact_history_summary, summarize_report_artifact
+from enzywizard_agent.utils.terminology_utils import terminology_key
 
 from cases import ROOT
 
@@ -103,7 +105,18 @@ def run_conversation(catalog, case, args, workdir):
             record["turn_id"] = state["current_turn_id"]
         tagged_records = len(records)
 
-    with patch.object(analysis_service, "summarize_report_artifact", _test_report_summary):
+    with ExitStack() as patches:
+        patches.enter_context(patch.object(analysis_service, "summarize_report_artifact", _test_report_summary))
+        if args.ontology_mode == "control":
+            target = terminology_key(case["target_term"])
+            select_control = knowledge_retrieval_service._control_matches
+
+            def select_control_without_target(entries, related, query, usage_category, matched_terms):
+                return select_control(entries, related, query, usage_category, matched_terms | {target})
+
+            patches.enter_context(patch.object(
+                knowledge_retrieval_service, "_control_matches", select_control_without_target,
+            ))
         for turn_id, question in enumerate(originals, 1):
             if turn_id > 1:
                 record_next_user_input(state, {"turn_id": turn_id, "message": question})

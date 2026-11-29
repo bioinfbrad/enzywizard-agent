@@ -28,6 +28,7 @@ from ..data_models.analysis import (
 from ..data_models.artifact import Artifact
 from ..prompts.analysis_prompt import (
     GENERAL_ANSWER_SYSTEM_PROMPT,
+    RETRIEVED_DEFINITION_RULE,
     SCIENTIFIC_RESULT_SYSTEM_PROMPT,
 )
 from ..state import AgentState
@@ -1365,6 +1366,9 @@ def _analyze_reports(
         supplied_evidence_ids = {
             item["evidence_id"] for item in json.loads(context)["deterministic_evidence"]
         }
+        system_prompt = SCIENTIFIC_RESULT_SYSTEM_PROMPT
+        if state["config"].ontology_mode == "retrieve":
+            system_prompt += f"\n12. {RETRIEVED_DEFINITION_RULE}"
         output = invoke_structured(
             state,
             stage="analysis.scientific_narrative",
@@ -1372,7 +1376,7 @@ def _analyze_reports(
             llm=_create_llm(state),
             retrieval_context=_analysis_retrieval_context(readable),
             messages=[
-                SystemMessage(content=SCIENTIFIC_RESULT_SYSTEM_PROMPT),
+                SystemMessage(content=system_prompt),
                 HumanMessage(content=context),
             ],
         )
@@ -1524,6 +1528,9 @@ def _answer_general_request(
             and response_mode not in {"software_help", "out_of_scope"}
         ),
     )
+    system_prompt = GENERAL_ANSWER_SYSTEM_PROMPT
+    if state["config"].ontology_mode == "retrieve" and response_mode != "out_of_scope":
+        system_prompt += f"\n8. {RETRIEVED_DEFINITION_RULE}"
     try:
         final_answer = _unwrap_general_answer_text(
             invoke_text(
@@ -1531,7 +1538,7 @@ def _answer_general_request(
                 stage="analysis.general_answer",
                 llm=_create_llm(state),
                 messages=[
-                    SystemMessage(content=GENERAL_ANSWER_SYSTEM_PROMPT),
+                    SystemMessage(content=system_prompt),
                     HumanMessage(content=context),
                 ],
             )

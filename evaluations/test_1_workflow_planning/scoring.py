@@ -330,6 +330,74 @@ def _plain_value(value: Any) -> Any:
     return value.model_dump(mode="python") if hasattr(value, "model_dump") else value
 
 
+def _matches_reused_docking_structure(
+    path: Path, call: Any, state: dict[str, Any], history_result: Any | None
+) -> bool:
+    """Trace an interaction input through the selected historical docking output."""
+
+    if call.tool_name != "enzywizard-interaction" or history_result is None:
+        return False
+    clean_sources = {
+        "single": ("enzywizard-clean", "cleaned_structure"),
+        "wt": ("enzywizard-mut-clean", "wt_cleaned_structure"),
+        "mut": ("enzywizard-mut-clean", "mut_cleaned_structure"),
+    }
+    if call.side not in clean_sources or history_result.query_status != "succeeded":
+        return False
+
+    substrate_dir = call.arguments.get("substrate_dir")
+    substrate_name = call.arguments.get("substrate_names")
+    if not isinstance(substrate_dir, str) or not isinstance(substrate_name, str):
+        return False
+    selected_docked_files = {
+        (artifact.path, artifact.turn_id, artifact.plan_id)
+        for artifact in history_result.selected_artifacts
+        if artifact.artifact_type == "docked_substrate_sdf"
+        and artifact.source_tool == "enzywizard-dock"
+        and artifact.side == call.side
+        and Path(artifact.path).stem == substrate_name
+        and Path(artifact.path).parent.resolve() == Path(substrate_dir).resolve()
+        and Path(artifact.path).is_file()
+    }
+    if not selected_docked_files or not path.is_file():
+        return False
+
+    historical_calls = [
+        previous
+        for execution in state.get("tool_executions", [])
+        for previous in execution.call_executions
+        if previous.turn_id < call.turn_id and previous.execution_status == "succeeded"
+    ]
+    clean_tool, clean_type = clean_sources[call.side]
+    for dock in historical_calls:
+        if dock.tool_name != "enzywizard-dock" or dock.side != call.side:
+            continue
+        dock_input = dock.resolved_arguments.get("input_path")
+        if not isinstance(dock_input, str) or Path(dock_input).resolve() != path:
+            continue
+        if not any(
+            artifact.artifact_type == "docked_substrate_sdf"
+            and artifact.source_tool == dock.tool_name
+            and artifact.side == dock.side
+            and (artifact.turn_id, artifact.plan_id) == (dock.turn_id, dock.plan_id)
+            and (artifact.path, dock.turn_id, dock.plan_id) in selected_docked_files
+            for artifact in dock.artifacts
+        ):
+            continue
+        if any(
+            artifact.artifact_type in {f"{clean_type}_cif", f"{clean_type}_pdb"}
+            and artifact.source_tool == clean.tool_name
+            and artifact.side == dock.side
+            and (artifact.turn_id, artifact.plan_id) == (clean.turn_id, clean.plan_id)
+            and Path(artifact.path).resolve() == path
+            for clean in historical_calls
+            if clean.tool_name == clean_tool and clean.turn_id <= dock.turn_id
+            for artifact in clean.artifacts
+        ):
+            return True
+    return False
+
+
 def _value_matches_recorded_source(
     value: Any,
     *,
@@ -376,6 +444,10 @@ def _value_matches_recorded_source(
     if isinstance(dumped, str):
         try:
             candidate = Path(dumped).resolve()
+            if parameter_name == "input_path" and _matches_reused_docking_structure(
+                candidate, call, state, history_result
+            ):
+                return True
             if candidate == execution_dir or execution_dir in candidate.parents:
                 return True
             upstream_execution_dirs = [

@@ -43,21 +43,39 @@ def macro_rates(values):
     }
 
 
+def review_missing(row, metric):
+    return row["rates"] is None or metric in row.get("metric_errors", {})
+
+
+def effective_case_rates(row):
+    rates = {}
+    for metric in METRICS:
+        if not review_missing(row, metric):
+            rates[metric] = row["rates"][metric]
+        elif metric == "Claim F1" and (row.get("packet") or {}).get("kfr_key_facts") == []:
+            rates[metric] = None
+        else:
+            rates[metric] = {"precision": 0.0, "recall": 0.0}
+    return rates
+
+
 def summarize_metrics(rows, case_ids, repetitions, *, iterations, seed):
     by_rep = defaultdict(dict)
+    missing_by_metric = {metric: set() for metric in METRICS}
     for row in rows:
-        if row["rates"] is not None:
-            by_rep[row["repetition"]][row["case_id"]] = {
-                name: value for name, value in row["rates"].items()
-                if name not in row.get("metric_errors", {})
-            }
+        rep, case_id = row["repetition"], row["case_id"]
+        by_rep[rep][case_id] = effective_case_rates(row)
+        for metric in METRICS:
+            if review_missing(row, metric):
+                missing_by_metric[metric].add((rep, case_id))
     output = {}
     for metric in METRICS:
         usable = {
             rep: {case_id: results[metric] for case_id, results in by_rep[rep].items() if metric in results}
             for rep in range(1, repetitions + 1)
         }
-        complete = all(group.keys() == set(case_ids) for group in usable.values())
+        missing = missing_by_metric[metric]
+        complete = not missing and all(group.keys() == set(case_ids) for group in usable.values())
         by_repetition = {
             rep: macro_rates(usable[rep].values())
             for rep in range(1, repetitions + 1)
@@ -68,7 +86,8 @@ def summarize_metrics(rows, case_ids, repetitions, *, iterations, seed):
             "mean": mean(scores) if scores else None,
             "sd": stdev(scores) if len(scores) > 1 else None,
             "complete_reviews": complete,
-            "scored_or_inapplicable_reviews": sum(map(len, usable.values())),
+            "scored_or_inapplicable_reviews": sum(map(len, usable.values())) - len(missing),
+            "missing_reviews_scored_as_zero": sum(usable[rep][case_id] is not None for rep, case_id in missing),
         }
         if iterations and len(scores) == repetitions:
             # Restart with the same seed so the two metrics use the same case draws.

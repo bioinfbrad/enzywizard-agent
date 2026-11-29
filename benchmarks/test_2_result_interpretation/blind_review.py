@@ -67,6 +67,12 @@ def _case_review(row, *, human):
                 "answer_lines": (packet["initial_answer"] or "").splitlines(),
             }
         case["candidate_answer_lines"] = packet["candidate_answer"].splitlines()
+        if "definition_reference" in packet:
+            case["definition_reference"] = packet["definition_reference"]
+        if "candidate_definition_body" in packet:
+            case["definition_body_lines"] = packet["candidate_definition_body"].splitlines()
+        if "candidate_terminology_appendix" in packet:
+            case["terminology_appendix_lines"] = packet["candidate_terminology_appendix"].splitlines()
         case["reviewer_notes"] = ""
     case["claims"] = [
         _claim_items(claim, f"CL{n:02}", human=human, citation_available=citation_available)

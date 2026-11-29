@@ -23,24 +23,30 @@ Agent analyzes the reports, after which the four declared metrics are calculated
 - integrated interpretation score (IIS);
 - evidence-attribution F1 (EA-F1).
 
-FP, KFR, and EA-F1 apply only to the 60 report-analysis cases. The eight boundary or
-unrelated requests have no supplied report evidence or predefined report facts, so
-those three metrics are recorded as N/A and excluded from their aggregate denominators.
-Boundary cases are evaluated only with their category-specific IIS dimensions.
+IIS applies to all 68 cases. The eight boundary or unrelated requests are evaluated
+only with their category-specific IIS dimensions. In full review, FP evaluates
+verifiable claims in all 60 report-analysis cases when present. KFR and EA-F1 apply
+to all 60 in full review. Hybrid KFR and EA-F1 apply to the three cases with
+fixed required facts. Use full review for all report cases.
 
-FP, KFR, and EA-F1 are evaluated automatically against the source fact pool in
+Hybrid FP, KFR, and EA-F1 are evaluated automatically against the source fact pool in
 `gold_report_facts.json`. It contains 289 representative atomic facts from the 45 fixed
 reports, including report identity, metric name, field path, expected value, numeric
-tolerance, inference level, and accepted aliases. Each case selects three to six
-question-relevant key facts: three for one report, up to three per report for two
-reports, or up to two per report for three reports. Paired mutation cases also include
-the recorded substitution. Comparable WT/MUT report pairs include one explicit
-directional comparison derived from, and linked to, both source reports. Validation
-checks source existence, case-level fact count, report coverage, identifier uniqueness,
-side, field path, evidence derivation, and value agreement. It does not use a second
-language model.
+tolerance, inference level, and accepted aliases. The
+`case_key_fact_overrides` in `case_catalog.yaml` define the required facts or
+predefined acceptance and evidence criteria for each report case. The full reviewer checks the actual initial
+answer when the task asks to correct or classify it. A criterion earns KFR
+credit once when a valid answer meets it, and earns evidence recall credit when
+the cited source supports that same answer. MF-11 has one criterion for each
+stage of its preparation, docking, and contact chain. The mutation-mapping cases
+expose the reported substitution and the matching WT and mutant residue records
+to the Agent with their original report paths. The WT/S72N embedding comparison
+exposes a matching residue-72 coordinate from both reports. Ligand-contact cases
+prioritize protein-substrate fields for citations. The questions and report fixtures
+are identical across the policy change. Compare runs scored with the same
+`key_fact_policy_version` and evaluator configuration.
 
-IIS is the only subjective metric. By default, a human reviewer assigns 0/1/2 scores
+In hybrid mode, IIS is the only metric assigned by a reviewer. By default, a human reviewer assigns 0/1/2 scores
 using the fixed rubric. Optional `llm` mode supplies the exact same evaluation packet
 and rubric to a structured IIS reviewer; it cannot alter FP, KFR, or EA-F1.
 
@@ -65,6 +71,9 @@ evidence source or field. A conclusion citing two independent sources contribute
 associations, as do two conclusions supported by one source. Identical links repeated in
 the narrative and evidence-summary block are counted once. Merely listing a report
 without linking it to a conclusion does not create an association.
+The reviewer uses the Agent's structured claim spans and source IDs when available.
+For a span covering multiple results, a field is associated with the result it is
+cited for. Incorrect links still count toward the precision denominator.
 
 The automatic metrics intentionally evaluate the Agent's structured scientific output,
 while IIS evaluates the quality of the user-facing narrative. The metric formulas are

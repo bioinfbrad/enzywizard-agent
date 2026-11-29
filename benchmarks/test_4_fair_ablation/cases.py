@@ -4,6 +4,7 @@ from hashlib import sha256
 import json
 from pathlib import Path
 import random
+import re
 
 import yaml
 
@@ -20,10 +21,6 @@ def _yaml(path):
     return value
 
 
-def definition_question(term):
-    return f"What is the definition of ‘{term}’?"
-
-
 def load_suite():
     catalog = _yaml(ROOT / "case_catalog.yaml")
     cases_dir = ROOT / "cases"
@@ -38,14 +35,19 @@ def load_suite():
         if fixture["schema_version"] != 1 or len(fixture["cases"]) != fixture["case_count"]:
             raise ValueError(f"Invalid case count or schema in {name}")
         for case in fixture["cases"]:
-            term = terms.get(case["target_term"])
+            target = case["target_term"]
+            term = terms.get(target)
             if (
                 not term
                 or not term.get("description", "").strip()
                 or case["reference_definition"] != term["description"]
-                or case["definition_question"] != definition_question(case["target_term"])
             ):
-                raise ValueError(f"{case['case_id']}: invalid term, definition, or fixed question")
+                raise ValueError(f"{case['case_id']}: invalid target term or reference definition")
+            question = case.get("definition_question")
+            if not isinstance(question, str) or not re.search(
+                rf"(?<!\w){re.escape(target)}(?!\w)", question, re.IGNORECASE
+            ):
+                raise ValueError(f"{case['case_id']}: the follow-up must explicitly name its target term")
             original_keys = {"initial_question", "follow_up_question"} if "initial_question" in case else {"question"}
             if any(not isinstance(case.get(k), str) or not case[k].strip() for k in original_keys):
                 raise ValueError(f"{case['case_id']}: missing original task")

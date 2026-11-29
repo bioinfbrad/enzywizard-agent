@@ -10,7 +10,7 @@ cases:
       - 1mxt_wt_flexibility
       - 1mxt_wt_disorder
     target_term: "root mean square fluctuation"
-    definition_question: "What is the definition of ‘root mean square fluctuation’?"
+    definition_question: "Before we leave the flexibility results, how would you define ‘root mean square fluctuation’?"
     reference_definition: "gmx rmsf computes the root mean square fluctuation (RMSF, i.e. standard deviation) of atomic positions in the trajectory (supplied with -f ) after (optionally) fitting to a reference frame (supplied with -s )."
   - case_id: T2-MF-02
     enzyme_id: 1MXT
@@ -19,7 +19,7 @@ cases:
     report_ids:
       - 1mxt_wt_pocket
     target_term: "binding pocket"
-    definition_question: "What is the definition of ‘binding pocket’?"
+    definition_question: "Thanks for clarifying the evidence. Could you also tell me what ‘binding pocket’ means?"
     reference_definition: "In PyVOL, a protein binding pocket is a cavity identified from the protein's solvent-excluded geometry; PyVOL can calculate its volume and partition it into sub-pockets."
   - case_id: T2-MF-03
     enzyme_id: 1MXT
@@ -29,7 +29,7 @@ cases:
       - 1mxt_wt_disorder
       - 1mxt_mut_disorder
     target_term: "intrinsically disordered region"
-    definition_question: "What is the definition of ‘intrinsically disordered region’?"
+    definition_question: "One term I'd like to pin down from the disorder comparison is ‘intrinsically disordered region’. How would you define it?"
     reference_definition: "An intrinsically disordered region (IDR) is a segment of a protein that lacks a stable, well-defined three-dimensional structure under physiological conditions when considered in isolation."
   - case_id: T2-MF-04
     enzyme_id: 1MXT
@@ -39,17 +39,17 @@ cases:
       - 1mxt_wt_substrate
       - 1mxt_wt_dock
     target_term: "binding affinity"
-    definition_question: "What is the definition of ‘binding affinity’?"
+    definition_question: "With that correction in mind, could you define ‘binding affinity’ as used in the docking output?"
     reference_definition: "In AutoDock Vina output, binding affinity is a predicted receptor-ligand binding score reported in kcal/mol for a docking pose."
   - case_id: T2-MF-05
     enzyme_id: 1IU4
     initial_question: "Summarize microbial transglutaminase conservation and embedding evidence."
-    follow_up_question: "Revise your previous explanation to focus only on residue-level observations."
+    follow_up_question: "Revise your previous explanation to focus only on residue-level observations. Then give a brief definition of ‘embedding’ as used in protein sequence analysis."
     report_ids:
       - 1iu4_wt_conservation
       - 1iu4_wt_embedding
     target_term: "embedding"
-    definition_question: "What is the definition of ‘embedding’?"
+    definition_question: "Before we go back to the residue-level observations, could you explain what an ‘embedding’ is?"
     reference_definition: "An embedding is a dense numerical vector representation of an item in which learned relationships can be represented by distances or directions in vector space."
   - case_id: T2-MF-06
     enzyme_id: 1IU4
@@ -60,7 +60,7 @@ cases:
       - 1iu4_wt_flexibility
       - 1iu4_wt_disorder
     target_term: "potential energy"
-    definition_question: "What is the definition of ‘potential energy’?"
+    definition_question: "Setting the uncertainty aside for a moment, what does ‘potential energy’ mean?"
     reference_definition: "Potential energy is the energy of position or orientation in a field of force."
   - case_id: T2-MF-07
     enzyme_id: 1IU4
@@ -70,7 +70,7 @@ cases:
       - 1iu4_wt_conservation
       - 1iu4_mut_conservation
     target_term: "sequence conservation"
-    definition_question: "What is the definition of ‘sequence conservation’?"
+    definition_question: "Could you give me a concise definition of ‘sequence conservation’ as used in this comparison?"
     reference_definition: "Sequence conservation describes the retention of identical or similar residues at corresponding positions across evolutionarily related sequences, often assessed using multiple sequence alignments."
   - case_id: T2-MF-08
     enzyme_id: 1IU4
@@ -79,9 +79,9 @@ cases:
     report_ids:
       - 1iu4_wt_dock
       - 1iu4_wt_interaction
-    target_term: "docking"
-    definition_question: "What is the definition of ‘docking’?"
-    reference_definition: "Docking comprises computational methods that optimize the placement of a ligand in a macromolecular binding site of known or proposed three-dimensional structure and score the quality of the fit."
+    target_term: "pi-pi stacking"
+    definition_question: "As a quick follow-up on the contact terminology, could you define ‘pi-pi stacking’?"
+    reference_definition: "Pi-pi stacking is the inter- or intramolecular alignment of aromatic groups caused by interactions between their pi orbitals."
   - case_id: T2-MF-09
     enzyme_id: 1TCA
     initial_question: "Summarize the CALB pocket and hydrophobic-cluster reports."
@@ -90,7 +90,7 @@ cases:
       - 1tca_wt_pocket
       - 1tca_wt_hydrocluster
     target_term: "hydrophobic cluster"
-    definition_question: "What is the definition of ‘hydrophobic cluster’?"
+    definition_question: "Could you explain what the label ‘hydrophobic cluster’ means in the structural evidence?"
     reference_definition: "Hydrophobic clusters are connected groups of contacting hydrophobic residues in a protein, often involving isoleucine, leucine and valine side chains; ProteinTools identifies clusters from a residue-contact graph."
   - case_id: T2-MF-10
     enzyme_id: 1TCA
@@ -100,7 +100,7 @@ cases:
       - 1tca_wt_energy
       - 1tca_mut_energy
     target_term: "potential energy"
-    definition_question: "What is the definition of ‘potential energy’?"
+    definition_question: "Before discussing what the energy comparison can tell us, could you give me the definition of ‘potential energy’?"
     reference_definition: "Potential energy is the energy of position or orientation in a field of force."
   - case_id: T2-MF-11
     enzyme_id: 1TCA
@@ -111,7 +111,7 @@ cases:
       - 1tca_wt_dock
       - 1tca_wt_interaction
     target_term: "substrate"
-    definition_question: "What is the definition of ‘substrate’?"
+    definition_question: "In the chain of evidence you described, how would you define ‘substrate’?"
     reference_definition: "A substrate in biocatalysis is a chemical entity that is converted into one or more products through a reaction catalyzed by an enzyme."
   - case_id: T2-MF-12
     enzyme_id: 1TCA
@@ -121,5 +121,5 @@ cases:
       - 1tca_wt_interaction
       - 1tca_mut_interaction
     target_term: "hydrogen bond"
-    definition_question: "What is the definition of ‘hydrogen bond’?"
+    definition_question: "Now that the WT and mutant results are clear, could you tell me what a ‘hydrogen bond’ is?"
     reference_definition: "A hydrogen bond is an attractive interaction involving a hydrogen atom attached to an electronegative atom and another electronegative atom or electron-rich site."

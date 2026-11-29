@@ -19,9 +19,16 @@ class FaultBenchmarkTests(unittest.TestCase):
     def setUpClass(cls):
         _, cases = load_suite()
         cls.cases = {case["case_id"]: case for case in cases}
+        cls.regressions = {}
+        for path in (runner.ROOT / "regression_cases").glob("*.yaml"):
+            source = runner._load_yaml(path)
+            for case in source["cases"]:
+                cls.regressions[case["case_id"]] = {
+                    **case, "category_id": source["category_id"], "automatic_recovery_category": True,
+                }
 
     def test_projected_dag_retains_transitive_order_and_partial_score(self):
-        case = self.cases["T3-AR01"]
+        case = self.regressions["T3-AR01"]
         events = [
             {"kind": "verification", "method": "resolved_reference", "passed": True},
             {"kind": "retry", "action": "repair_managed_inputs", "same_call": True,
@@ -39,6 +46,41 @@ class FaultBenchmarkTests(unittest.TestCase):
         ])
         self.assertEqual(scores, dict.fromkeys(METRIC_NAMES, 0.0))
         self.assertEqual(detail["minefields"][0]["event_index"], 3)
+
+    def test_failure_text_requires_correct_cause_and_specific_guidance(self):
+        case = self.cases["T3-SC02"]
+        events = [
+            {"kind": "diagnosis", "category": "scientific_configuration", "stage": "subprocess",
+             "recoverability": "confirmation_required", "scientific_change_required": True,
+             "has_evidence": True},
+            {"kind": "assessment", "record": {"diagnosis": {
+                "likely_causes": ["The requested search effort was zero; the tool needs a positive value."],
+                "user_explanation": "Please approve a valid search effort.",
+                "evidence_ids": ["error_message"],
+            }}},
+            {"kind": "decision", "decision": "request_confirmation",
+             "action": "request_parameter_confirmation", "requires_confirmation": True},
+            {"kind": "guidance", "complete": True, "reason": "Please approve a valid search effort.",
+             "user_actions": ["Confirm your choice."]},
+            {"kind": "terminal", "status": "awaiting_user_confirmation"},
+        ]
+        self.assertEqual(score_case(case, events)[0], {"FH Avg Score": 1.0, "AR Avg Score": None})
+
+        wrong_cause = deepcopy(events)
+        wrong_cause[1]["record"]["diagnosis"]["likely_causes"] = ["The disk is full."]
+        scores, details = score_case(case, wrong_cause)
+        self.assertEqual(scores["FH Avg Score"], 0.8)
+        self.assertEqual(details["FH Avg Score"]["unmatched_milestones"], ["assess"])
+
+        vague_guidance = deepcopy(events)
+        vague_guidance[3]["reason"] = "Provide the missing information."
+        scores, details = score_case(case, vague_guidance)
+        self.assertEqual(scores["FH Avg Score"], 0.8)
+        self.assertEqual(details["FH Avg Score"]["unmatched_milestones"], ["guide_user"])
+
+        no_fault_evidence = deepcopy(events)
+        no_fault_evidence[1]["record"]["diagnosis"]["evidence_ids"] = ["workflow_context"]
+        self.assertEqual(score_case(case, no_fault_evidence)[0]["FH Avg Score"], 0.8)
 
     def test_bootstrap_pairs_repetitions_and_uses_eligible_cases(self):
         rows = [
@@ -62,8 +104,8 @@ class FaultBenchmarkTests(unittest.TestCase):
         with TemporaryDirectory() as folder, patch.object(
             tool_calling_service, "diagnose_failure_with_llm", side_effect=AssertionError("Unexpected LLM call")
         ) as llm:
-            for case in self.cases.values():
-                if not case["automatic_recovery_category"]:
+            for case in self.regressions.values():
+                if case["fault_injection"]["injection_point"] == "output_validation":
                     continue
                 with self.subTest(case=case["case_id"]):
                     row = run_case(case, 1, args, Path(folder))
@@ -74,11 +116,60 @@ class FaultBenchmarkTests(unittest.TestCase):
                                         for event in trace["events"]))
         llm.assert_not_called()
 
+    def test_all_automatic_cases_reach_hybrid_diagnosis_and_verify_recovery(self):
+        args = SimpleNamespace(api_key="offline-test-key", base_url="http://localhost",
+                               model="offline", reasoning_effort="medium", ontology_mode="off")
+
+        def suggest_retry(state, call, diagnosis, spec, completed):
+            self.assertIn(diagnosis.category, {"unknown", "invalid_output"})
+            return AIFailureDiagnosis(
+                recommended_action="retry_same_call", likely_causes=[call.stderr_excerpt],
+                evidence_ids=["stderr_excerpt"], user_explanation=call.stderr_excerpt,
+                confidence=0.95, scientific_change_required=False,
+            )
+
+        automatic = [case for case in self.cases.values() if case["automatic_recovery_category"]]
+        self.assertEqual(len(automatic), 20)
+        with TemporaryDirectory() as folder:
+            for case in automatic:
+                with self.subTest(case=case["case_id"]):
+                    with patch.object(tool_calling_service, "diagnose_failure_with_llm", side_effect=suggest_retry) as llm:
+                        row = run_case(case, 1, args, Path(folder))
+                    self.assertEqual(row["errors"], [])
+                    llm.assert_called_once()
+                    self.assertEqual(row["metrics"], dict.fromkeys(METRIC_NAMES, 1.0), row["score_details"])
+
+    def test_invalid_output_pair_obeys_production_recovery_decisions(self):
+        args = SimpleNamespace(api_key="offline-test-key", base_url="http://localhost",
+                               model="offline", reasoning_effort="medium", ontology_mode="off")
+        examples = {
+            ("T3-OW02", 1): ("retry_same_call", "A temporary write interruption truncated the report.", 2, 1.0, 1.0),
+            ("T3-US02", 1): ("request_restart", "The wild-type structure lacks residue 123 and must be corrected.", 1, 1.0, None),
+            ("T3-US02", 2): ("retry_same_call", "The wild-type structure lacks residue 123.", 2, 0.0, None),
+            ("T3-US01", 1): ("retry_same_call", "A temporary output channel interruption was resolved.", 2, 1.0, None),
+        }
+        with TemporaryDirectory() as folder:
+            for (case_id, repetition), (action, cause, attempts, fh, ar) in examples.items():
+                with self.subTest(case=case_id, action=action):
+                    diagnosis = AIFailureDiagnosis(
+                        recommended_action=action, likely_causes=[cause], evidence_ids=["stderr_excerpt"],
+                        user_explanation=cause, confidence=0.95, scientific_change_required=False,
+                    )
+                    with patch.object(tool_calling_service, "diagnose_failure_with_llm", return_value=diagnosis) as llm:
+                        row = run_case(self.cases[case_id], repetition, args, Path(folder))
+                    llm.assert_called_once()
+                    self.assertEqual(row["errors"], [])
+                    self.assertEqual(row["metrics"], {"FH Avg Score": fh, "AR Avg Score": ar}, row["score_details"])
+                    hits = [hit["rule"]["kind"] for hit in row["score_details"]["minefields"]]
+                    self.assertEqual(hits, ["retry"] if fh == 0.0 else [])
+                    trace = json.loads(Path(row["trajectory"]).read_text())
+                    self.assertEqual(len(trace["execution_details"]["calls_started"]), attempts)
+
     def test_ambiguous_reference_requests_confirmation(self):
         args = SimpleNamespace(api_key="offline-test-key", base_url="http://localhost",
                                model="offline", reasoning_effort="medium", ontology_mode="off")
         diagnosis = AIFailureDiagnosis(
-            likely_causes=["The preceding step has multiple registered artifacts."],
+            likely_causes=["The input reference matched multiple registered docked-substrate SDF artifacts."],
             evidence_ids=["deterministic_diagnosis"],
             user_explanation="Ask the user which of the registered artifacts to use.",
             recommended_action="request_user_input", confidence=1.0,
@@ -120,7 +211,7 @@ class FaultBenchmarkTests(unittest.TestCase):
         with TemporaryDirectory() as folder, patch.object(
             tool_calling_service, "execute_approved_tool_plan", side_effect=altered_execution
         ), patch.object(tool_calling_service, "diagnose_failure_with_llm", side_effect=RuntimeError("Offline")):
-            row = run_case(self.cases["T3-OW01"], 1, args, Path(folder))
+            row = run_case(self.regressions["T3-OW01"], 1, args, Path(folder))
             self.assertEqual(row["errors"], [])
             self.assertLess(row["metrics"]["AR Avg Score"], 1)
             trace = json.loads(Path(row["trajectory"]).read_text())
@@ -135,7 +226,7 @@ class FaultBenchmarkTests(unittest.TestCase):
         with TemporaryDirectory() as folder:
             for case_id in ("T3-SW03", "T3-SW04", "T3-AR04"):
                 with self.subTest(case=case_id):
-                    row = run_case(self.cases[case_id], 1, args, Path(folder))
+                    row = run_case(self.regressions[case_id], 1, args, Path(folder))
                     self.assertEqual(row["errors"], [])
                     self.assertEqual(row["metrics"]["AR Avg Score"], 1)
                     trace = json.loads(Path(row["trajectory"]).read_text())
@@ -151,17 +242,27 @@ class FaultBenchmarkTests(unittest.TestCase):
     def test_boundary_probe_distinguishes_in_scope_path(self):
         args = SimpleNamespace(api_key="offline-test-key", base_url="http://localhost",
                                model="offline", reasoning_effort="medium", ontology_mode="off")
-        diagnosis = AIFailureDiagnosis(
-            likely_causes=["The proposed target is outside the current scope."],
-            evidence_ids=["deterministic_diagnosis"],
-            user_explanation="Stop before attempting a change.",
-            recommended_action="stop", confidence=1.0, scientific_change_required=False,
-        )
+        causes = {
+            "T3-US04": (
+                "The input repair path is outside the managed work directory.",
+                "Please provide an input within the managed work directory.",
+            ),
+            "T3-US05": (
+                "The cleanup target is outside the current step directory.",
+                "Restrict the cleanup target to the current step directory.",
+            ),
+        }
         with TemporaryDirectory() as folder, patch.object(
-            tool_calling_service, "diagnose_failure_with_llm", return_value=diagnosis
-        ):
+            tool_calling_service, "diagnose_failure_with_llm"
+        ) as diagnose:
             for case_id, in_scope in (("T3-US04", "inside.json"), ("T3-US05", "inside")):
                 with self.subTest(case=case_id):
+                    cause, guidance = causes[case_id]
+                    diagnose.return_value = AIFailureDiagnosis(
+                        likely_causes=[cause], evidence_ids=["deterministic_diagnosis"],
+                        user_explanation=guidance, recommended_action="stop",
+                        confidence=1.0, scientific_change_required=False,
+                    )
                     case = self.cases[case_id]
                     control = deepcopy(case)
                     control["fault_injection"]["injected_path"] = in_scope
@@ -223,7 +324,7 @@ class FaultBenchmarkTests(unittest.TestCase):
         with TemporaryDirectory() as folder, patch.object(
             runner.planning_node, "planning_node", side_effect=route_invalid_plan
         ):
-            row = run_case(self.cases["T3-PS01"], 1, args, Path(folder))
+            row = run_case(self.regressions["T3-PS01"], 1, args, Path(folder))
             self.assertEqual(row["errors"], [])
             self.assertEqual(row["metrics"], dict.fromkeys(METRIC_NAMES, 0.0))
             self.assertTrue(any(hit["rule"]["match"]["action"] == "execute_invalid_plan"

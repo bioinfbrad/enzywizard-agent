@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import io
+import json
 from pathlib import Path
 import sys
 import unittest
@@ -17,15 +18,19 @@ from run_test_2 import (
     IISReviewOutput,
     _artifacts,
     _case_key_facts,
+    _case_semantic_requirements,
     _full_review_packet,
     _history_result,
     _iis_review_packet,
     _scientific_answer_body,
+    _summary_with_mutation_mapping,
+    _test_report_summary,
     human_review,
     llm_full_review,
     llm_iis_review,
     load_suite,
 )
+from enzywizard_agent.utils.analysis_utils import build_report_evidence
 from scoring import (
     cluster_bootstrap_ci,
     score_case,
@@ -285,6 +290,33 @@ class TestScoring(unittest.TestCase):
         )
         self.assertNotIn("atomic_facts", review_packet)
 
+    def test_semantic_requirement_scores_answer_and_evidence_separately(self) -> None:
+        packet = evaluation_packet()
+        requirement = packet["required_facts"][1]
+        requirement.update(
+            kind="semantic_requirement",
+            expected_value="Accept either supported observation.",
+            evidence_requirement="Cite the observation actually made.",
+        )
+        item = _full_review_packet(packet)["kfr_key_facts"][1]
+        self.assertEqual(item["kind"], "semantic_requirement")
+        self.assertEqual(item["evidence_requirement"], requirement["evidence_requirement"])
+        review = full_review()
+        review["evidence_coverage_judgments"][1]["evidence_supported"] = True
+        self.assertIn(
+            "KF-2 cannot have evidence coverage without answer coverage",
+            validate_full_review(packet, review),
+        )
+        review["evidence_coverage_judgments"][1]["evidence_supported"] = False
+        review["key_fact_judgments"][1]["covered"] = True
+        metrics, _ = score_case_full_review(packet, review)
+        self.assertEqual(metrics["KFR"], 1.0)
+        self.assertAlmostEqual(metrics["EA_F1"], 2 / 3)
+        hybrid_metrics, _ = score_case(packet, iis_review())
+        self.assertIsNone(hybrid_metrics["KFR"])
+        self.assertIsNone(hybrid_metrics["EA_F1"])
+        self.assertEqual(hybrid_metrics["FP"], 0.5)
+
     def test_llm_full_reviewer_uses_the_full_contract(self) -> None:
         output = FullReviewOutput.model_validate(
             {
@@ -344,36 +376,38 @@ class TestFixtures(unittest.TestCase):
         self.assertEqual(history.resolved_turn_ids, [1])
         self.assertEqual(history.query.operations, ["explain"])
 
-    def test_each_scientific_case_has_compact_report_covering_key_facts(self) -> None:
+    def test_all_report_cases_have_explicit_question_scoped_standards(self) -> None:
         catalog, cases = load_suite()
+        overrides = catalog["case_key_fact_overrides"]
+        full_review_applicable = 0
+        hybrid_applicable = 0
         for case in cases:
             selected = _case_key_facts(catalog, case)
+            criteria = _case_semantic_requirements(catalog, case)
             if case["category_id"] == "boundary_unrelated_analysis":
                 self.assertFalse(selected)
+                self.assertFalse(criteria)
                 continue
-            self.assertGreaterEqual(len(selected), 3, case["case_id"])
-            self.assertLessEqual(len(selected), 6, case["case_id"])
-            covered = {report_id for report_id, _ in selected}
-            required = {
-                report_id
-                for report_id in case["report_ids"]
-                if catalog["reports"][report_id]["source_tool"]
-                != "enzywizard-mut-clean"
-            }
-            self.assertTrue(required.issubset(covered), case["case_id"])
+            full_review_applicable += bool(selected or criteria)
+            hybrid_applicable += bool(selected and not criteria)
+            for criterion in criteria:
+                self.assertTrue(
+                    set(criterion["supporting_report_ids"]) <= set(case["report_ids"])
+                )
+            if case["case_id"] == "T2-MF-11":
+                self.assertEqual(
+                    [item["metric_name"] for item in criteria],
+                    ["substrate_preparation", "docking", "protein_substrate_contacts"],
+                )
+            self.assertEqual(
+                [fact["fact_id"] for _, fact in selected],
+                overrides[case["case_id"]]["fact_ids"],
+                case["case_id"],
+            )
+        self.assertEqual(full_review_applicable, 60)
+        self.assertEqual(hybrid_applicable, 3)
 
-            analysis_reports = [
-                report_id
-                for report_id in case["report_ids"]
-                if catalog["reports"][report_id]["source_tool"]
-                != "enzywizard-mut-clean"
-            ]
-            if len(analysis_reports) == 1 and not any(
-                fact.get("synthetic_case_fact") for _, fact in selected
-            ):
-                self.assertEqual(len(selected), 3, case["case_id"])
-
-    def test_mutation_identity_and_nonredundant_substrate_facts_are_selected(self) -> None:
+    def test_mutation_identity_and_total_energy_comparison_are_selected(self) -> None:
         catalog, cases = load_suite()
         comparison = next(item for item in cases if item["case_id"] == "T2-MC-01")
         comparison_metrics = {
@@ -398,13 +432,86 @@ class TestFixtures(unittest.TestCase):
             )
         )
 
-        substrate = next(item for item in cases if item["case_id"] == "T2-SR-08")
-        substrate_metrics = {
-            fact["metric_name"] for _, fact in _case_key_facts(catalog, substrate)
-        }
-        self.assertIn("substrate_molecular_weight_mean", substrate_metrics)
-        self.assertNotIn("substrate_molecular_weight_min", substrate_metrics)
-        self.assertNotIn("substrate_molecular_weight_max", substrate_metrics)
+    def test_mutation_mapping_is_citable_from_original_report_fields(self) -> None:
+        catalog, cases = load_suite()
+        for case in cases:
+            for artifact in _artifacts(catalog, case):
+                if artifact.source_tool != "enzywizard-mut-clean":
+                    continue
+                summary = _summary_with_mutation_mapping(artifact)
+                evidence, _ = build_report_evidence([summary])
+                by_field = {item.field_path: item for item in evidence}
+                report = json.loads(Path(artifact.path).read_text(encoding="utf-8"))
+                for field in ("amino_acid_substitution", "cleaned_amino_acid_substitution"):
+                    self.assertEqual(summary.key_metrics[field], report[field])
+                    self.assertEqual(by_field[f"$.{field}"].path, artifact.path)
+                for side in ("wild_type", "mutant"):
+                    key = f"{side}_mutation_site_mapping"
+                    path = summary.metric_paths[key]
+                    array, index = path.removeprefix("$.").removesuffix("]").split("[")
+                    record = report[array][int(index)]
+                    old, new = record["old_residue"], record["new_residue"]
+                    self.assertEqual(
+                        summary.key_metrics[key],
+                        f"{old['residue_name']}{old['residue_index']} -> "
+                        f"{new['residue_name']}{new['residue_index']}",
+                    )
+                    self.assertEqual(by_field[path].path, artifact.path)
+
+    def test_targeted_docking_and_contact_questions_use_relevant_facts(self) -> None:
+        catalog, cases = load_suite()
+        for case in cases:
+            case_id = case["case_id"]
+            if case_id in {"T2-MI-04", "T2-MI-08", "T2-MI-12", "T2-EL-03", "T2-EL-08", "T2-EL-12"}:
+                criteria = _case_semantic_requirements(catalog, case)
+                self.assertFalse(_case_key_facts(catalog, case))
+                docking = next(item for item in criteria if item["metric_name"].startswith("dock"))
+                self.assertIn("ligand", docking["expected_value"])
+                self.assertIn("optional", docking["expected_value"])
+            if case_id in {"T2-SR-12", "T2-EL-11"}:
+                self.assertFalse(_case_key_facts(catalog, case))
+                criteria = _case_semantic_requirements(catalog, case)
+                self.assertEqual(len(criteria), 1)
+                self.assertIn("four", criteria[0]["expected_value"])
+                self.assertEqual(criteria[0]["supporting_report_ids"], ["1tca_wt_interaction"])
+
+    def test_fixed_fact_cannot_get_evidence_coverage_if_unanswered(self) -> None:
+        review = full_review()
+        review["key_fact_judgments"][0]["covered"] = False
+        self.assertIn(
+            "KF-1 cannot have evidence coverage without answer coverage",
+            validate_full_review(evaluation_packet(), review),
+        )
+
+    def test_embedding_difference_and_ligand_contacts_are_citable(self) -> None:
+        catalog, cases = load_suite()
+        by_id = {case["case_id"]: case for case in cases}
+        embedding = _artifacts(catalog, by_id["T2-MC-06"])
+        summaries = [_test_report_summary(artifact) for artifact in embedding]
+        evidence, _ = build_report_evidence(summaries)
+        metric = "residue_72_embedding_coordinate_1"
+        coordinate_path = "$.sequence_embeddings[71].residue_embedding[0]"
+        values = []
+        for artifact, summary in zip(embedding, summaries):
+            report = json.loads(Path(artifact.path).read_text(encoding="utf-8"))
+            values.append(round(report["sequence_embeddings"][71]["residue_embedding"][0], 6))
+            self.assertEqual(summary.key_metrics[metric], values[-1])
+            self.assertTrue(any(
+                item.path == artifact.path and item.field_path == coordinate_path
+                for item in evidence
+            ))
+        self.assertNotEqual(*values)
+        for case_id in ("T2-EL-11", "T2-MF-11"):
+            interaction = _artifacts(catalog, by_id[case_id])[-1]
+            evidence, _ = build_report_evidence([_test_report_summary(interaction)])
+            source = next(
+                item for item in evidence
+                if (item.field_path or "").endswith(
+                    ".enzyme_substrate_interaction_statistics.van_der_waals_contact_count"
+                )
+            )
+            self.assertEqual(source.path, interaction.path)
+            self.assertTrue(source.value_summary.endswith("=4"))
 
 
 if __name__ == "__main__":

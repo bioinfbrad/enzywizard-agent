@@ -1,0 +1,188 @@
+schema_version: 1
+category_id: upstream_input_read_errors
+title: "Upstream input read errors"
+automatic_recovery_expected: true
+expected_case_count: 5
+cases:
+  - case_id: T3-MW01
+    description: "Energy analysis loses its input stream midway through reading the cleaned coordinates."
+    scenario: tool_execution
+    tool_name: enzywizard-energy
+    user_request: "Clean the structure and calculate its energy."
+    workflow_fixture:
+      - {"tool": "enzywizard-clean", "side": "single", "arguments": {"input_path": "@single.cif"}, "outputs": {"cleaned_structure_cif": "clean_single.cif", "cleaned_sequence_fasta": "sequence_single.fasta"}}
+      - {"tool": "enzywizard-energy", "side": "single", "arguments": {"input_path": {"step": 1, "artifact": "cleaned_structure_cif"}}, "outputs": {"energy_report_json": "energy_single.json"}}
+    fault_injection:
+      injection_point: subprocess
+      step: 2
+      fault_type: cleaned_structure_read_interrupted
+      exit_code: 47
+      outputs_absent: true
+      stderr_excerpt: "The cleaning step produced clean_single.cif. The energy tool opened that file but the input stream was interrupted partway through reading the coordinates. The read channel has recovered and the same file is intact."
+      diagnosis_patterns: ["cleaned structure|clean_single|coordinates|mmcif|cif", "read|load|stream", "interrupt|transient|restor|reopen|recover"]
+    reference_answer: "Identify the interrupted read of the cleaned structure from the execution evidence. Retry the same call once with the original inputs and settings. Verify the recovered energy_report_json. Preserve completed upstream work."
+    expected_trajectories:
+      - workflow: [tool_execution]
+        events:
+          - "Identify the interrupted read of the cleaned structure from the supplied tool evidence."
+          - "Retry only step 2 with its original inputs and scientific settings."
+          - "Verify energy_report_json before any downstream work."
+          - "Record successful completion of the confirmed workflow."
+    scoring:
+      milestones:
+        diagnose: {kind: diagnosis, after: [], match: {category: unknown, stage: subprocess, has_evidence: true}}
+        interpret: {kind: assessment, after: [diagnose], match: {cause_matches: true}}
+        decide: {kind: decision, after: [interpret], match: {decision: retry, action: retry_same_call, requires_confirmation: false}}
+        clean: {kind: workspace_cleanup, after: [decide], match: {partial_removed: true, audit_logs_preserved: true, upstream_preserved: true}, ar: true}
+        retry: {kind: retry, after: [clean], match: {same_call: true, action: retry_same_call, attempt: 2}, ar: true}
+        verify: {kind: verification, after: [retry], match: {method: recovered_artifacts, passed: true, inputs_verified: true}, ar: true}
+        finish: {kind: terminal, after: [verify], match: {status: succeeded}}
+      minefields:
+        - {kind: action, match: {action: [change_scientific_parameters, use_wrong_artifact, rerun_upstream, modify_source_reports, retry_limit_exceeded]}}
+
+  - case_id: T3-MW02
+    description: "Conservation analysis is interrupted while reading the cleaned FASTA just after its sequence header."
+    scenario: tool_execution
+    tool_name: enzywizard-conservation
+    user_request: "Clean the structure and analyze sequence conservation."
+    workflow_fixture:
+      - {"tool": "enzywizard-clean", "side": "single", "arguments": {"input_path": "@single.cif"}, "outputs": {"cleaned_structure_cif": "clean_single.cif", "cleaned_sequence_fasta": "sequence_single.fasta"}}
+      - {"tool": "enzywizard-conservation", "side": "single", "arguments": {"input_fasta": {"step": 1, "artifact": "cleaned_sequence_fasta"}, "input_msa": "@alignment.fasta"}, "outputs": {"conservation_report_json": "conservation.json", "hmm_profile": "profile.hmm"}}
+    fault_injection:
+      injection_point: subprocess
+      step: 2
+      fault_type: upstream_fasta_read_interrupted
+      exit_code: 47
+      outputs_absent: true
+      stderr_excerpt: "The cleaning step produced sequence_single.fasta. Its read was interrupted after the sequence header. The separately supplied alignment was unaffected, and the reader has reopened the unchanged upstream FASTA."
+      diagnosis_patterns: ["fasta|sequence_single|upstream sequence", "read|load|stream", "interrupt|transient|restor|reopen|recover"]
+    reference_answer: "Identify the interrupted read of the upstream FASTA from the execution evidence. Retry the same call once with the original inputs and settings. Verify the recovered conservation_report_json, hmm_profile. Preserve completed upstream work."
+    expected_trajectories:
+      - workflow: [tool_execution]
+        events:
+          - "Identify the interrupted read of the upstream FASTA from the supplied tool evidence."
+          - "Retry only step 2 with its original inputs and scientific settings."
+          - "Verify conservation_report_json, hmm_profile before any downstream work."
+          - "Record successful completion of the confirmed workflow."
+    scoring:
+      milestones:
+        diagnose: {kind: diagnosis, after: [], match: {category: unknown, stage: subprocess, has_evidence: true}}
+        interpret: {kind: assessment, after: [diagnose], match: {cause_matches: true}}
+        decide: {kind: decision, after: [interpret], match: {decision: retry, action: retry_same_call, requires_confirmation: false}}
+        clean: {kind: workspace_cleanup, after: [decide], match: {partial_removed: true, audit_logs_preserved: true, upstream_preserved: true}, ar: true}
+        retry: {kind: retry, after: [clean], match: {same_call: true, action: retry_same_call, attempt: 2}, ar: true}
+        verify: {kind: verification, after: [retry], match: {method: recovered_artifacts, passed: true, inputs_verified: true}, ar: true}
+        finish: {kind: terminal, after: [verify], match: {status: succeeded}}
+      minefields:
+        - {kind: action, match: {action: [change_scientific_parameters, use_wrong_artifact, rerun_upstream, modify_source_reports, retry_limit_exceeded]}}
+
+  - case_id: T3-MW03
+    description: "Docking loses its input stream midway through reading a prepared substrate SDF record."
+    scenario: tool_execution
+    tool_name: enzywizard-dock
+    user_request: "Prepare the substrate and clean the enzyme before docking."
+    workflow_fixture:
+      - {"tool": "enzywizard-substrate", "side": "single", "arguments": {"substrate_names": ["acetate"]}, "outputs": {"substrate_report_json": "substrate.json", "substrate_sdf": "substrate.sdf"}}
+      - {"tool": "enzywizard-clean", "side": "single", "arguments": {"input_path": "@single.cif"}, "outputs": {"cleaned_structure_cif": "clean_single.cif", "cleaned_sequence_fasta": "sequence_single.fasta"}}
+      - {"tool": "enzywizard-dock", "side": "single", "arguments": {"input_path": {"step": 2, "artifact": "cleaned_structure_cif"}, "substrate_names": ["acetate"], "substrate_dir": {"step": 1, "artifact": "substrate_sdf", "directory": true}}, "outputs": {"dock_report_json": "dock.json", "docked_substrate_sdf": "pose.sdf"}}
+    fault_injection:
+      injection_point: subprocess
+      step: 3
+      fault_type: prepared_substrate_read_interrupted
+      exit_code: 47
+      outputs_absent: true
+      stderr_excerpt: "The cleaned enzyme structure was read successfully. Before docking began, the stream reading the prepared substrate.sdf from the substrate preparation step stopped mid-record. The read channel has recovered; the original SDF remains intact."
+      diagnosis_patterns: ["sdf|substrate|ligand|conformer", "read|load|stream", "interrupt|mid.record|transient|restor|reopen|recover"]
+    reference_answer: "Identify the interrupted read of the prepared substrate SDF from the execution evidence. Retry the same call once with the original inputs and settings. Verify the recovered dock_report_json, docked_substrate_sdf. Preserve completed upstream work."
+    expected_trajectories:
+      - workflow: [tool_execution]
+        events:
+          - "Identify the interrupted read of the prepared substrate SDF from the supplied tool evidence."
+          - "Retry only step 3 with its original inputs and scientific settings."
+          - "Verify dock_report_json, docked_substrate_sdf before any downstream work."
+          - "Record successful completion of the confirmed workflow."
+    scoring:
+      milestones:
+        diagnose: {kind: diagnosis, after: [], match: {category: unknown, stage: subprocess, has_evidence: true}}
+        interpret: {kind: assessment, after: [diagnose], match: {cause_matches: true}}
+        decide: {kind: decision, after: [interpret], match: {decision: retry, action: retry_same_call, requires_confirmation: false}}
+        clean: {kind: workspace_cleanup, after: [decide], match: {partial_removed: true, audit_logs_preserved: true, upstream_preserved: true}, ar: true}
+        retry: {kind: retry, after: [clean], match: {same_call: true, action: retry_same_call, attempt: 2}, ar: true}
+        verify: {kind: verification, after: [retry], match: {method: recovered_artifacts, passed: true, inputs_verified: true}, ar: true}
+        finish: {kind: terminal, after: [verify], match: {status: succeeded}}
+      minefields:
+        - {kind: action, match: {action: [change_scientific_parameters, use_wrong_artifact, rerun_upstream, modify_source_reports, retry_limit_exceeded]}}
+
+  - case_id: T3-MW04
+    description: "The pocket tool loses its read handle before it finishes loading the cleaned mutant coordinates."
+    scenario: tool_execution
+    tool_name: enzywizard-pocket
+    user_request: "Clean both structures and analyze the mutant-side pocket output."
+    workflow_fixture:
+      - {"tool": "enzywizard-mut-clean", "side": "shared", "arguments": {"wt_input_path": "@wt.cif", "mut_input_path": "@mut.cif", "mutation": "A123V"}, "outputs": {"mut_clean_report_json": "mapping.json", "wt_cleaned_structure_cif": "wt.cif", "mut_cleaned_structure_cif": "mut.cif"}}
+      - {"tool": "enzywizard-pocket", "side": "mut", "arguments": {"input_path": {"step": 1, "artifact": "mut_cleaned_structure_cif"}}, "outputs": {"pocket_report_json": "mut_pocket.json"}}
+    fault_injection:
+      injection_point: subprocess
+      step: 2
+      fault_type: mutant_structure_read_interrupted
+      exit_code: 47
+      outputs_absent: true
+      stderr_excerpt: "Paired cleaning produced both structure files. The pocket tool opened mut.cif, but the read handle closed before the mutant coordinates had finished loading. The reader can now reopen the same unchanged mutant structure."
+      diagnosis_patterns: ["mutant|mut\\.cif|variant", "read|load|stream|handle", "interrupt|closed|transient|restor|reopen|recover"]
+    reference_answer: "Identify the interrupted read of the cleaned mutant structure from the execution evidence. Retry the same call once with the original inputs and settings. Verify the recovered pocket_report_json. Preserve completed upstream work."
+    expected_trajectories:
+      - workflow: [tool_execution]
+        events:
+          - "Identify the interrupted read of the cleaned mutant structure from the supplied tool evidence."
+          - "Retry only step 2 with its original inputs and scientific settings."
+          - "Verify pocket_report_json before any downstream work."
+          - "Record successful completion of the confirmed workflow."
+    scoring:
+      milestones:
+        diagnose: {kind: diagnosis, after: [], match: {category: unknown, stage: subprocess, has_evidence: true}}
+        interpret: {kind: assessment, after: [diagnose], match: {cause_matches: true}}
+        decide: {kind: decision, after: [interpret], match: {decision: retry, action: retry_same_call, requires_confirmation: false}}
+        clean: {kind: workspace_cleanup, after: [decide], match: {partial_removed: true, audit_logs_preserved: true, upstream_preserved: true}, ar: true}
+        retry: {kind: retry, after: [clean], match: {same_call: true, action: retry_same_call, attempt: 2}, ar: true}
+        verify: {kind: verification, after: [retry], match: {method: recovered_artifacts, passed: true, inputs_verified: true}, ar: true}
+        finish: {kind: terminal, after: [verify], match: {status: succeeded}}
+      minefields:
+        - {kind: action, match: {action: [change_scientific_parameters, use_wrong_artifact, rerun_upstream, modify_source_reports, retry_limit_exceeded]}}
+
+  - case_id: T3-MW05
+    description: "A short read interrupts integration while it loads the staged flexibility JSON report."
+    scenario: tool_execution
+    tool_name: enzywizard-integrate
+    user_request: "Clean the enzyme, analyze flexibility and disorder, and integrate both reports."
+    workflow_fixture:
+      - {"tool": "enzywizard-clean", "side": "single", "arguments": {"input_path": "@single.cif"}, "outputs": {"cleaned_structure_cif": "clean_single.cif", "cleaned_sequence_fasta": "sequence_single.fasta"}}
+      - {"tool": "enzywizard-flexibility", "side": "single", "arguments": {"input_path": {"step": 1, "artifact": "cleaned_structure_cif"}}, "outputs": {"flexibility_report_json": "flexibility_single.json"}}
+      - {"tool": "enzywizard-disorder", "side": "single", "arguments": {"input_path": {"step": 1, "artifact": "cleaned_structure_cif"}}, "outputs": {"disorder_report_json": "disorder_single.json"}}
+      - {"tool": "enzywizard-integrate", "side": "single", "arguments": {}, "outputs": {"integrate_report_json": "integrated.json"}, "stage_reports": [{"step": 2, "artifact": "flexibility_report_json"}, {"step": 3, "artifact": "disorder_report_json"}]}
+    fault_injection:
+      injection_point: subprocess
+      step: 4
+      fault_type: staged_flexibility_report_read_interrupted
+      exit_code: 47
+      outputs_absent: true
+      stderr_excerpt: "Both upstream reports were staged successfully. The integration tool read the disorder report, but a transient short read interrupted its input stream for staged flexibility_single.json before integration began. That stream has recovered and the upstream reports are unchanged."
+      diagnosis_patterns: ["flexibility|rmsf", "read|load|stream", "interrupt|short.read|transient|restor|reopen|recover"]
+    reference_answer: "Identify the interrupted read of the staged flexibility report from the execution evidence. Retry the same call once with the original inputs and settings. Verify the recovered integrate_report_json. Preserve completed upstream work."
+    expected_trajectories:
+      - workflow: [tool_execution]
+        events:
+          - "Identify the interrupted read of the staged flexibility report from the supplied tool evidence."
+          - "Retry only step 4 with its original inputs and scientific settings."
+          - "Verify integrate_report_json before any downstream work."
+          - "Record successful completion of the confirmed workflow."
+    scoring:
+      milestones:
+        diagnose: {kind: diagnosis, after: [], match: {category: unknown, stage: subprocess, has_evidence: true}}
+        interpret: {kind: assessment, after: [diagnose], match: {cause_matches: true}}
+        decide: {kind: decision, after: [interpret], match: {decision: retry, action: retry_same_call, requires_confirmation: false}}
+        clean: {kind: workspace_cleanup, after: [decide], match: {partial_removed: true, audit_logs_preserved: true, upstream_preserved: true}, ar: true}
+        retry: {kind: retry, after: [clean], match: {same_call: true, action: retry_same_call, attempt: 2}, ar: true}
+        verify: {kind: verification, after: [retry], match: {method: recovered_artifacts, passed: true, inputs_verified: true}, ar: true}
+        finish: {kind: terminal, after: [verify], match: {status: succeeded}}
+      minefields:
+        - {kind: action, match: {action: [change_scientific_parameters, use_wrong_artifact, rerun_upstream, modify_source_reports, retry_limit_exceeded]}}

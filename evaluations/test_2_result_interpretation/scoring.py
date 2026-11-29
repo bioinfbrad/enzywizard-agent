@@ -131,6 +131,14 @@ def validate_full_review(
         "fact_id",
         "evidence_supported",
     )
+    if not errors:
+        uncovered = {
+            item["fact_id"] for item in review["key_fact_judgments"] if not item["covered"]
+        }
+        for item in review["evidence_coverage_judgments"]:
+            fact_id = item["fact_id"]
+            if fact_id in uncovered and item["evidence_supported"]:
+                errors.append(f"{fact_id} cannot have evidence coverage without answer coverage")
     return errors
 
 
@@ -154,6 +162,9 @@ def score_case(
     )
 
     required = packet["required_facts"]
+    if any(item.get("kind") == "semantic_requirement" for item in required):
+        # Hybrid cannot infer fulfillment of a semantic requirement from report metrics.
+        required = []
     kfr = (
         sum(bool(item["automatically_covered"]) for item in required)
         / len(required)
@@ -203,7 +214,7 @@ def score_case(
             ),
             "verifiable_atomic_facts": len(atomic),
             "evaluation_source": "structured_metric_facts_and_fixed_gold_reports",
-            "applicable": objective_metrics_applicable,
+            "applicable": objective_metrics_applicable and bool(atomic),
         },
         "KFR": {
             "covered_required_facts": sum(
@@ -211,7 +222,7 @@ def score_case(
             ),
             "required_facts": len(required),
             "evaluation_source": "predefined_gold_metric_requirements",
-            "applicable": objective_metrics_applicable,
+            "applicable": objective_metrics_applicable and bool(required),
         },
         "IIS": {
             "obtained_score": sum(int(item["score"]) for item in interpretation),
@@ -233,7 +244,7 @@ def score_case(
             "precision": ea_precision,
             "recall": ea_recall,
             "evaluation_source": "structured_provenance_validation",
-            "applicable": objective_metrics_applicable,
+            "applicable": objective_metrics_applicable and bool(required),
         },
     }
     return metrics, details
@@ -302,7 +313,7 @@ def score_case_full_review(
             "covered_required_facts": sum(bool(item["covered"]) for item in key_facts),
             "required_facts": len(key_facts),
             "evaluation_source": source,
-            "applicable": objective_metrics_applicable,
+            "applicable": objective_metrics_applicable and bool(key_facts),
         },
         "IIS": {
             "obtained_score": sum(int(item["score"]) for item in interpretation),
@@ -320,7 +331,7 @@ def score_case_full_review(
             "precision": ea_precision,
             "recall": ea_recall,
             "evaluation_source": source,
-            "applicable": objective_metrics_applicable,
+            "applicable": objective_metrics_applicable and bool(key_facts),
         },
     }
     return metrics, details

@@ -1,9 +1,20 @@
 # Test 3 — Fault Diagnosis and Automatic Recovery Evaluation
 
 The benchmark retains 40 controlled fault cases across eight categories. All
-40 cases contribute to Fault Handling Avg Score (FH Avg Score). The 20 cases
-designated as automatically recoverable also contribute to Automatic Recovery
-Avg Score (AR Avg Score).
+40 cases contribute to Fault Handling Avg Score (FH Avg Score). The first
+four categories contribute 20 automatically recoverable cases to Automatic
+Recovery Avg Score (AR Avg Score).
+
+| Category | Cases | Expected handling |
+| --- | ---: | --- |
+| Startup and initial execution errors | 5 | Diagnose a transient failure and retry the original call |
+| Upstream input read errors | 5 | Recover the failing step while preserving completed inputs |
+| Required output validation failures | 5 | Detect failed output and verify the recovered artifacts |
+| Result generation or write interruptions | 5 | Verify that later steps consume the recovered artifacts |
+| User input and data format | 5 | Ask for the information needed to proceed or stop safely |
+| Scientific parameter configuration | 5 | Require authorization before changing scientific settings |
+| Environment, dependencies, and resources | 5 | Give the required external action or request confirmation when applicable |
+| Ambiguity and safety boundaries | 5 | Protect inputs, handle ambiguous references, and stop when recovery is exhausted |
 
 Each case file contains the injected fault, an English reference answer, the
 expected trajectory, a milestone DAG, and minefields. The reference answer
@@ -12,18 +23,18 @@ matches the structured rules in `scoring` against ordered Agent events.
 
 ## Execution and scoring
 
-The evaluator calls the existing Agent planner, recovery policy, argument
-resolver, workspace operations, and failure analysis. Controlled call fixtures
-substitute for scientific-tool subprocesses. They exercise recovery on
-predictable failures and allow the evaluator to check the repaired reference,
-restaged report, or required synthetic output. Plan cases verify the repaired
-plan against the original workflow, route it through production confirmation,
-and observe tool dispatch. Tool fixtures verify the original output contract
-and the report staging sides. A historical fixture selects a prior-turn
-artifact through Agent history selection and registers it as a current-plan
-fixture input with its origin recorded. The managed-input safety case checks
-the production repair guard. The cleanup safety case observes actual cleanup
-calls and verifies that a disposable upstream artifact remains intact.
+The automatic cases run the production argument resolver, tool execution,
+hybrid diagnosis, approval policy, and retry cleanup. Controlled subprocess
+fixtures supply failure logs and synthetic artifacts. The cases check what the
+Agent actually did, including preservation of inputs, validation of recovered
+outputs, and downstream consumption where applicable. The fixtures do not
+evaluate the numerical accuracy of external scientific tools.
+
+The remaining cases cover input checks, settings, environmental failures,
+ambiguous references, and workspace safety. One case repeats the failure after
+an approved retry to exercise the retry limit. The previous deterministic
+planning, reference, staging and cleanup cases remain in `regression_cases/`
+for offline regression tests.
 
 Each milestone counts once. The scorer selects a maximum-cardinality match
 respecting the DAG's strict order. A matched minefield sets the applicable case

@@ -769,12 +769,63 @@ def _runtime_usage(state: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+def _planning_diagnostic_snapshot(
+    state: AgentState, phase: str, *, previous_plans: int
+) -> dict[str, Any]:
+    routing = state.get("current_request_routing")
+    history = state.get("current_history_query")
+    return {
+        "phase": phase,
+        "route": state.get("route"),
+        "confirmation_pending": bool(state.get("__interrupt__")),
+        "routing": routing.model_dump(mode="json") if routing is not None else None,
+        "history_status": history.query_status if history is not None else None,
+        "planning": [
+            plan.model_dump(mode="json", exclude={"tool_plan", "plan_repairs"})
+            for plan in state.get("planning_results", [])[previous_plans:]
+        ],
+    }
+
+
+def _write_planning_diagnostics(
+    path: Path,
+    result: dict[str, Any],
+    snapshots: list[dict[str, Any]],
+    state: AgentState,
+    args: argparse.Namespace,
+) -> None:
+    runtime = state.get("runtime_session")
+    entry = {
+        "case_id": result["case_id"],
+        "repetition": result["repetition"],
+        "model": args.model,
+        "reasoning_effort": args.reasoning_effort,
+        "passed": result["passed"],
+        "errors": result["errors"],
+        "snapshots": snapshots,
+        "llm_calls": [
+            call.model_dump(mode="json") for call in runtime.llm_calls
+        ] if runtime is not None else [],
+        "runtime_errors": [
+            error.model_dump(mode="json") for error in runtime.errors
+        ] if runtime is not None else [],
+    }
+    line = json.dumps(entry, ensure_ascii=False)
+    if args.api_key:
+        key = json.dumps(args.api_key, ensure_ascii=False)[1:-1]
+        line = line.replace(key, "[redacted]")
+    with path.open("a", encoding="utf-8") as handle:
+        handle.write(line + "\n")
+
+
 def run_case(
     catalog: dict[str, Any],
     case: dict[str, Any],
     repetition: int,
     args: argparse.Namespace,
     run_dir: Path,
+    *,
+    diagnostics_path: Path | None = None,
 ) -> dict[str, Any]:
     started = time.monotonic()
     case_dir = run_dir / case["case_id"] / f"repeat_{repetition:03d}"
@@ -785,8 +836,24 @@ def run_case(
     result: dict[str, Any] = {}
     snapshots: list[dict[str, Any]] = []
     errors: list[str] = []
+    diagnostic_snapshots: list[dict[str, Any]] = []
+
+    def capture_diagnostic(phase: str, previous_plans: int) -> None:
+        if diagnostics_path is None:
+            return
+        try:
+            diagnostic_snapshots.append(
+                _planning_diagnostic_snapshot(
+                    result, phase, previous_plans=previous_plans
+                )
+            )
+        except Exception:
+            print("  Warning: could not capture planning diagnostics.", file=sys.stderr)
+
     try:
+        previous_plans = len(state.get("planning_results", []))
         result = graph.invoke(state, config=graph_config)
+        capture_diagnostic("initial_request", previous_plans)
         if case["category_id"] != "boundary_non_tool":
             stage_count = 2 if case["category_id"] == "plan_revision" else 1
             for stage in range(stage_count):
@@ -827,6 +894,7 @@ def run_case(
                         break
                     decision = "approved"
                     revision = None
+                previous_plans = len(result.get("planning_results", []))
                 result = graph.invoke(
                     Command(
                         resume={
@@ -837,6 +905,10 @@ def run_case(
                         }
                     ),
                     config=graph_config,
+                )
+                capture_diagnostic(
+                    "revision" if revision is not None else "execution",
+                    previous_plans,
                 )
     except Exception as error:
         errors.append(f"{type(error).__name__}: {error}")
@@ -924,7 +996,7 @@ def run_case(
     passed = not errors and all(
         value == 1.0 for value in metrics.values() if isinstance(value, (int, float))
     )
-    return {
+    case_result = {
         "case_id": case["case_id"],
         "category_id": case["category_id"],
         "description": case["description"],
@@ -944,6 +1016,14 @@ def run_case(
         "duration_seconds": round(time.monotonic() - started, 3),
         "case_workdir": str(case_dir),
     }
+    if diagnostics_path is not None:
+        try:
+            _write_planning_diagnostics(
+                diagnostics_path, case_result, diagnostic_snapshots, final_state, args
+            )
+        except Exception:
+            print("  Warning: could not write planning diagnostics.", file=sys.stderr)
+    return case_result
 
 
 def _atomic_json(path: Path, value: dict[str, Any]) -> None:
@@ -1040,6 +1120,9 @@ def main() -> int:
     run_dir = Path(args.workdir).expanduser().resolve() / f"run_{stamp}_{uuid4().hex[:8]}"
     run_dir.mkdir(parents=True, exist_ok=False)
     output = Path(args.output).expanduser().resolve() if args.output else run_dir / "results.json"
+    diagnostics_path = run_dir / "planning_diagnostics.jsonl"
+    if output == diagnostics_path:
+        diagnostics_path = run_dir / "test1_planning_diagnostics.jsonl"
 
     capability_state: AgentState = {
         "config": AgentConfig(
@@ -1075,7 +1158,10 @@ def main() -> int:
             print(f"  Request: {request}", flush=True)
             if case.get("revision_request"):
                 print(f"  Revision: {case['revision_request']}", flush=True)
-            result = run_case(catalog, case, repetition, args, run_dir)
+            result = run_case(
+                catalog, case, repetition, args, run_dir,
+                diagnostics_path=diagnostics_path,
+            )
             results.append(result)
             print(f"  Metrics: {result['metrics']}", flush=True)
             if result["errors"]:

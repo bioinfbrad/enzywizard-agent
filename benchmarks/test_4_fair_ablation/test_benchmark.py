@@ -10,9 +10,12 @@ import unittest
 from unittest.mock import patch
 
 from enzywizard_agent.data_models.request_routing import RequestRoutingOutput, RequestRoutingResult
-from enzywizard_agent.services.knowledge_retrieval_service import enrich_messages_with_fair_terms
+from enzywizard_agent.services.knowledge_retrieval_service import (
+    enrich_messages_with_fair_terms, load_fair_terms, retrieve_terminology,
+)
 from langchain_core.messages import HumanMessage
 
+import cases as case_suite
 from cases import load_suite
 from compare_conditions import MATCHED, compare as compare_conditions
 import conversation
@@ -27,6 +30,27 @@ class DefinitionBenchmarkTests(unittest.TestCase):
         cls.catalog, cases, _ = load_suite()
         cls.cases = {case["case_id"]: case for case in cases}
 
+    def test_definition_follow_ups_keep_the_target_retrievable(self):
+        entries = load_fair_terms()
+        for case in self.cases.values():
+            with self.subTest(case_id=case["case_id"]):
+                self.assertIn(f"‘{case['target_term']}’", case["definition_question"])
+                matches = retrieve_terminology(entries, case["definition_question"], user_input=True)
+                self.assertIn(case["target_term"], [match.entry["term"] for match in matches])
+
+    def test_follow_up_without_the_target_is_rejected(self):
+        read_yaml = case_suite._yaml
+
+        def replace_question(path):
+            data = read_yaml(path)
+            if path.name == "01_single_report_interpretation.yaml":
+                data["cases"][0]["definition_question"] = "What does that first metric mean?"
+            return data
+
+        with patch.object(case_suite, "_yaml", side_effect=replace_question):
+            with self.assertRaisesRegex(ValueError, "T2-SR-01: the follow-up must explicitly name"):
+                load_suite()
+
     def test_binary_denominator_and_clustered_uncertainty(self):
         rows = [
             {"case_id": cid, "repetition": rep, "score": score}
@@ -36,14 +60,15 @@ class DefinitionBenchmarkTests(unittest.TestCase):
         self.assertAlmostEqual(stat["mean"], 1 / 3)
         self.assertAlmostEqual(stat["bootstrap_95_ci"]["lower"], 1 / 3)
         self.assertAlmostEqual(stat["bootstrap_95_ci"]["upper"], 1 / 3)
-        rows[-1]["score"] = None
+        rows[3]["score"] = None
         stat = summarize(rows, ["A", "B"], 3, iterations=100, seed=42)
         self.assertFalse(stat["complete_reviews"])
-        self.assertEqual(stat["scored_case_runs"], 5)
-        self.assertAlmostEqual(stat["mean"], 1 / 3)
-        self.assertEqual(stat["bootstrap_95_ci"], {"lower": 1 / 3, "upper": 1 / 3})
-        rows[-2]["score"] = None
-        stat = summarize(rows, ["A", "B"], 3, iterations=100, seed=42)
+        self.assertEqual(stat["scored_case_runs"], 6)
+        self.assertEqual(stat["missing_reviews_scored_as_zero"], 1)
+        self.assertAlmostEqual(stat["mean"], 1 / 6)
+        self.assertEqual(stat["bootstrap_95_ci"], {"lower": 0.0, "upper": 1 / 3})
+        self.assertIsNone(rows[3]["score"])
+        stat = summarize(rows[:-2], ["A", "B"], 3, iterations=100, seed=42)
         self.assertNotIn("bootstrap_95_ci", stat)
 
     def test_invalid_judge_decision_is_retried_once(self):
@@ -85,6 +110,10 @@ class DefinitionBenchmarkTests(unittest.TestCase):
         results = compare_conditions(docs, iterations=100, seed=42)
         self.assertEqual(results["CDA_differences"]["retrieve_minus_control"]["bootstrap_95_ci"],
                          {"lower": 1.0, "upper": 1.0})
+        missing = deepcopy(docs)
+        missing["retrieve"]["results"][0]["score"] = None
+        results = compare_conditions(missing, iterations=100, seed=42)
+        self.assertAlmostEqual(results["CDA_differences"]["retrieve_minus_control"]["mean"], 5 / 6)
         mismatched = deepcopy(docs)
         mismatched["control"]["metadata"]["model"] = "different"
         with self.assertRaises(ValueError):
@@ -107,7 +136,7 @@ class DefinitionBenchmarkTests(unittest.TestCase):
         self.assertEqual((agreement["agreement"], agreement["cohens_kappa"]), (1.0, 1.0))
 
     def test_normal_follow_up_history_and_ontology_mode(self):
-        case = self.cases["T2-MF-07"]
+        case = self.cases["T2-MF-12"]
         route = RequestRoutingResult(
             turn_id=3, routing_status="succeeded", route="request_to_analysis",
             summary="Definition question.", error_message="",
@@ -120,16 +149,21 @@ class DefinitionBenchmarkTests(unittest.TestCase):
             ),
         )
 
-        def report_answer(state, _reports, *, historical):
+        def report_answer(state, reports, *, historical):
             self.assertEqual(historical, state["current_turn_id"] == 2)
             self.assertEqual(len(state["analysis_results"]), state["current_turn_id"] - 1)
             if historical:
                 self.assertEqual(state["current_history_query"].resolved_turn_ids, [1])
-            enrich_messages_with_fair_terms(state, stage="analysis.scientific_narrative",
-                                            messages=[HumanMessage(content="Report task.")])
+            context = conversation.analysis_service._analysis_retrieval_context(
+                [conversation._test_report_summary(report) for report in reports],
+            )
+            enrich_messages_with_fair_terms(
+                state, stage="analysis.scientific_narrative",
+                messages=[HumanMessage(content="Report task.")], retrieval_context=context,
+            )
             return conversation.analysis_service._empty_result(
                 state, response_mode="scientific_result", summary="Prior report summary.",
-                final_answer="Prior scientific report answer.",
+                final_answer="The reports show modeled trends and uncertainties.",
             )
 
         def answer_definition(state, *, stage, llm, messages):
@@ -168,7 +202,12 @@ class DefinitionBenchmarkTests(unittest.TestCase):
                         self.assertEqual(audit["total_injected_terms"], 0)
                     elif mode == "control":
                         self.assertTrue(audit["control_count_matches"])
+                        self.assertFalse(audit["target_injected_in_session"])
                     case_dir = Path(row["case_workdir"])
+                    if mode == "control":
+                        records = json.loads((case_dir / "retrieval_audit.json").read_text())["records"]
+                        prior = next(record for record in records if record["turn_id"] == 2)
+                        self.assertGreater(prior["injected_term_count"], 0)
                     saved = json.loads((case_dir / "conversation.json").read_text())
                     self.assertEqual(saved["ontology_mode"], mode)
                     self.assertEqual(saved["definition_turn"], 3)
@@ -183,7 +222,8 @@ class DefinitionBenchmarkTests(unittest.TestCase):
             case.side_effect = lambda _catalog, selected, repetition, *_: {
                 "case_id": selected["case_id"], "repetition": repetition,
                 "category_id": selected["category_id"], "score": 1, "errors": [],
-                "packet": {"target_term": selected["target_term"], "answer": "Example answer."},
+                "packet": {"target_term": selected["target_term"], "answer": "Example answer.",
+                           "reference_definition": selected["reference_definition"]},
                 "judge": {"correct": 1, "reason": "Correct."},
             }
             with patch.object(sys, "argv", [
@@ -198,6 +238,8 @@ class DefinitionBenchmarkTests(unittest.TestCase):
             self.assertEqual(result["summary"]["metrics"]["CDA"]["bootstrap_95_ci"], {"lower": 1.0, "upper": 1.0})
             sample = json.loads((run / "human_review.json").read_text())
             self.assertIsNone(sample["cases"][0]["score"])
+            self.assertEqual(sample["cases"][0]["reference_definition"],
+                             self.cases["T2-SR-01"]["reference_definition"])
             self.assertNotIn("ontology_mode", sample)
             self.assertTrue((run / "judge_review.json").is_file())
             self.assertTrue((run / "results.csv").is_file())

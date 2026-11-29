@@ -2,7 +2,7 @@ schema_version: 2
 test_id: test_2_result_interpretation
 title: "Scientific Result Interpretation and Evidence Traceability Evaluation"
 
-key_fact_policy_version: question_scope_v6
+key_fact_policy_version: question_scope_v9
 case_key_fact_overrides:
   T2-SR-01:
     fact_ids: []

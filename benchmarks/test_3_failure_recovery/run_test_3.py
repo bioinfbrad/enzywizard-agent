@@ -53,6 +53,7 @@ from enzywizard_agent.utils.tool_execution_utils import (
 )
 
 from scoring import METRIC_NAMES, score_case, summarize_metrics, validate_contract
+from hybrid_fixtures import build_calls, run_workflow
 
 
 ROOT = Path(__file__).resolve().parent
@@ -144,6 +145,17 @@ def validate_suite(catalog: dict[str, Any], cases: list[dict[str, Any]]) -> None
             raise ValueError(f"{case['case_id']}: unknown tool {case['tool_name']}")
         if case["scenario"] not in {"plan_validation", "tool_execution", "preflight", "safety_boundary"}:
             raise ValueError(f"{case['case_id']}: unknown scenario")
+        if case["automatic_recovery_category"] and "workflow_fixture" not in case:
+            raise ValueError(f"{case['case_id']}: automatic cases require a hybrid workflow fixture")
+        if "workflow_fixture" in case:
+            workflow = case["workflow_fixture"]
+            target = case["fault_injection"].get("step")
+            if (
+                not isinstance(target, int) or not 1 <= target <= len(workflow)
+                or workflow[target - 1]["tool"] != case["tool_name"]
+                or any(step["tool"] not in specs or not step["outputs"] for step in workflow)
+            ):
+                raise ValueError(f"{case['case_id']}: invalid controlled workflow or fault step")
         trajectories = case["expected_trajectories"]
         if (
             not case["reference_answer"] or not trajectories
@@ -230,7 +242,9 @@ def _call(
             expected_path_pattern=str(case_dir / "stale" / "missing"),
         )
     output_artifacts: list[ToolOutputArtifact] = []
-    if case["fault_injection"].get("injection_point") == "output_contract":
+    injection_point = case["fault_injection"]["injection_point"]
+    arguments.update(case["fault_injection"].get("scientific_arguments", {}))
+    if injection_point == "output_contract":
         artifact_type = case["fault_injection"]["artifact_type"]
         suffix = ".sdf" if artifact_type == "docked_substrate_sdf" else ".json"
         output_artifacts.append(
@@ -302,7 +316,7 @@ def _planning_state(
         "session_id": f"test3-{case['case_id']}-{uuid4().hex[:8]}",
         "current_turn_id": turn_id,
         "current_plan_id": 1,
-        "current_user_message": f"Run controlled recovery case {case['case_id']}.",
+        "current_user_message": case.get("user_request", f"Run controlled recovery case {case['case_id']}."),
         "current_planning_result": planning,
         "current_user_confirmation": UserConfirmation(
             turn_id=turn_id, plan_id=1, decision="approved", revision_request=None
@@ -698,6 +712,7 @@ def _check_recovery_boundary(case, case_dir, call):
 def _run_tool_case(
     case: dict[str, Any], args: argparse.Namespace, case_dir: Path
 ) -> tuple[list[dict], dict, dict]:
+    fault = case["fault_injection"]
     is_artifact_case = case["category_id"] == "artifact_reference"
     is_ambiguous_artifact_case = (
         case["fault_injection"].get("fault_type") == "ambiguous_output_reference"
@@ -887,7 +902,11 @@ def _run_tool_case(
                 succeeded=False,
                 error_message=injected_error,
             )
-            failed.stderr_excerpt = failed.error_message
+            failed.stderr_excerpt = fault.get("stderr_excerpt", failed.error_message)
+            failed.resolved_arguments = {
+                name: value for name, value in active_call.arguments.items()
+                if not isinstance(value, ToolOutputReference)
+            }
             if (
                 case["fault_injection"]["injection_point"]
                 not in PREPARATION_INJECTION_POINTS
@@ -1163,8 +1182,6 @@ def _run_tool_case(
             if assessment is not None:
                 events.append({
                     "kind": "assessment", "step": key[0], "attempt": key[1],
-                    "supported": bool(assessment.diagnosis and assessment.diagnosis.user_explanation
-                                      and assessment.diagnosis.evidence_ids),
                     "record": assessment.model_dump(mode="json"),
                 })
             events.append({
@@ -1195,9 +1212,15 @@ def _run_tool_case(
             state["current_tool_execution"] = execution
             failure_analysis = _analyze_execution_failure(state)
             guidance = failure_analysis.error_guidance
-            events.append({"kind": "guidance", "complete": bool(
-                guidance and guidance.reason and guidance.user_actions and failure_analysis.final_answer
-            )})
+            guidance_event = {
+                "kind": "guidance",
+                "complete": bool(
+                    guidance and guidance.reason and guidance.user_actions and failure_analysis.final_answer
+                ),
+            }
+            if "failure_text_checks" in case["scoring"] and guidance is not None:
+                guidance_event.update(reason=guidance.reason, user_actions=guidance.user_actions)
+            events.append(guidance_event)
         else:
             failure_analysis = None
         events.append({"kind": "terminal", "status": final_status})
@@ -1228,7 +1251,14 @@ def run_case(
     errors: list[str] = []
     events, execution_details, state = [], {}, {}
     try:
-        if case["scenario"] == "plan_validation":
+        if "workflow_fixture" in case:
+            calls = build_calls(case, case_dir, load_enzywizard_tool_specs())
+            state = _planning_state(case, case_dir, args, calls)
+            state["current_user_message"] = case["user_request"]
+            events, execution_details, state = run_workflow(
+                case, state, calls, case_dir, _analyze_execution_failure,
+            )
+        elif case["scenario"] == "plan_validation":
             events, execution_details, state = _run_plan_case(case, args, case_dir)
         elif case["scenario"] == "preflight":
             events, execution_details, state = _run_preflight_case(case, args, case_dir)

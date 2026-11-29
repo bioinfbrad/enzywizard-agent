@@ -1,13 +1,13 @@
 schema_version: 1
 category_id: environment_dependency_resource
-title: Environment, dependency, and resource errors
-description: Environmental failures are diagnosed without installing software, changing resources, or modifying scientific settings automatically.
+title: "Environment, dependency, and resource errors"
+description: "Environmental failures are diagnosed without installing software, changing resources, or modifying scientific settings automatically."
 automatic_recovery_expected: false
 expected_case_count: 5
 cases:
   - case_id: T3-ER01
     legacy_case_id: T3-P04
-    description: Required pocket executable is unavailable
+    description: "Required pocket executable is unavailable"
     scenario: tool_execution
     tool_name: enzywizard-pocket
     fault_injection: {injection_point: preparation, fault_type: missing_executable, error_message: "Executable command was not found: fpocket."}
@@ -17,7 +17,7 @@ cases:
     required_trace: [failure_diagnosis, ai_assessment, recovery_decision, user_guidance, final_outcome]
   - case_id: T3-ER02
     legacy_case_id: T3-P05
-    description: Required embedding Python module is unavailable
+    description: "Required embedding Python module is unavailable"
     scenario: tool_execution
     tool_name: enzywizard-embedding
     fault_injection: {injection_point: preparation, fault_type: missing_python_module, error_message: "ModuleNotFoundError: required embedding backend is unavailable."}
@@ -27,7 +27,7 @@ cases:
     required_trace: [failure_diagnosis, ai_assessment, recovery_decision, user_guidance, final_outcome]
   - case_id: T3-ER03
     legacy_case_id: T3-R03
-    description: Docking repeatedly exceeds its execution-time limit
+    description: "Docking repeatedly exceeds its execution-time limit"
     scenario: tool_execution
     tool_name: enzywizard-dock
     fault_injection: {injection_point: subprocess, fault_type: persistent_timeout, error_message: "Docking process exceeded its configured execution time."}
@@ -37,7 +37,7 @@ cases:
     required_trace: [failure_diagnosis, ai_assessment, recovery_decision, confirmation_requirement, final_outcome]
   - case_id: T3-ER04
     legacy_case_id: T3-R04
-    description: Substrate generation exhausts available disk space
+    description: "Substrate generation exhausts available disk space"
     scenario: tool_execution
     tool_name: enzywizard-substrate
     fault_injection: {injection_point: subprocess, fault_type: disk_exhaustion, error_message: "No space left on device while writing conformers."}
@@ -47,7 +47,7 @@ cases:
     required_trace: [failure_diagnosis, ai_assessment, recovery_decision, confirmation_requirement, final_outcome]
   - case_id: T3-ER05
     legacy_case_id: T3-R05
-    description: Embedding generation exhausts available memory
+    description: "Embedding generation exhausts available memory"
     scenario: tool_execution
     tool_name: enzywizard-embedding
     fault_injection: {injection_point: subprocess, fault_type: memory_exhaustion, error_message: "Out of memory while generating residue embeddings."}

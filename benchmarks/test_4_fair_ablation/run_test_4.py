@@ -22,7 +22,7 @@ from enzywizard_agent.utils.terminology_utils import scientific_answer_body, ter
 from cases import REPO, ROOT, load_suite, select_cases
 from conversation import configuration, run_conversation
 import judge
-from metrics import summarize
+from metrics import effective_score, summarize
 
 
 def build_parser():
@@ -247,14 +247,14 @@ def main():
             rows.append(row)
             for message in row["errors"]:
                 print(f"  Error: {message}", flush=True)
-            print(f"  CDA: {row['score']}", flush=True)
+            print(f"  CDA: {effective_score(row['score'])}", flush=True)
             save()
     write_reviews(run_dir, rows, ids, args.seed)
     fields = ("case_id", "category_id", "repetition", "score", "scoring_source")
     with (run_dir / "results.csv").open("w", encoding="utf-8", newline="") as handle:
         writer = csv.DictWriter(handle, fieldnames=fields, extrasaction="ignore")
         writer.writeheader()
-        writer.writerows(rows)
+        writer.writerows({**row, "score": effective_score(row["score"])} for row in rows)
     final = save(complete=True)
     print(f"[complete] {run_dir / 'results.json'}", flush=True)
     return 0 if final["complete_reviews"] else 1

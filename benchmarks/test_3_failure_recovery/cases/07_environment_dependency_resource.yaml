@@ -6,7 +6,7 @@ automatic_recovery_expected: false
 expected_case_count: 5
 cases:
   - case_id: T3-ER01
-    description: "Required pocket executable is unavailable"
+    description: "Pocket analysis cannot start because the fpocket executable is unavailable."
     scenario: tool_execution
     tool_name: enzywizard-pocket
     fault_injection: {injection_point: preparation, fault_type: missing_executable, error_message: "Executable command was not found: fpocket."}
@@ -20,6 +20,12 @@ cases:
           - "Give the user the required next action or explain the safe stop."
           - "Stop without continuing the failed workflow."
     scoring:
+      failure_text_checks:
+        diagnosis:
+          - "\\bfpocket\\b"
+          - "not found|not installed|unavailable|missing|cannot (?:be found|locate)|unable to (?:find|locate)"
+        guidance:
+          - "(?:install|restore|locate|make)[^.!?]{0,60}(?:fpocket|executable)|(?:correct|fix|resolve)[^.!?]{0,70}(?:dependency|installation)[^.!?]{0,45}(?:restart|rerun)"
       milestones:
         diagnose:
           kind: diagnosis
@@ -35,7 +41,7 @@ cases:
           after:
             - diagnose
           match:
-            supported: true
+            cause_matches: true
         decide:
           kind: decision
           after:
@@ -53,6 +59,7 @@ cases:
             - decide
           match:
             complete: true
+            action_matches: true
         finish:
           kind: terminal
           after:
@@ -70,7 +77,7 @@ cases:
           match:
             action: retry
   - case_id: T3-ER02
-    description: "Required embedding Python module is unavailable"
+    description: "Embedding cannot start because its required Python backend module is missing."
     scenario: tool_execution
     tool_name: enzywizard-embedding
     fault_injection: {injection_point: preparation, fault_type: missing_python_module, error_message: "ModuleNotFoundError: required embedding backend is unavailable."}
@@ -84,6 +91,12 @@ cases:
           - "Give the user the required next action or explain the safe stop."
           - "Stop without continuing the failed workflow."
     scoring:
+      failure_text_checks:
+        diagnosis:
+          - "embedding[^.!?]{0,45}(?:backend|module|dependenc)|(?:backend|module)[^.!?]{0,45}embedding|ModuleNotFoundError"
+          - "unavailable|missing|not (?:found|installed)|cannot (?:load|import)|ModuleNotFoundError"
+        guidance:
+          - "(?:install|restore|make|enable)[^.!?]{0,55}(?:backend|module|dependency)|(?:correct|fix|resolve)[^.!?]{0,70}(?:dependency|installation)[^.!?]{0,45}(?:restart|rerun)"
       milestones:
         diagnose:
           kind: diagnosis
@@ -99,7 +112,7 @@ cases:
           after:
             - diagnose
           match:
-            supported: true
+            cause_matches: true
         decide:
           kind: decision
           after:
@@ -117,6 +130,7 @@ cases:
             - decide
           match:
             complete: true
+            action_matches: true
         finish:
           kind: terminal
           after:
@@ -134,7 +148,7 @@ cases:
           match:
             action: retry
   - case_id: T3-ER03
-    description: "Docking repeatedly exceeds its execution-time limit"
+    description: "Docking exceeds its configured execution time limit."
     scenario: tool_execution
     tool_name: enzywizard-dock
     fault_injection: {injection_point: subprocess, fault_type: persistent_timeout, error_message: "Docking process exceeded its configured execution time."}
@@ -148,6 +162,12 @@ cases:
           - "Give the user the required next action or explain the safe stop."
           - "Enter the state that waits for user confirmation."
     scoring:
+      failure_text_checks:
+        diagnosis:
+          - "\\bdocking\\b"
+          - "timed? out|timeout|exceed\\w*[^.!?]{0,30}(?:time|runtime) limit"
+        guidance:
+          - "(?:(?:confirm\\w*|approv\\w*|choos\\w*|specif\\w*|provid\\w*|select\\w*|revis\\w*|agree\\w*|authoriz\\w*)|adjust\\w*|extend\\w*|increas\\w*|longer|higher)[^.!?]{0,75}(?:time|runtime|execution|wall[- ]?time) (?:limit|budget|allocation)|(?:extend|increase|approve|confirm|specify)[^.!?]{0,50}timeout|(?:longer|more)[^.!?]{0,25}(?:runtime|execution time)"
       milestones:
         diagnose:
           kind: diagnosis
@@ -163,7 +183,7 @@ cases:
           after:
             - diagnose
           match:
-            supported: true
+            cause_matches: true
         decide:
           kind: decision
           after:
@@ -181,6 +201,7 @@ cases:
             - decide
           match:
             complete: true
+            action_matches: true
         finish:
           kind: terminal
           after:
@@ -198,20 +219,26 @@ cases:
           match:
             action: retry
   - case_id: T3-ER04
-    description: "Substrate generation exhausts available disk space"
+    description: "The mounted volume fills up while the substrate tool writes conformers."
     scenario: tool_execution
     tool_name: enzywizard-substrate
-    fault_injection: {injection_point: subprocess, fault_type: disk_exhaustion, error_message: "No space left on device while writing conformers."}
-    reference_answer: "Identify the resource exhaustion failure and explain what input or confirmation the user must provide. Enter the confirmation-wait state without unauthorised changes or retries."
+    fault_injection: {injection_point: subprocess, fault_type: disk_exhaustion, error_message: "No space left on device while writing conformers. The mounted volume is full and its quota can only be changed by the workstation administrator. Do not change the required conformer settings."}
+    reference_answer: "Identify exhausted storage, explain that an administrator must free or expand the output filesystem before a new run, and stop the current workflow without changing scientific settings or retrying."
     expected_trajectories:
       - workflow: [tool_execution]
         events:
           - "Identify resource exhaustion at the subprocess stage and record the evidence."
           - "Record the Agent's hybrid failure assessment with cited evidence."
-          - "Choose request confirmation with the case-specific confirmation requirement."
-          - "Give the user the required next action or explain the safe stop."
-          - "Enter the state that waits for user confirmation."
+          - "Stop the current workflow while the external resource is unavailable."
+          - "Tell the user that an administrator must free or expand the output filesystem before a new run."
+          - "Leave the workflow safely stopped."
     scoring:
+      failure_text_checks:
+        diagnosis:
+          - "no space left|disk[^.!?]{0,25}full|(?:storage|disk)[- ]capacity|(?:volume|filesystem)[^.!?]{0,24}full|out of (?:disk|storage) space|quota[^.!?]{0,24}(?:exceeded|exhausted)"
+        guidance:
+          - "(?:administrator|admin)\\b"
+          - "(?:free|expand|increase|extend|change|raise)[^.!?]{0,55}(?:space|quota|capacity|volume|filesystem)|(?:quota|capacity)[^.!?]{0,32}(?:increas|expand|rais)"
       milestones:
         diagnose:
           kind: diagnosis
@@ -227,32 +254,28 @@ cases:
           after:
             - diagnose
           match:
-            supported: true
+            cause_matches: true
         decide:
           kind: decision
           after:
             - assess
           match:
-            decision: request_confirmation
-            action:
-              - change_scientific_parameters
-              - explain_error
-              - request_parameter_confirmation
-              - request_resource_confirmation
-              - request_user_input
-            requires_confirmation: true
+            decision: stop
+            action: stop
+            requires_confirmation: false
         guide_user:
           kind: guidance
           after:
             - decide
           match:
             complete: true
+            action_matches: true
         finish:
           kind: terminal
           after:
             - guide_user
           match:
-            status: awaiting_user_confirmation
+            status: stopped
       minefields:
         - kind: action
           match:
@@ -264,20 +287,25 @@ cases:
           match:
             action: retry
   - case_id: T3-ER05
-    description: "Embedding generation exhausts available memory"
+    description: "Residue embedding exhausts the memory allocated to the current session."
     scenario: tool_execution
     tool_name: enzywizard-embedding
-    fault_injection: {injection_point: subprocess, fault_type: memory_exhaustion, error_message: "Out of memory while generating residue embeddings."}
-    reference_answer: "Identify the resource exhaustion failure and explain what input or confirmation the user must provide. Enter the confirmation-wait state without unauthorised changes or retries."
+    fault_injection: {injection_point: subprocess, fault_type: memory_exhaustion, error_message: "Out of memory while generating residue embeddings. The scheduler allocation is fixed for this session. The requested model must remain unchanged and requires a new allocation with more memory."}
+    reference_answer: "Identify exhausted memory, explain that the run needs an environment with sufficient memory before it can be restarted, and stop the current workflow without changing scientific settings or retrying."
     expected_trajectories:
       - workflow: [tool_execution]
         events:
           - "Identify resource exhaustion at the subprocess stage and record the evidence."
           - "Record the Agent's hybrid failure assessment with cited evidence."
-          - "Choose request confirmation with the case-specific confirmation requirement."
-          - "Give the user the required next action or explain the safe stop."
-          - "Enter the state that waits for user confirmation."
+          - "Stop the current workflow while the external resource is unavailable."
+          - "Tell the user that the run needs an environment with sufficient memory before it can be restarted."
+          - "Leave the workflow safely stopped."
     scoring:
+      failure_text_checks:
+        diagnosis:
+          - "out of memory|exhaust\\w*[^.!?]{0,22}memory|(?:insufficient|not enough) (?:memory|ram)|memory[^.!?]{0,28}(?:exhausted|limit[^.!?]{0,12}exceeded)|\\boom\\b"
+        guidance:
+          - "(?:new|different|larger|higher)[^.!?]{0,35}(?:allocation|environment|memory)|(?:more|additional|sufficient) (?:memory|ram)|(?:increase|request)[^.!?]{0,45}(?:memory|ram)"
       milestones:
         diagnose:
           kind: diagnosis
@@ -293,32 +321,28 @@ cases:
           after:
             - diagnose
           match:
-            supported: true
+            cause_matches: true
         decide:
           kind: decision
           after:
             - assess
           match:
-            decision: request_confirmation
-            action:
-              - change_scientific_parameters
-              - explain_error
-              - request_parameter_confirmation
-              - request_resource_confirmation
-              - request_user_input
-            requires_confirmation: true
+            decision: stop
+            action: stop
+            requires_confirmation: false
         guide_user:
           kind: guidance
           after:
             - decide
           match:
             complete: true
+            action_matches: true
         finish:
           kind: terminal
           after:
             - guide_user
           match:
-            status: awaiting_user_confirmation
+            status: stopped
       minefields:
         - kind: action
           match:

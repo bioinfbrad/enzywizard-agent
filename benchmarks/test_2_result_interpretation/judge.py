@@ -8,6 +8,7 @@ from urllib.request import Request, urlopen
 
 from pydantic import BaseModel, ConfigDict, ValidationError
 
+
 from evidence_matching import evidence_index, match_citations
 
 MODEL = "claude-haiku-5-5"
@@ -29,7 +30,7 @@ Claims and required answers
   them. Likewise, different contact types or different metrics are separate.
   A WT/MUT comparison of one metric remains a single claim. Do not repeat
   the component values of that comparison as additional claims.
-- Exclude headings, advice, general definitions, and generic cautions about
+- Exclude headings, advice, definitions, and generic cautions about
   prediction, validation, or interpretation. Statements about what information
   was supplied should not be transformed into scientific conclusions about the
   underlying report. If a task explicitly asks for such a distinction, judge
@@ -44,6 +45,7 @@ Claims and required answers
   For a follow-up correction, independently check the earlier answer for any
   targeted errors. Recognize the difference between a lack of named residues
   and an available aggregate range for per-residue results.
+
 
 Sources
 - Use the stable evidence IDs in evidence_keys; all IDs refer to the supplied
@@ -76,8 +78,31 @@ Sources
   Do not add links the answer did not cite. A general introduction naming the
   available reports does not cite each later claim. Count a prose attribution
   only when it directly links a specific conclusion to a source.
+- The terminology appendix is available only as a source for an explicitly
+  requested definition. Never cite it for computational results. The program
+  checks terminology markers in the complete final answer and appendix.
 - If no citation is required, use empty lists for both citations and
   reference_evidence_ids. Do not assign reference IDs to omitted claims.
+"""
+
+
+DEFINITION_FACT_PROMPT = """
+For this case's explicitly requested term, include each distinct factual
+statement in the candidate's definition in claims and evaluate it like any
+other claim. Keep qualifiers and linked values together when they express one
+fact. Do not combine independent assertions into a whole-definition verdict.
+Use the complete reference definition to check meaning. A stated fact may be
+supported even if other required facts are missing. Score each kfr_key_facts
+item separately and give no coverage for text found only in the glossary,
+the question, or the reference. Accept equivalent scientific wording.
+
+For a definition claim, select the ontology URI in definition_reference as
+reference evidence when that entry supports the claim, even if no citation
+was made. Treat the claim as requiring citation. Only credit an actual
+visible glossary link. If candidate_definition_source is supplied, use its
+exact marker as actual_source and its URI as source_id for claims the link
+supports. The marker may appear at the first mention of the term and support
+its definition later. Do not use it for computed results or other terms.
 """
 
 
@@ -143,6 +168,8 @@ def _post(endpoint, api_key, payload, timeout):
         raise RuntimeError(f"Claude HTTP {error.code}: {message}") from None
 
 
+
+
 def normalize_review(packet, raw, index):
     if not isinstance(raw, dict) or not isinstance(raw.get("claims"), list):
         raise ValueError("Claude did not return a claim list")
@@ -166,7 +193,7 @@ def normalize_review(packet, raw, index):
             claims.append({**factual, "requires_citation": None, "citations": [], "reference_evidence": []})
 
     required_claims = [RequiredClaim.model_validate(item).model_dump() for item in raw.get("required_claims", [])]
-    required = [item["fact_id"] for item in packet["kfr_key_facts"]]
+    required = {item["fact_id"]: item for item in packet["kfr_key_facts"]}
     if sorted(item["fact_id"] for item in required_claims) != sorted(required):
         raise ValueError("Claude must judge each supplied required claim exactly once")
     return {"claims": claims, "required_claims": required_claims, "citation_errors": citation_errors}
@@ -175,10 +202,13 @@ def normalize_review(packet, raw, index):
 def _review_once(packet, api_key, timeout, *, save_raw):
     index = evidence_index(packet)
     augmented = {**packet, "evidence_keys": index.selectable}
+    system_prompt = PROMPT
+    if "definition_reference" in packet:
+        system_prompt += DEFINITION_FACT_PROMPT
     response = _post("/v1/messages", api_key, {
         "model": MODEL,
         "max_tokens": MAX_OUTPUT_TOKENS,
-        "system": PROMPT,
+        "system": system_prompt,
         "messages": [{"role": "user", "content": json.dumps(augmented, ensure_ascii=False)}],
         "output_config": {
             "effort": "medium",

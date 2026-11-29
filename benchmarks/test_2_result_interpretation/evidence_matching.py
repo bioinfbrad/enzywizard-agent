@@ -16,6 +16,7 @@ class EvidenceIndex(NamedTuple):
     rendered: dict
     report_granularity: dict
     body: str
+    terminology_id: str | None
 
 
 def _visible_token(value, text, *, marker=False):
@@ -163,9 +164,20 @@ def evidence_index(packet):
     for key in registry:
         if _visible_token(key, visible_answer, marker=True):
             direct_visible.add(key)
+    terminology_id = None
+    definition = packet.get("definition_reference")
+    if definition is not None:
+        terminology_id = definition["reference_uri"]
+        units[terminology_id] = (None, "", terminology_id, "")
+        selectable[terminology_id] = f"{definition['target_term']}: {definition['definition']}"
+        cited_definition = packet.get("candidate_definition_source")
+        if cited_definition and cited_definition["uri"] == terminology_id:
+            direct_visible.add(terminology_id)
+            rendered[cited_definition["marker"]] = terminology_id
     direct_visible.update(aliases.get(key, key) for key in tuple(direct_visible))
     report_granularity = _report_granularity(packet, [report["report_id"] for report in reports])
-    return EvidenceIndex(units, aliases, derived, selectable, direct_visible, rendered, report_granularity, body)
+    return EvidenceIndex(units, aliases, derived, selectable, direct_visible, rendered, report_granularity, body,
+                         terminology_id)
 
 
 def _resolve(key, units, aliases, derived, seen=frozenset()):
@@ -200,7 +212,7 @@ def _citation_links(links, body):
 
 
 def match_citations(claim, index):
-    units, aliases, derived, selectable, visible, rendered, report_granularity, body = index
+    units, aliases, derived, selectable, visible, rendered, report_granularity, body, terminology_id = index
     ids = claim["reference_evidence_ids"] if claim["supported"] else []
     if any(key not in selectable for key in ids):
         raise ValueError("Unknown reference evidence ID")
@@ -220,8 +232,11 @@ def match_citations(claim, index):
         source, displayed = link["source_id"], link["actual_source"]
         if not displayed.strip():
             raise ValueError("Empty actual citation")
-        source = rendered.get(_display_text(displayed), source)
+        displayed_id = rendered.get(_display_text(displayed))
+        source = source if displayed_id is None else displayed_id
         actual = _resolve(source, units, aliases, derived) if source in visible else set()
+        if terminology_id is not None and source == terminology_id and displayed_id != terminology_id:
+            actual = set()
         if source in derived and not claim["allow_derived"]:
             actual = set()
         same = {key for key in actual & reference if units[key][2] != "$"}

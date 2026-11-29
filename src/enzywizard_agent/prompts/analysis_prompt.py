@@ -67,3 +67,10 @@ Rules:
 7. Return only the user-facing answer as plain text. Do not wrap it in JSON or label it
    as summary, answer, response, or final_answer.
 """.strip()
+
+
+RETRIEVED_DEFINITION_RULE = (
+    "If the user explicitly asks for a term’s definition and the retrieved terminology "
+    "includes a definition for the requested meaning, give that definition as written. "
+    "Add a brief explanation only if helpful."
+)

@@ -7,43 +7,43 @@ cases:
     question: "For each main flexibility conclusion about cholesterol oxidase, identify the source report and field."
     report_ids:
       - 1mxt_wt_flexibility
-    target_term: "root mean square fluctuation"
-    definition_question: "What is the definition of ‘root mean square fluctuation’?"
-    reference_definition: "gmx rmsf computes the root mean square fluctuation (RMSF, i.e. standard deviation) of atomic positions in the trajectory (supplied with -f ) after (optionally) fitting to a reference frame (supplied with -s )."
+    target_term: "standard deviation"
+    definition_question: "To help me read the flexibility report, could you give me the statistical definition of ‘standard deviation’, including how the quantity is defined mathematically?"
+    reference_definition: "The standard deviation of a random variable, statistical population, data set, or probability distribution is a measure of variation which correspond to the average distance from the mean of the data set to any given point of that dataset. It also corresponds to the square root of its variance."
   - case_id: T2-EL-02
     enzyme_id: 1MXT
-    question: "Trace the cholesterol oxidase pocket conclusion to its report, artifact, and relevant field."
+    question: "Trace the cholesterol oxidase pocket conclusion to its report, artifact, and relevant field. Could you also briefly define ‘PyVOL’?"
     report_ids:
       - 1mxt_wt_pocket
-    target_term: "binding pocket"
-    definition_question: "What is the definition of ‘binding pocket’?"
-    reference_definition: "In PyVOL, a protein binding pocket is a cavity identified from the protein's solvent-excluded geometry; PyVOL can calculate its volume and partition it into sub-pockets."
+    target_term: "PyVOL"
+    definition_question: "I’m unfamiliar with ‘PyVOL’. Could you give me a brief definition?"
+    reference_definition: "PyVOL is a Python library with a PyMOL interface for identifying protein binding pockets, subdividing them into sub-pockets, and calculating their volumes."
   - case_id: T2-EL-03
     enzyme_id: 1MXT
     question: "Identify the source report for each statement in the cholesterol oxidase substrate-docking interpretation."
     report_ids:
       - 1mxt_wt_substrate
       - 1mxt_wt_dock
-    target_term: "docking"
-    definition_question: "What is the definition of ‘docking’?"
-    reference_definition: "Docking comprises computational methods that optimize the placement of a ligand in a macromolecular binding site of known or proposed three-dimensional structure and score the quality of the fit."
+    target_term: "TPSA"
+    definition_question: "Could you tell me what ‘TPSA’ means as a property in the substrate report?"
+    reference_definition: "Topological polar surface area (TPSA) is a two-dimensional molecular descriptor estimating polar surface area from contributions of polar atom types and their bonding environments."
   - case_id: T2-EL-04
     enzyme_id: 1MXT
     question: "For each WT/T244M disorder comparison claim, identify the WT or MUT source and evidence location."
     report_ids:
       - 1mxt_wt_disorder
       - 1mxt_mut_disorder
-    target_term: "intrinsically disordered region"
-    definition_question: "What is the definition of ‘intrinsically disordered region’?"
-    reference_definition: "An intrinsically disordered region (IDR) is a segment of a protein that lacks a stable, well-defined three-dimensional structure under physiological conditions when considered in isolation."
+    target_term: "methionine"
+    definition_question: "Before I go back to the disorder comparison, could you define ‘methionine’ for me?"
+    reference_definition: "A sulfur-containing amino acid that is butyric acid bearing an amino substituent at position 2 and a methylthio substituent at position 4."
   - case_id: T2-EL-05
     enzyme_id: 1IU4
-    question: "Locate the reports and fields supporting the microbial transglutaminase conservation interpretation."
+    question: "Locate the reports and fields supporting the microbial transglutaminase conservation interpretation. Also give a brief definition of the optimized ‘profile’ used for HMM scoring."
     report_ids:
       - 1iu4_wt_conservation
-    target_term: "sequence conservation"
-    definition_question: "What is the definition of ‘sequence conservation’?"
-    reference_definition: "Sequence conservation describes the retention of identical or similar residues at corresponding positions across evolutionarily related sequences, often assessed using multiple sequence alignments."
+    target_term: "profile"
+    definition_question: "Before we go further, could you give me the definition of ‘profile’ as used here?"
+    reference_definition: "Optimized profiles store the match emissions and transition probabilities for a profile HMM so that they can be loaded in the SIMD code. Typically, matrices use aligned storage so that they can loaded efficiently, and are striped à la Farrar to compute pairwise scores for each sequence residue and profile node."
   - case_id: T2-EL-06
     enzyme_id: 1IU4
     question: "For the integrated microbial transglutaminase structural explanation, identify which report supports each observation."
@@ -51,9 +51,9 @@ cases:
       - 1iu4_wt_aaprops
       - 1iu4_wt_hydrocluster
       - 1iu4_wt_pocket
-    target_term: "solvent accessibility"
-    definition_question: "What is the definition of ‘solvent accessibility’?"
-    reference_definition: "Data on the solvent accessible or buried surface area of a protein structure."
+    target_term: "torsion angle"
+    definition_question: "While I'm reading the structural explanation, how should I understand the term ‘torsion angle’?"
+    reference_definition: "A torsion angle is the dihedral angle between two planes defined by four sequentially bonded atoms."
   - case_id: T2-EL-07
     enzyme_id: 1IU4
     question: "Trace each WT/S72N conservation comparison claim to the correct WT or MUT report."
@@ -61,7 +61,7 @@ cases:
       - 1iu4_wt_conservation
       - 1iu4_mut_conservation
     target_term: "sequence conservation"
-    definition_question: "What is the definition of ‘sequence conservation’?"
+    definition_question: "One last clarification on the comparison: what does ‘sequence conservation’ mean?"
     reference_definition: "Sequence conservation describes the retention of identical or similar residues at corresponding positions across evolutionarily related sequences, often assessed using multiple sequence alignments."
   - case_id: T2-EL-08
     enzyme_id: 1IU4
@@ -70,40 +70,40 @@ cases:
       - 1iu4_wt_substrate
       - 1iu4_wt_dock
       - 1iu4_wt_interaction
-    target_term: "substrate"
-    definition_question: "What is the definition of ‘substrate’?"
-    reference_definition: "A substrate in biocatalysis is a chemical entity that is converted into one or more products through a reaction catalyzed by an enzyme."
+    target_term: "complex"
+    definition_question: "One quick terminology question: how is ‘complex’ formally defined in chemistry?"
+    reference_definition: "A complex is a molecular entity formed by the association of two or more constituent molecular entities, typically through interactions between a central atom or group and ligands."
   - case_id: T2-EL-09
     enzyme_id: 1TCA
     question: "For each CALB flexibility conclusion, identify the supporting report and field."
     report_ids:
       - 1tca_wt_flexibility
-    target_term: "root mean square fluctuation"
-    definition_question: "What is the definition of ‘root mean square fluctuation’?"
-    reference_definition: "gmx rmsf computes the root mean square fluctuation (RMSF, i.e. standard deviation) of atomic positions in the trajectory (supplied with -f ) after (optionally) fitting to a reference frame (supplied with -s )."
+    target_term: "residue"
+    definition_question: "Could you define ‘residue’ as it is used in a protein flexibility report?"
+    reference_definition: "An amino-acid residue is the portion of an amino acid remaining after loss of the elements of water during peptide formation."
   - case_id: T2-EL-10
     enzyme_id: 1TCA
     question: "Trace the CALB WT/G107A energy comparison to the correct WT and MUT reports."
     report_ids:
       - 1tca_wt_energy
       - 1tca_mut_energy
-    target_term: "potential energy"
-    definition_question: "What is the definition of ‘potential energy’?"
-    reference_definition: "Potential energy is the energy of position or orientation in a field of force."
+    target_term: "CMAP torsion force term"
+    definition_question: "Before I look up the energy field, could you explain what a ‘CMAP torsion force term’ is?"
+    reference_definition: "A CMAP torsion force assigns an energy to a pair of coupled dihedral angles using a two-dimensional tabulated energy function interpolated by a cubic spline."
   - case_id: T2-EL-11
     enzyme_id: 1TCA
     question: "Identify which CALB report and field support each modeled interaction claim for 4-nitrophenyl butyrate."
     report_ids:
       - 1tca_wt_interaction
-    target_term: "hydrogen bond"
-    definition_question: "What is the definition of ‘hydrogen bond’?"
-    reference_definition: "A hydrogen bond is an attractive interaction involving a hydrogen atom attached to an electronegative atom and another electronegative atom or electron-rich site."
+    target_term: "cation-pi interaction"
+    definition_question: "What does the term ‘cation-pi interaction’ mean when describing a molecular contact?"
+    reference_definition: "A cation-pi interaction is a noncovalent attractive force between a positive ion and a pi-electron system."
   - case_id: T2-EL-12
     enzyme_id: 1TCA
     question: "Trace each WT/G107A CALB docking comparison claim to its side-specific report and artifact."
     report_ids:
       - 1tca_wt_dock
       - 1tca_mut_dock
-    target_term: "binding affinity"
-    definition_question: "What is the definition of ‘binding affinity’?"
-    reference_definition: "In AutoDock Vina output, binding affinity is a predicted receptor-ligand binding score reported in kcal/mol for a docking pose."
+    target_term: "AutoDock Vina"
+    definition_question: "I'd like to understand the name in the docking workflow. How would you define ‘AutoDock Vina’?"
+    reference_definition: "AutoDock Vina is an open-source molecular docking engine used to predict ligand binding poses and evaluate them with a scoring function."
