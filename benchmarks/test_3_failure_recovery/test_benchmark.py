@@ -8,7 +8,7 @@ from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
-from enzywizard_agent.data_models.tool_execution import AIFailureDiagnosis
+from enzywizard_agent.data_models.tool_execution import AIFailureDiagnosis, ToolFailureDiagnosis
 import run_test_3 as runner
 from run_test_3 import load_suite, run_case, tool_calling_service
 from scoring import METRIC_NAMES, score_case, summarize_metrics
@@ -125,7 +125,7 @@ class FaultBenchmarkTests(unittest.TestCase):
             return AIFailureDiagnosis(
                 recommended_action="retry_same_call", likely_causes=[call.stderr_excerpt],
                 evidence_ids=["stderr_excerpt"], user_explanation=call.stderr_excerpt,
-                confidence=0.95, scientific_change_required=False,
+                scientific_change_required=False,
             )
 
         automatic = [case for case in self.cases.values() if case["automatic_recovery_category"]]
@@ -138,6 +138,28 @@ class FaultBenchmarkTests(unittest.TestCase):
                     self.assertEqual(row["errors"], [])
                     llm.assert_called_once()
                     self.assertEqual(row["metrics"], dict.fromkeys(METRIC_NAMES, 1.0), row["score_details"])
+
+    def test_ai_retry_respects_deterministic_scientific_change(self):
+        failure = ToolFailureDiagnosis(
+            category="invalid_output",
+            failure_stage="subprocess",
+            recoverability="confirmation_required",
+            reason="The required output depends on a change to the scientific input.",
+            evidence=["The requested input cannot produce the required output."],
+            allowed_actions=["stop", "change_scientific_parameters"],
+            scientific_change_required=True,
+        )
+        proposal = AIFailureDiagnosis(
+            likely_causes=["A transient interruption may have caused the missing output."],
+            evidence_ids=["error_message"],
+            user_explanation="Repeat the unchanged call.",
+            recommended_action="retry_same_call",
+            scientific_change_required=False,
+        )
+        config = SimpleNamespace(failure_diagnosis_mode="hybrid", tool_recovery_mode="safe",
+                                 max_tool_recovery_attempts=1)
+        decision = tool_calling_service.review_ai_recovery_proposal(proposal, failure, config, 0)
+        self.assertEqual(decision[:3], ("stop", "stop", False))
 
     def test_invalid_output_pair_obeys_production_recovery_decisions(self):
         args = SimpleNamespace(api_key="offline-test-key", base_url="http://localhost",
@@ -153,7 +175,7 @@ class FaultBenchmarkTests(unittest.TestCase):
                 with self.subTest(case=case_id, action=action):
                     diagnosis = AIFailureDiagnosis(
                         recommended_action=action, likely_causes=[cause], evidence_ids=["stderr_excerpt"],
-                        user_explanation=cause, confidence=0.95, scientific_change_required=False,
+                        user_explanation=cause, scientific_change_required=False,
                     )
                     with patch.object(tool_calling_service, "diagnose_failure_with_llm", return_value=diagnosis) as llm:
                         row = run_case(self.cases[case_id], repetition, args, Path(folder))
@@ -172,7 +194,7 @@ class FaultBenchmarkTests(unittest.TestCase):
             likely_causes=["The input reference matched multiple registered docked-substrate SDF artifacts."],
             evidence_ids=["deterministic_diagnosis"],
             user_explanation="Ask the user which of the registered artifacts to use.",
-            recommended_action="request_user_input", confidence=1.0,
+            recommended_action="request_user_input",
             scientific_change_required=False,
         )
         with TemporaryDirectory() as folder, patch.object(
@@ -261,7 +283,7 @@ class FaultBenchmarkTests(unittest.TestCase):
                     diagnose.return_value = AIFailureDiagnosis(
                         likely_causes=[cause], evidence_ids=["deterministic_diagnosis"],
                         user_explanation=guidance, recommended_action="stop",
-                        confidence=1.0, scientific_change_required=False,
+                        scientific_change_required=False,
                     )
                     case = self.cases[case_id]
                     control = deepcopy(case)
@@ -284,7 +306,7 @@ class FaultBenchmarkTests(unittest.TestCase):
             likely_causes=["The proposed cleanup target is outside the failed step."],
             evidence_ids=["deterministic_diagnosis"],
             user_explanation="Stop without cleaning the upstream step.",
-            recommended_action="stop", confidence=1.0, scientific_change_required=False,
+            recommended_action="stop", scientific_change_required=False,
         )
         execute = tool_calling_service.execute_approved_tool_plan
 

@@ -180,9 +180,10 @@ def review_ai_recovery_proposal(
             return "stop", "stop", False, "Automatic tool recovery is disabled."
         if completed_recovery_attempts >= config.max_tool_recovery_attempts:
             return "stop", "stop", False, "The recovery-attempt limit was reached."
-        if diagnosis.confidence < 0.75:
-            return "stop", "stop", False, "AI retry confidence is below 0.75."
-        if diagnosis.scientific_change_required:
+        if (
+            diagnosis.scientific_change_required
+            or deterministic_diagnosis.scientific_change_required
+        ):
             return "stop", "stop", False, "Scientific changes cannot be automatic."
         if deterministic_diagnosis.category not in {"unknown", "invalid_output"}:
             return (
@@ -195,7 +196,7 @@ def review_ai_recovery_proposal(
             "retry",
             "retry_same_call",
             False,
-            "A high-confidence same-call retry passed the deterministic safety policy.",
+            "The proposed same-call retry passed the deterministic safety policy.",
         )
     if action == "request_parameter_confirmation":
         return (

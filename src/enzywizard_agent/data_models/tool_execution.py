@@ -141,7 +141,6 @@ class AIFailureDiagnosis(BaseModel):
     evidence_ids: list[AIFailureEvidenceId] = Field(min_length=1, max_length=6)
     user_explanation: str
     recommended_action: AIFailureAction
-    confidence: float = Field(ge=0.0, le=1.0)
     scientific_change_required: bool
 
     @model_validator(mode="after")

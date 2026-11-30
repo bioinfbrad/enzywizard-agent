@@ -23,12 +23,11 @@ Rules:
    - request_parameter_confirmation: a scientific parameter or input meaning must change;
    - stop: evidence is insufficient or no safe recovery is available.
 4. Never recommend retry_same_call when a scientific change is required.
-5. Set confidence based on how strongly the available evidence supports your
-   recommended action. For retry_same_call, assess whether one unchanged retry is
-   justified. Direct evidence of a transient interruption can support a
-   high-confidence retry recommendation even if the root cause is uncertain or
-   the retry may fail. If the evidence is insufficient, or a retry cannot address
-   a known persistent problem, do not recommend a retry.
+5. Explain what in the supplied evidence justifies the recommended action.
+   Direct evidence of a transient interruption can justify one unchanged retry
+   even when the exact root cause is uncertain. If evidence is insufficient, or
+   an unchanged retry cannot address a known persistent problem, do not
+   recommend a retry.
 6. Do not suggest arbitrary shell commands, new tools, internet searches, or actions
    outside the allowed action list.
 """.strip()

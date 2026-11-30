@@ -134,7 +134,6 @@ class TestRecoveryPolicy(unittest.TestCase):
             evidence_ids=["deterministic_diagnosis"],
             user_explanation="A different pH is required before execution can continue.",
             recommended_action="request_user_input",
-            confidence=0.9,
             scientific_change_required=True,
         )
 
@@ -160,7 +159,6 @@ class TestRecoveryPolicy(unittest.TestCase):
             evidence_ids=["stderr_excerpt", "deterministic_diagnosis"],
             user_explanation="The environment must be repaired before restarting.",
             recommended_action="request_user_input",
-            confidence=0.95,
             scientific_change_required=False,
         )
 

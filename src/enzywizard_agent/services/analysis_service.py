@@ -598,8 +598,7 @@ def _analyze_execution_failure(state: AgentState) -> AnalysisResult:
             "AI-assisted interpretation (advisory):\n"
             f"{ai_diagnosis.user_explanation}\n"
             "Likely causes: " + "; ".join(ai_diagnosis.likely_causes) + "\n"
-            f"Recommended action: {ai_diagnosis.recommended_action}; "
-            f"confidence={ai_diagnosis.confidence:.2f}."
+            f"Recommended action: {ai_diagnosis.recommended_action}."
         )
         diagnostic_sections.append(
             "Recovery policy decision:\n"
@@ -687,7 +686,6 @@ def _analyze_execution_failure(state: AgentState) -> AnalysisResult:
                 metadata={
                     "evidence_ids": ai_diagnosis.evidence_ids,
                     "recommended_action": ai_diagnosis.recommended_action,
-                    "confidence": ai_diagnosis.confidence,
                     "policy_decision": ai_assessment.policy_decision,
                     "approved_action": ai_assessment.approved_action,
                     "policy_reason": ai_assessment.policy_reason,
@@ -1210,7 +1208,6 @@ def _successful_recovery_evidence(
                 metadata={
                     "evidence_ids": assessment.diagnosis.evidence_ids,
                     "recommended_action": assessment.diagnosis.recommended_action,
-                    "confidence": assessment.diagnosis.confidence,
                     "policy_decision": assessment.policy_decision,
                     "approved_action": assessment.approved_action,
                     "policy_reason": assessment.policy_reason,
