@@ -8,7 +8,6 @@ __pycache__/
 .ruff_cache/
 .coverage
 htmlcov/
-.idea/
 
 .env
 .venv/
@@ -19,11 +18,11 @@ build/
 dist/
 *.egg-info/
 
-# Local FAIR terminology collection worksheets. The reviewed fixture used by
-# tests is versioned under manual_tests/fixtures/.
-/fair_terms_descriptions_completed.txt
-/fair_terms_descriptions_reviewed.txt
-/fair_terms_missing_descriptions.txt
-
-# Local evaluation outputs; benchmark definitions and fixed resources remain tracked.
-/evaluations/*/results/
+# Files kept locally for development and evaluation.
+/.idea/
+/diagrams/
+/manual_tests/
+/evaluations/
+/test_inputs/
+/benchmarks/
+/fair_terms*.txt

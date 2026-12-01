@@ -1,0 +1,2565 @@
+{
+  "manifest_schema_version": "2",
+  "agent_version": "0.1.0",
+  "session_id": "12d3ce714ee84c6c9bff0ece7b2ce7fb",
+  "status": "completed",
+  "stop_reason": "graph_completed",
+  "started_at": "2026-12-01T19:36:11.469979+00:00",
+  "updated_at": "2026-12-01T19:42:34.156662+00:00",
+  "elapsed_seconds": 382.686675,
+  "current_turn_id": 1,
+  "current_plan_id": 1,
+  "model": {
+    "base_url": "https://api.openai.com/v1",
+    "model": "gpt-6-luna",
+    "temperature": null,
+    "max_completion_tokens": null,
+    "reasoning_effort": null,
+    "extra_body": null,
+    "timeout_seconds": 60.0,
+    "max_retries": 2,
+    "capability_check_enabled": true,
+    "ontology_mode": "retrieve",
+    "tool_recovery_mode": "safe",
+    "max_tool_recovery_attempts": 1,
+    "failure_diagnosis_mode": "hybrid"
+  },
+  "budgets": {
+    "max_turns": 1,
+    "max_llm_calls": 64,
+    "max_input_tokens": 500000,
+    "max_output_tokens": 128000,
+    "session_timeout_seconds": 21600.0,
+    "tool_timeout_seconds": 3600.0
+  },
+  "usage": {
+    "llm_call_count": 10,
+    "input_tokens": 24566,
+    "output_tokens": 2776,
+    "calls": [
+      {
+        "stage": "model_capability_check.routing",
+        "started_at": "2026-12-01T19:36:14.963184+00:00",
+        "duration_seconds": 9.98635958900013,
+        "status": "succeeded",
+        "input_tokens": 175,
+        "output_tokens": 43,
+        "total_tokens": 218,
+        "reasoning_tokens": 10,
+        "usage_quality": "exact",
+        "error_category": null
+      },
+      {
+        "stage": "model_capability_check.history_selection",
+        "started_at": "2026-12-01T19:36:24.952994+00:00",
+        "duration_seconds": 1.104301840000062,
+        "status": "succeeded",
+        "input_tokens": 150,
+        "output_tokens": 38,
+        "total_tokens": 188,
+        "reasoning_tokens": 6,
+        "usage_quality": "exact",
+        "error_category": null
+      },
+      {
+        "stage": "model_capability_check.planning_structure",
+        "started_at": "2026-12-01T19:36:26.059963+00:00",
+        "duration_seconds": 1.0965525729998262,
+        "status": "succeeded",
+        "input_tokens": 267,
+        "output_tokens": 54,
+        "total_tokens": 321,
+        "reasoning_tokens": 0,
+        "usage_quality": "exact",
+        "error_category": null
+      },
+      {
+        "stage": "routing.request",
+        "started_at": "2026-12-01T19:36:27.913223+00:00",
+        "duration_seconds": 2.360542555000393,
+        "status": "succeeded",
+        "input_tokens": 1389,
+        "output_tokens": 124,
+        "total_tokens": 1513,
+        "reasoning_tokens": 84,
+        "usage_quality": "exact",
+        "error_category": null
+      },
+      {
+        "stage": "routing.request_review",
+        "started_at": "2026-12-01T19:36:30.279994+00:00",
+        "duration_seconds": 2.651042815999972,
+        "status": "succeeded",
+        "input_tokens": 922,
+        "output_tokens": 285,
+        "total_tokens": 1207,
+        "reasoning_tokens": 245,
+        "usage_quality": "exact",
+        "error_category": null
+      },
+      {
+        "stage": "planning.intent_classification",
+        "started_at": "2026-12-01T19:36:32.977943+00:00",
+        "duration_seconds": 1.5433971120000933,
+        "status": "succeeded",
+        "input_tokens": 1322,
+        "output_tokens": 67,
+        "total_tokens": 1389,
+        "reasoning_tokens": 11,
+        "usage_quality": "exact",
+        "error_category": null
+      },
+      {
+        "stage": "planning.workflow_requirements",
+        "started_at": "2026-12-01T19:36:35.308954+00:00",
+        "duration_seconds": 1.6257998300002328,
+        "status": "succeeded",
+        "input_tokens": 1799,
+        "output_tokens": 123,
+        "total_tokens": 1922,
+        "reasoning_tokens": 47,
+        "usage_quality": "exact",
+        "error_category": null
+      },
+      {
+        "stage": "planning.workflow_requirements_review",
+        "started_at": "2026-12-01T19:36:36.944869+00:00",
+        "duration_seconds": 3.042928345999826,
+        "status": "succeeded",
+        "input_tokens": 1492,
+        "output_tokens": 338,
+        "total_tokens": 1830,
+        "reasoning_tokens": 237,
+        "usage_quality": "exact",
+        "error_category": null
+      },
+      {
+        "stage": "planning.parameter_extraction",
+        "started_at": "2026-12-01T19:36:44.813359+00:00",
+        "duration_seconds": 1.6683453990003727,
+        "status": "succeeded",
+        "input_tokens": 5514,
+        "output_tokens": 82,
+        "total_tokens": 5596,
+        "reasoning_tokens": 20,
+        "usage_quality": "exact",
+        "error_category": null
+      },
+      {
+        "stage": "analysis.scientific_narrative",
+        "started_at": "2026-12-01T19:42:22.733352+00:00",
+        "duration_seconds": 11.383585432000018,
+        "status": "succeeded",
+        "input_tokens": 11536,
+        "output_tokens": 1622,
+        "total_tokens": 13158,
+        "reasoning_tokens": 1270,
+        "usage_quality": "exact",
+        "error_category": null
+      }
+    ]
+  },
+  "model_capability": {
+    "status": "passed",
+    "chat_completions": true,
+    "system_messages": true,
+    "strict_structured_output": true,
+    "token_usage_available": true,
+    "checked_at": "2026-12-01T19:36:27.156756+00:00",
+    "detail": "OpenAI-compatible Chat Completions and routing, history-selection, and planning-structure strict JSON Schema probes passed.",
+    "cached": false
+  },
+  "errors": [],
+  "runtime_metadata": {
+    "knowledge_retrieval": [
+      {
+        "timestamp": "2026-12-01T19:36:27.912109+00:00",
+        "stage": "routing.request",
+        "mode": "retrieve",
+        "knowledge_base_sha256": "a1d83733a6447dc6f7347fd71ada1b4e20a34fe5b15509ee594ed8d19e30dd1f",
+        "related_match_count": 1,
+        "query_character_count": 82,
+        "query_sources": [
+          "current_user_message"
+        ],
+        "matched_terms": [
+          {
+            "term": "substrate",
+            "uri": "https://goldbook.iupac.org/terms/view/S06083",
+            "description": "A substrate in biocatalysis is a chemical entity that is converted into one or more products through a reaction catalyzed by an enzyme.",
+            "source_documents": [
+              "enzywizard-batch",
+              "enzywizard-dock",
+              "enzywizard-integrate",
+              "enzywizard-interaction",
+              "enzywizard-mut-batch",
+              "enzywizard-mut-integrate",
+              "enzywizard-substrate"
+            ],
+            "related_tools": [
+              "enzywizard-batch",
+              "enzywizard-dock",
+              "enzywizard-integrate",
+              "enzywizard-interaction",
+              "enzywizard-mut-batch",
+              "enzywizard-mut-integrate",
+              "enzywizard-substrate"
+            ],
+            "usage_categories": [
+              "request_routing",
+              "history_query",
+              "workflow_planning",
+              "parameter_extraction",
+              "scientific_analysis"
+            ],
+            "score": 1.0,
+            "matched_field": "term",
+            "match_reason": "exact_phrase"
+          }
+        ],
+        "injected_term_count": 1,
+        "injected_character_count": 408,
+        "estimated_input_tokens": 102,
+        "retrieval_duration_ms": 677.358,
+        "no_match_reason": null
+      },
+      {
+        "timestamp": "2026-12-01T19:36:30.279774+00:00",
+        "stage": "routing.request_review",
+        "mode": "retrieve",
+        "knowledge_base_sha256": "a1d83733a6447dc6f7347fd71ada1b4e20a34fe5b15509ee594ed8d19e30dd1f",
+        "related_match_count": 1,
+        "query_character_count": 82,
+        "query_sources": [
+          "current_user_message"
+        ],
+        "matched_terms": [
+          {
+            "term": "substrate",
+            "uri": "https://goldbook.iupac.org/terms/view/S06083",
+            "description": "A substrate in biocatalysis is a chemical entity that is converted into one or more products through a reaction catalyzed by an enzyme.",
+            "source_documents": [
+              "enzywizard-batch",
+              "enzywizard-dock",
+              "enzywizard-integrate",
+              "enzywizard-interaction",
+              "enzywizard-mut-batch",
+              "enzywizard-mut-integrate",
+              "enzywizard-substrate"
+            ],
+            "related_tools": [
+              "enzywizard-batch",
+              "enzywizard-dock",
+              "enzywizard-integrate",
+              "enzywizard-interaction",
+              "enzywizard-mut-batch",
+              "enzywizard-mut-integrate",
+              "enzywizard-substrate"
+            ],
+            "usage_categories": [
+              "request_routing",
+              "history_query",
+              "workflow_planning",
+              "parameter_extraction",
+              "scientific_analysis"
+            ],
+            "score": 1.0,
+            "matched_field": "term",
+            "match_reason": "exact_phrase"
+          }
+        ],
+        "injected_term_count": 1,
+        "injected_character_count": 408,
+        "estimated_input_tokens": 102,
+        "retrieval_duration_ms": 3.556,
+        "no_match_reason": null
+      },
+      {
+        "timestamp": "2026-12-01T19:36:32.977691+00:00",
+        "stage": "planning.intent_classification",
+        "mode": "retrieve",
+        "knowledge_base_sha256": "a1d83733a6447dc6f7347fd71ada1b4e20a34fe5b15509ee594ed8d19e30dd1f",
+        "related_match_count": 1,
+        "query_character_count": 82,
+        "query_sources": [
+          "current_user_message"
+        ],
+        "matched_terms": [
+          {
+            "term": "substrate",
+            "uri": "https://goldbook.iupac.org/terms/view/S06083",
+            "description": "A substrate in biocatalysis is a chemical entity that is converted into one or more products through a reaction catalyzed by an enzyme.",
+            "source_documents": [
+              "enzywizard-batch",
+              "enzywizard-dock",
+              "enzywizard-integrate",
+              "enzywizard-interaction",
+              "enzywizard-mut-batch",
+              "enzywizard-mut-integrate",
+              "enzywizard-substrate"
+            ],
+            "related_tools": [
+              "enzywizard-batch",
+              "enzywizard-dock",
+              "enzywizard-integrate",
+              "enzywizard-interaction",
+              "enzywizard-mut-batch",
+              "enzywizard-mut-integrate",
+              "enzywizard-substrate"
+            ],
+            "usage_categories": [
+              "request_routing",
+              "history_query",
+              "workflow_planning",
+              "parameter_extraction",
+              "scientific_analysis"
+            ],
+            "score": 1.0,
+            "matched_field": "term",
+            "match_reason": "exact_phrase"
+          }
+        ],
+        "injected_term_count": 1,
+        "injected_character_count": 408,
+        "estimated_input_tokens": 102,
+        "retrieval_duration_ms": 42.893,
+        "no_match_reason": null
+      },
+      {
+        "timestamp": "2026-12-01T19:36:35.308698+00:00",
+        "stage": "planning.workflow_requirements",
+        "mode": "retrieve",
+        "knowledge_base_sha256": "a1d83733a6447dc6f7347fd71ada1b4e20a34fe5b15509ee594ed8d19e30dd1f",
+        "related_match_count": 1,
+        "query_character_count": 82,
+        "query_sources": [
+          "current_user_message"
+        ],
+        "matched_terms": [
+          {
+            "term": "substrate",
+            "uri": "https://goldbook.iupac.org/terms/view/S06083",
+            "description": "A substrate in biocatalysis is a chemical entity that is converted into one or more products through a reaction catalyzed by an enzyme.",
+            "source_documents": [
+              "enzywizard-batch",
+              "enzywizard-dock",
+              "enzywizard-integrate",
+              "enzywizard-interaction",
+              "enzywizard-mut-batch",
+              "enzywizard-mut-integrate",
+              "enzywizard-substrate"
+            ],
+            "related_tools": [
+              "enzywizard-batch",
+              "enzywizard-dock",
+              "enzywizard-integrate",
+              "enzywizard-interaction",
+              "enzywizard-mut-batch",
+              "enzywizard-mut-integrate",
+              "enzywizard-substrate"
+            ],
+            "usage_categories": [
+              "request_routing",
+              "history_query",
+              "workflow_planning",
+              "parameter_extraction",
+              "scientific_analysis"
+            ],
+            "score": 1.0,
+            "matched_field": "term",
+            "match_reason": "exact_phrase"
+          }
+        ],
+        "injected_term_count": 1,
+        "injected_character_count": 408,
+        "estimated_input_tokens": 102,
+        "retrieval_duration_ms": 4.637,
+        "no_match_reason": null
+      },
+      {
+        "timestamp": "2026-12-01T19:36:36.944585+00:00",
+        "stage": "planning.workflow_requirements_review",
+        "mode": "retrieve",
+        "knowledge_base_sha256": "a1d83733a6447dc6f7347fd71ada1b4e20a34fe5b15509ee594ed8d19e30dd1f",
+        "related_match_count": 1,
+        "query_character_count": 82,
+        "query_sources": [
+          "current_user_message"
+        ],
+        "matched_terms": [
+          {
+            "term": "substrate",
+            "uri": "https://goldbook.iupac.org/terms/view/S06083",
+            "description": "A substrate in biocatalysis is a chemical entity that is converted into one or more products through a reaction catalyzed by an enzyme.",
+            "source_documents": [
+              "enzywizard-batch",
+              "enzywizard-dock",
+              "enzywizard-integrate",
+              "enzywizard-interaction",
+              "enzywizard-mut-batch",
+              "enzywizard-mut-integrate",
+              "enzywizard-substrate"
+            ],
+            "related_tools": [
+              "enzywizard-batch",
+              "enzywizard-dock",
+              "enzywizard-integrate",
+              "enzywizard-interaction",
+              "enzywizard-mut-batch",
+              "enzywizard-mut-integrate",
+              "enzywizard-substrate"
+            ],
+            "usage_categories": [
+              "request_routing",
+              "history_query",
+              "workflow_planning",
+              "parameter_extraction",
+              "scientific_analysis"
+            ],
+            "score": 1.0,
+            "matched_field": "term",
+            "match_reason": "exact_phrase"
+          }
+        ],
+        "injected_term_count": 1,
+        "injected_character_count": 408,
+        "estimated_input_tokens": 102,
+        "retrieval_duration_ms": 7.678,
+        "no_match_reason": null
+      },
+      {
+        "timestamp": "2026-12-01T19:36:44.813067+00:00",
+        "stage": "planning.parameter_extraction",
+        "mode": "retrieve",
+        "knowledge_base_sha256": "a1d83733a6447dc6f7347fd71ada1b4e20a34fe5b15509ee594ed8d19e30dd1f",
+        "related_match_count": 1,
+        "query_character_count": 82,
+        "query_sources": [
+          "current_user_message"
+        ],
+        "matched_terms": [
+          {
+            "term": "substrate",
+            "uri": "https://goldbook.iupac.org/terms/view/S06083",
+            "description": "A substrate in biocatalysis is a chemical entity that is converted into one or more products through a reaction catalyzed by an enzyme.",
+            "source_documents": [
+              "enzywizard-batch",
+              "enzywizard-dock",
+              "enzywizard-integrate",
+              "enzywizard-interaction",
+              "enzywizard-mut-batch",
+              "enzywizard-mut-integrate",
+              "enzywizard-substrate"
+            ],
+            "related_tools": [
+              "enzywizard-batch",
+              "enzywizard-dock",
+              "enzywizard-integrate",
+              "enzywizard-interaction",
+              "enzywizard-mut-batch",
+              "enzywizard-mut-integrate",
+              "enzywizard-substrate"
+            ],
+            "usage_categories": [
+              "request_routing",
+              "history_query",
+              "workflow_planning",
+              "parameter_extraction",
+              "scientific_analysis"
+            ],
+            "score": 1.0,
+            "matched_field": "term",
+            "match_reason": "exact_phrase"
+          }
+        ],
+        "injected_term_count": 1,
+        "injected_character_count": 408,
+        "estimated_input_tokens": 102,
+        "retrieval_duration_ms": 17.981,
+        "no_match_reason": null
+      },
+      {
+        "timestamp": "2026-12-01T19:42:22.732673+00:00",
+        "stage": "analysis.scientific_narrative",
+        "mode": "retrieve",
+        "knowledge_base_sha256": "a1d83733a6447dc6f7347fd71ada1b4e20a34fe5b15509ee594ed8d19e30dd1f",
+        "related_match_count": 5,
+        "query_character_count": 166,
+        "query_sources": [
+          "current_user_message",
+          "stage_focus"
+        ],
+        "matched_terms": [
+          {
+            "term": "substrate",
+            "uri": "https://goldbook.iupac.org/terms/view/S06083",
+            "description": "A substrate in biocatalysis is a chemical entity that is converted into one or more products through a reaction catalyzed by an enzyme.",
+            "source_documents": [
+              "enzywizard-batch",
+              "enzywizard-dock",
+              "enzywizard-integrate",
+              "enzywizard-interaction",
+              "enzywizard-mut-batch",
+              "enzywizard-mut-integrate",
+              "enzywizard-substrate"
+            ],
+            "related_tools": [
+              "enzywizard-batch",
+              "enzywizard-dock",
+              "enzywizard-integrate",
+              "enzywizard-interaction",
+              "enzywizard-mut-batch",
+              "enzywizard-mut-integrate",
+              "enzywizard-substrate"
+            ],
+            "usage_categories": [
+              "request_routing",
+              "history_query",
+              "workflow_planning",
+              "parameter_extraction",
+              "scientific_analysis"
+            ],
+            "score": 1.0,
+            "matched_field": "term",
+            "match_reason": "exact_phrase"
+          },
+          {
+            "term": "molecular interaction",
+            "uri": "https://www.ebi.ac.uk/training/online/courses/reactome-tools-for-analysing-biological-pathways/molecular-interactions-overlay/",
+            "description": "Molecular interactions encompass associations between molecular entities, including protein-protein and protein-compound interactions.",
+            "source_documents": [
+              "enzywizard-batch",
+              "enzywizard-integrate",
+              "enzywizard-interaction",
+              "enzywizard-mut-batch",
+              "enzywizard-mut-integrate"
+            ],
+            "related_tools": [
+              "enzywizard-batch",
+              "enzywizard-integrate",
+              "enzywizard-interaction",
+              "enzywizard-mut-batch",
+              "enzywizard-mut-integrate"
+            ],
+            "usage_categories": [
+              "request_routing",
+              "history_query",
+              "workflow_planning",
+              "parameter_extraction",
+              "scientific_analysis"
+            ],
+            "score": 1.0,
+            "matched_field": "term",
+            "match_reason": "exact_phrase"
+          },
+          {
+            "term": "molecular structure",
+            "uri": "https://www.ebi.ac.uk/training/events/structural-bioinformatics2021/",
+            "description": "Molecular structure describes the three-dimensional arrangement or shape of a molecule, such as a protein or a molecular complex.",
+            "source_documents": [
+              "enzywizard-batch",
+              "enzywizard-dock",
+              "enzywizard-integrate",
+              "enzywizard-mut-batch",
+              "enzywizard-mut-integrate",
+              "enzywizard-substrate"
+            ],
+            "related_tools": [
+              "enzywizard-batch",
+              "enzywizard-dock",
+              "enzywizard-integrate",
+              "enzywizard-mut-batch",
+              "enzywizard-mut-integrate",
+              "enzywizard-substrate"
+            ],
+            "usage_categories": [
+              "request_routing",
+              "history_query",
+              "workflow_planning",
+              "parameter_extraction",
+              "scientific_analysis"
+            ],
+            "score": 1.0,
+            "matched_field": "term",
+            "match_reason": "exact_phrase"
+          },
+          {
+            "term": "amino acid residue",
+            "uri": "https://goldbook.iupac.org/terms/view/A00279",
+            "description": "An amino-acid residue is the portion of an amino acid remaining after loss of the elements of water when amino acids combine to form a peptide.",
+            "source_documents": [
+              "enzywizard-aaprops",
+              "enzywizard-conservation"
+            ],
+            "related_tools": [
+              "enzywizard-aaprops",
+              "enzywizard-conservation"
+            ],
+            "usage_categories": [
+              "request_routing",
+              "history_query",
+              "workflow_planning",
+              "parameter_extraction",
+              "scientific_analysis"
+            ],
+            "score": 1.0,
+            "matched_field": "term",
+            "match_reason": "exact_phrase"
+          },
+          {
+            "term": "docking",
+            "uri": "https://goldbook.iupac.org/terms/view/11437",
+            "description": "Docking comprises computational methods that optimize the placement of a ligand in a macromolecular binding site of known or proposed three-dimensional structure and score the quality of the fit.",
+            "source_documents": [
+              "enzywizard-batch",
+              "enzywizard-dock",
+              "enzywizard-integrate",
+              "enzywizard-mut-batch",
+              "enzywizard-mut-integrate"
+            ],
+            "related_tools": [
+              "enzywizard-batch",
+              "enzywizard-dock",
+              "enzywizard-integrate",
+              "enzywizard-mut-batch",
+              "enzywizard-mut-integrate"
+            ],
+            "usage_categories": [
+              "request_routing",
+              "history_query",
+              "workflow_planning",
+              "parameter_extraction",
+              "scientific_analysis"
+            ],
+            "score": 1.0,
+            "matched_field": "term",
+            "match_reason": "exact_phrase"
+          }
+        ],
+        "injected_term_count": 5,
+        "injected_character_count": 1094,
+        "estimated_input_tokens": 274,
+        "retrieval_duration_ms": 83.106,
+        "no_match_reason": null
+      }
+    ]
+  },
+  "versions": {
+    "tools": {
+      "enzywizard-aaprops": "1.0.3",
+      "enzywizard-batch": "1.0.4",
+      "enzywizard-clean": "1.0.3",
+      "enzywizard-conservation": "1.0.3",
+      "enzywizard-disorder": "1.0.3",
+      "enzywizard-dock": "1.0.3",
+      "enzywizard-embedding": "1.0.3",
+      "enzywizard-energy": "1.0.3",
+      "enzywizard-flexibility": "1.0.3",
+      "enzywizard-hydrocluster": "1.0.3",
+      "enzywizard-integrate": "1.0.3",
+      "enzywizard-interaction": "1.0.3",
+      "enzywizard-mut-batch": "1.0.4",
+      "enzywizard-mut-clean": "1.0.4",
+      "enzywizard-mut-integrate": "1.0.3",
+      "enzywizard-pocket": "1.0.3",
+      "enzywizard-substrate": "1.0.4"
+    },
+    "prompt_fingerprint": "d00190b6fb497e0bb0f90f77a35364d5a7acbcd5d959946b0052b2ad66e08bae",
+    "schema_fingerprint": "822b771e67559f0fa015f0f76661db5b9940eddffdb58baf74eec51a47047c41",
+    "fair_terms_sha256": "a1d83733a6447dc6f7347fd71ada1b4e20a34fe5b15509ee594ed8d19e30dd1f"
+  },
+  "inputs": {
+    "structure_file": {
+      "path": "structure.cif",
+      "exists": true,
+      "size_bytes": 583759,
+      "sha256": "cb5f037136c86d16109775ac523659c7bfb27517c2ce9ce8e4cdf408a94b1325"
+    },
+    "msa_file": null,
+    "mut_structure_file": null,
+    "mut_msa_file": null,
+    "substrate_name": {
+      "provided": true,
+      "length": 22,
+      "sha256": "ba82b936ed1a0ae973472bf3969527a72cc2ee39a1e330539d12e371572040aa"
+    },
+    "amino_acid_substitution": null
+  },
+  "tool_plans": [
+    {
+      "turn_id": 1,
+      "plan_id": 1,
+      "purpose_type": "single_protein_analysis",
+      "validation": {
+        "passed": true,
+        "checks": [
+          "registered_tools_and_commands",
+          "required_arguments",
+          "upstream_artifact_references",
+          "report_staging_dependencies",
+          "program_managed_paths"
+        ],
+        "warnings": [],
+        "error_messages": []
+      },
+      "repairs": [],
+      "calls": [
+        {
+          "step_index": 1,
+          "tool_name": "enzywizard-clean",
+          "side": "single",
+          "arguments": {
+            "add_H": true,
+            "pH": 7.0,
+            "input_path": "structure.cif",
+            "output_dir": "turn_001/plan_001/01_clean"
+          }
+        },
+        {
+          "step_index": 2,
+          "tool_name": "enzywizard-substrate",
+          "side": "single",
+          "arguments": {
+            "max_synonyms": 20,
+            "fp_radius": 2,
+            "n_bits": 512,
+            "num_confs": 5,
+            "prune_rms": 0.5,
+            "substrate_names": {
+              "provided": true,
+              "length": 22,
+              "sha256": "ba82b936ed1a0ae973472bf3969527a72cc2ee39a1e330539d12e371572040aa"
+            },
+            "output_dir": "turn_001/plan_001/02_substrate"
+          }
+        },
+        {
+          "step_index": 3,
+          "tool_name": "enzywizard-dock",
+          "side": "single",
+          "arguments": {
+            "max_docking_attempt_num": 20,
+            "early_stop": true,
+            "exhaustiveness": 8,
+            "cpu": 0,
+            "min_rad": 1.8,
+            "max_rad": 6.2,
+            "min_volume": 50,
+            "input_path": {
+              "source_step_index": 1,
+              "artifact_type": "cleaned_structure_cif",
+              "expected_path_pattern": "turn_001/plan_001/01_clean/cleaned_structure.cif",
+              "json_field": null,
+              "json_path": null,
+              "path_selector": "path"
+            },
+            "substrate_names": {
+              "source_step_index": 2,
+              "artifact_type": "substrate_report_json",
+              "expected_path_pattern": "turn_001/plan_001/02_substrate/substrate_report_*.json",
+              "json_field": null,
+              "json_path": [
+                "substrates",
+                0,
+                "substrate_name"
+              ],
+              "path_selector": "path"
+            },
+            "substrate_dir": "turn_001/plan_001/02_substrate",
+            "output_dir": "turn_001/plan_001/03_dock"
+          }
+        },
+        {
+          "step_index": 4,
+          "tool_name": "enzywizard-interaction",
+          "side": "single",
+          "arguments": {
+            "hbond_da_max_distance": 3.9,
+            "hbond_ha_max_distance": 2.5,
+            "hbond_angle": 90.0,
+            "ionic_distance_cutoff": 4.0,
+            "ppstack_center_distance_cutoff": 6.5,
+            "pication_distance_cutoff": 5.0,
+            "pication_angle_cutoff": 45.0,
+            "ssbond_max_distance": 2.5,
+            "input_path": {
+              "source_step_index": 1,
+              "artifact_type": "cleaned_structure_cif",
+              "expected_path_pattern": "turn_001/plan_001/01_clean/cleaned_structure.cif",
+              "json_field": null,
+              "json_path": null,
+              "path_selector": "path"
+            },
+            "output_dir": "turn_001/plan_001/04_interaction",
+            "substrate_names": {
+              "source_step_index": 3,
+              "artifact_type": "docked_substrate_sdf",
+              "expected_path_pattern": "turn_001/plan_001/03_dock/docked_*.sdf",
+              "json_field": null,
+              "json_path": null,
+              "path_selector": "stem"
+            },
+            "substrate_dir": "turn_001/plan_001/03_dock"
+          }
+        },
+        {
+          "step_index": 5,
+          "tool_name": "enzywizard-integrate",
+          "side": "single",
+          "arguments": {
+            "strict": false,
+            "input_dir": "turn_001/plan_001/05_integrate/input_reports",
+            "output_dir": "turn_001/plan_001/05_integrate"
+          }
+        }
+      ]
+    }
+  ],
+  "history_queries": [],
+  "tool_executions": [
+    {
+      "turn_id": 1,
+      "plan_id": 1,
+      "execution_status": "succeeded",
+      "failed_step_index": null,
+      "summary": "Executed all 5 tool calls successfully.",
+      "calls": [
+        {
+          "step_index": 1,
+          "attempt_index": 1,
+          "tool_name": "enzywizard-clean",
+          "side": "single",
+          "execution_status": "succeeded",
+          "exit_code": 0,
+          "duration_seconds": 25.153661,
+          "stdout_file": "turn_001/plan_001/01_clean/stdout.txt",
+          "stderr_file": "turn_001/plan_001/01_clean/stderr.txt",
+          "failure_diagnosis": null,
+          "artifacts": [
+            {
+              "artifact_type": "cleaned_structure_cif",
+              "path": "turn_001/plan_001/01_clean/cleaned_structure.cif",
+              "side": "single"
+            },
+            {
+              "artifact_type": "cleaned_structure_pdb",
+              "path": "turn_001/plan_001/01_clean/cleaned_structure.pdb",
+              "side": "single"
+            },
+            {
+              "artifact_type": "cleaned_sequence_fasta",
+              "path": "turn_001/plan_001/01_clean/cleaned_structure.fasta",
+              "side": "single"
+            },
+            {
+              "artifact_type": "clean_report_json",
+              "path": "turn_001/plan_001/01_clean/clean_report_structure.json",
+              "side": "single"
+            },
+            {
+              "artifact_type": "log_file",
+              "path": "turn_001/plan_001/01_clean/log.txt",
+              "side": "single"
+            },
+            {
+              "artifact_type": "agent_stdout_log",
+              "path": "turn_001/plan_001/01_clean/stdout.txt",
+              "side": "single"
+            },
+            {
+              "artifact_type": "agent_stderr_log",
+              "path": "turn_001/plan_001/01_clean/stderr.txt",
+              "side": "single"
+            }
+          ]
+        },
+        {
+          "step_index": 2,
+          "attempt_index": 1,
+          "tool_name": "enzywizard-substrate",
+          "side": "single",
+          "execution_status": "succeeded",
+          "exit_code": 0,
+          "duration_seconds": 10.887316,
+          "stdout_file": "turn_001/plan_001/02_substrate/stdout.txt",
+          "stderr_file": "turn_001/plan_001/02_substrate/stderr.txt",
+          "failure_diagnosis": null,
+          "artifacts": [
+            {
+              "artifact_type": "substrate_report_json",
+              "path": "turn_001/plan_001/02_substrate/substrate_report_4-nitrophenyl_butyrate.json",
+              "side": "single"
+            },
+            {
+              "artifact_type": "substrate_sdf",
+              "path": "turn_001/plan_001/02_substrate/4-nitrophenyl_butyrate_1.sdf",
+              "side": "single"
+            },
+            {
+              "artifact_type": "substrate_sdf",
+              "path": "turn_001/plan_001/02_substrate/4-nitrophenyl_butyrate_2.sdf",
+              "side": "single"
+            },
+            {
+              "artifact_type": "substrate_sdf",
+              "path": "turn_001/plan_001/02_substrate/4-nitrophenyl_butyrate_3.sdf",
+              "side": "single"
+            },
+            {
+              "artifact_type": "substrate_sdf",
+              "path": "turn_001/plan_001/02_substrate/4-nitrophenyl_butyrate_4.sdf",
+              "side": "single"
+            },
+            {
+              "artifact_type": "log_file",
+              "path": "turn_001/plan_001/02_substrate/log.txt",
+              "side": "single"
+            },
+            {
+              "artifact_type": "agent_stdout_log",
+              "path": "turn_001/plan_001/02_substrate/stdout.txt",
+              "side": "single"
+            },
+            {
+              "artifact_type": "agent_stderr_log",
+              "path": "turn_001/plan_001/02_substrate/stderr.txt",
+              "side": "single"
+            }
+          ]
+        },
+        {
+          "step_index": 3,
+          "attempt_index": 1,
+          "tool_name": "enzywizard-dock",
+          "side": "single",
+          "execution_status": "succeeded",
+          "exit_code": 0,
+          "duration_seconds": 286.901812,
+          "stdout_file": "turn_001/plan_001/03_dock/stdout.txt",
+          "stderr_file": "turn_001/plan_001/03_dock/stderr.txt",
+          "failure_diagnosis": null,
+          "artifacts": [
+            {
+              "artifact_type": "dock_report_json",
+              "path": "turn_001/plan_001/03_dock/dock_report_cleaned_structure_4-nitrophenyl_butyrate.json",
+              "side": "single"
+            },
+            {
+              "artifact_type": "docked_substrate_sdf",
+              "path": "turn_001/plan_001/03_dock/docked_4-nitrophenyl_butyrate.sdf",
+              "side": "single"
+            },
+            {
+              "artifact_type": "docked_complex_structure",
+              "path": "turn_001/plan_001/03_dock/docked_4-nitrophenyl_butyrate.sdf",
+              "side": "single"
+            },
+            {
+              "artifact_type": "docked_complex_structure",
+              "path": "turn_001/plan_001/03_dock/docked_cleaned_structure_4-nitrophenyl_butyrate.cif",
+              "side": "single"
+            },
+            {
+              "artifact_type": "docked_complex_structure",
+              "path": "turn_001/plan_001/03_dock/docked_cleaned_structure_4-nitrophenyl_butyrate.pdb",
+              "side": "single"
+            },
+            {
+              "artifact_type": "log_file",
+              "path": "turn_001/plan_001/03_dock/log.txt",
+              "side": "single"
+            },
+            {
+              "artifact_type": "agent_stdout_log",
+              "path": "turn_001/plan_001/03_dock/stdout.txt",
+              "side": "single"
+            },
+            {
+              "artifact_type": "agent_stderr_log",
+              "path": "turn_001/plan_001/03_dock/stderr.txt",
+              "side": "single"
+            }
+          ]
+        },
+        {
+          "step_index": 4,
+          "attempt_index": 1,
+          "tool_name": "enzywizard-interaction",
+          "side": "single",
+          "execution_status": "succeeded",
+          "exit_code": 0,
+          "duration_seconds": 6.20388,
+          "stdout_file": "turn_001/plan_001/04_interaction/stdout.txt",
+          "stderr_file": "turn_001/plan_001/04_interaction/stderr.txt",
+          "failure_diagnosis": null,
+          "artifacts": [
+            {
+              "artifact_type": "interaction_report_json",
+              "path": "turn_001/plan_001/04_interaction/interaction_report_cleaned_structure_docked_4-nitrophenyl_butyrate.json",
+              "side": "single"
+            },
+            {
+              "artifact_type": "log_file",
+              "path": "turn_001/plan_001/04_interaction/log.txt",
+              "side": "single"
+            },
+            {
+              "artifact_type": "agent_stdout_log",
+              "path": "turn_001/plan_001/04_interaction/stdout.txt",
+              "side": "single"
+            },
+            {
+              "artifact_type": "agent_stderr_log",
+              "path": "turn_001/plan_001/04_interaction/stderr.txt",
+              "side": "single"
+            }
+          ]
+        },
+        {
+          "step_index": 5,
+          "attempt_index": 1,
+          "tool_name": "enzywizard-integrate",
+          "side": "single",
+          "execution_status": "succeeded",
+          "exit_code": 0,
+          "duration_seconds": 0.85888,
+          "stdout_file": "turn_001/plan_001/05_integrate/stdout.txt",
+          "stderr_file": "turn_001/plan_001/05_integrate/stderr.txt",
+          "failure_diagnosis": null,
+          "artifacts": [
+            {
+              "artifact_type": "integrate_report_json",
+              "path": "turn_001/plan_001/05_integrate/integrate_report_structure.json",
+              "side": "single"
+            },
+            {
+              "artifact_type": "integrate_nodes_json",
+              "path": "turn_001/plan_001/05_integrate/integrate_nodes_structure.json",
+              "side": "single"
+            },
+            {
+              "artifact_type": "integrate_edges_json",
+              "path": "turn_001/plan_001/05_integrate/integrate_edges_structure.json",
+              "side": "single"
+            },
+            {
+              "artifact_type": "log_file",
+              "path": "turn_001/plan_001/05_integrate/log.txt",
+              "side": "single"
+            },
+            {
+              "artifact_type": "agent_stdout_log",
+              "path": "turn_001/plan_001/05_integrate/stdout.txt",
+              "side": "single"
+            },
+            {
+              "artifact_type": "agent_stderr_log",
+              "path": "turn_001/plan_001/05_integrate/stderr.txt",
+              "side": "single"
+            }
+          ]
+        }
+      ],
+      "recovery_attempts": [],
+      "workflow_decisions": [
+        {
+          "event_id": "turn-1-plan-1-step-1-completed",
+          "event_type": "call_succeeded",
+          "step_index": 1,
+          "attempt_index": 1,
+          "decision": "continue",
+          "selected_action": null,
+          "reason": "The call completed and all required outputs passed deterministic validation.",
+          "allowed_actions": [
+            "stop"
+          ],
+          "requires_user_confirmation": false,
+          "decision_source": "deterministic_policy"
+        },
+        {
+          "event_id": "turn-1-plan-1-step-2-completed",
+          "event_type": "call_succeeded",
+          "step_index": 2,
+          "attempt_index": 1,
+          "decision": "continue",
+          "selected_action": null,
+          "reason": "The call completed and all required outputs passed deterministic validation.",
+          "allowed_actions": [
+            "stop"
+          ],
+          "requires_user_confirmation": false,
+          "decision_source": "deterministic_policy"
+        },
+        {
+          "event_id": "turn-1-plan-1-step-3-completed",
+          "event_type": "call_succeeded",
+          "step_index": 3,
+          "attempt_index": 1,
+          "decision": "continue",
+          "selected_action": null,
+          "reason": "The call completed and all required outputs passed deterministic validation.",
+          "allowed_actions": [
+            "stop"
+          ],
+          "requires_user_confirmation": false,
+          "decision_source": "deterministic_policy"
+        },
+        {
+          "event_id": "turn-1-plan-1-step-4-completed",
+          "event_type": "call_succeeded",
+          "step_index": 4,
+          "attempt_index": 1,
+          "decision": "continue",
+          "selected_action": null,
+          "reason": "The call completed and all required outputs passed deterministic validation.",
+          "allowed_actions": [
+            "stop"
+          ],
+          "requires_user_confirmation": false,
+          "decision_source": "deterministic_policy"
+        },
+        {
+          "event_id": "turn-1-plan-1-step-5-completed",
+          "event_type": "call_succeeded",
+          "step_index": 5,
+          "attempt_index": 1,
+          "decision": "continue",
+          "selected_action": null,
+          "reason": "The call completed and all required outputs passed deterministic validation.",
+          "allowed_actions": [
+            "stop"
+          ],
+          "requires_user_confirmation": false,
+          "decision_source": "deterministic_policy"
+        }
+      ],
+      "ai_failure_assessments": []
+    }
+  ],
+  "analyses": [
+    {
+      "turn_id": 1,
+      "response_mode": "scientific_result",
+      "analysis_status": "succeeded",
+      "analysis_route": "exit_requested",
+      "termination_reason": "max_turns",
+      "used_language_model": true,
+      "error_guidance": null,
+      "findings": [
+        {
+          "title": "enzywizard-clean (single)",
+          "finding_kind": "result",
+          "inference_level": "direct",
+          "evidence_ids": [
+            "report-1-metric-1",
+            "report-1-metric-2",
+            "report-1-metric-3",
+            "report-1-metric-4",
+            "report-1-metric-5",
+            "report-1-metric-6",
+            "report-1-metric-7"
+          ],
+          "statement_sha256": "e9e45ba455185c87b1e10a9e0f4031b279f761814cafd8dda4139556912eda30"
+        },
+        {
+          "title": "enzywizard-substrate (single)",
+          "finding_kind": "result",
+          "inference_level": "direct",
+          "evidence_ids": [
+            "report-2-metric-1",
+            "report-2-metric-2",
+            "report-2-metric-3",
+            "report-2-metric-4",
+            "report-2-metric-5",
+            "report-2-metric-6",
+            "report-2-metric-7",
+            "report-2-metric-8"
+          ],
+          "statement_sha256": "21ab406df418ef15786fbbbd3e842f134152deb80b2e2b285f20b048026d7ec7"
+        },
+        {
+          "title": "enzywizard-dock (single)",
+          "finding_kind": "result",
+          "inference_level": "direct",
+          "evidence_ids": [
+            "report-3-metric-1",
+            "report-3-metric-2",
+            "report-3-metric-3"
+          ],
+          "statement_sha256": "a1adbb71897ae79e26452135157f0ccb11841997150cb5354c24a359f1917d0c"
+        },
+        {
+          "title": "enzywizard-interaction (single)",
+          "finding_kind": "result",
+          "inference_level": "direct",
+          "evidence_ids": [
+            "report-4-metric-1",
+            "report-4-metric-2",
+            "report-4-metric-3",
+            "report-4-metric-4",
+            "report-4-metric-5",
+            "report-4-metric-6",
+            "report-4-metric-7",
+            "report-4-metric-8"
+          ],
+          "statement_sha256": "fd4a18fd1b6072992574131ba653db84f95e622b277cf057f295592a9730ce00"
+        },
+        {
+          "title": "enzywizard-integrate (single)",
+          "finding_kind": "result",
+          "inference_level": "direct",
+          "evidence_ids": [
+            "report-5-metric-1",
+            "report-5-metric-2",
+            "report-5-metric-3",
+            "report-5-metric-4",
+            "report-5-metric-5",
+            "report-5-metric-6",
+            "report-5-metric-7",
+            "report-5-metric-8"
+          ],
+          "statement_sha256": "532db49b6ac81a7c15ca2e13d0a84540877ed595b51f63b330eb52e19dd06e5a"
+        }
+      ],
+      "evidence": [
+        {
+          "evidence_id": "report-1",
+          "source_kind": "report",
+          "inference_level": "direct",
+          "turn_id": 1,
+          "plan_id": 1,
+          "artifact_type": "clean_report_json",
+          "source_tool": "enzywizard-clean",
+          "side": "single",
+          "path": "turn_001/plan_001/01_clean/clean_report_structure.json",
+          "field_path": "$",
+          "source_uri": null,
+          "source_label": null,
+          "source_version": null,
+          "metadata": {}
+        },
+        {
+          "evidence_id": "report-1-metric-1",
+          "source_kind": "report",
+          "inference_level": "calculated",
+          "turn_id": 1,
+          "plan_id": 1,
+          "artifact_type": "clean_report_json",
+          "source_tool": "enzywizard-clean",
+          "side": "single",
+          "path": "turn_001/plan_001/01_clean/clean_report_structure.json",
+          "field_path": "$.residue_mapping_old_to_new",
+          "source_uri": null,
+          "source_label": null,
+          "source_version": null,
+          "metadata": {
+            "role": "report_metric",
+            "metric_name": "residue_mapping_old_to_new_count"
+          }
+        },
+        {
+          "evidence_id": "report-1-metric-2",
+          "source_kind": "report",
+          "inference_level": "direct",
+          "turn_id": 1,
+          "plan_id": 1,
+          "artifact_type": "clean_report_json",
+          "source_tool": "enzywizard-clean",
+          "side": "single",
+          "path": "turn_001/plan_001/01_clean/clean_report_structure.json",
+          "field_path": "$.clean_statistics.removed_heterogen_count",
+          "source_uri": null,
+          "source_label": null,
+          "source_version": null,
+          "metadata": {
+            "role": "report_metric",
+            "metric_name": "removed_heterogen_count"
+          }
+        },
+        {
+          "evidence_id": "report-1-metric-3",
+          "source_kind": "report",
+          "inference_level": "direct",
+          "turn_id": 1,
+          "plan_id": 1,
+          "artifact_type": "clean_report_json",
+          "source_tool": "enzywizard-clean",
+          "side": "single",
+          "path": "turn_001/plan_001/01_clean/clean_report_structure.json",
+          "field_path": "$.clean_statistics.standardized_residue_name_count",
+          "source_uri": null,
+          "source_label": null,
+          "source_version": null,
+          "metadata": {
+            "role": "report_metric",
+            "metric_name": "standardized_residue_name_count"
+          }
+        },
+        {
+          "evidence_id": "report-1-metric-4",
+          "source_kind": "report",
+          "inference_level": "direct",
+          "turn_id": 1,
+          "plan_id": 1,
+          "artifact_type": "clean_report_json",
+          "source_tool": "enzywizard-clean",
+          "side": "single",
+          "path": "turn_001/plan_001/01_clean/clean_report_structure.json",
+          "field_path": "$.clean_statistics.repaired_residue_count",
+          "source_uri": null,
+          "source_label": null,
+          "source_version": null,
+          "metadata": {
+            "role": "report_metric",
+            "metric_name": "repaired_residue_count"
+          }
+        },
+        {
+          "evidence_id": "report-1-metric-5",
+          "source_kind": "report",
+          "inference_level": "direct",
+          "turn_id": 1,
+          "plan_id": 1,
+          "artifact_type": "clean_report_json",
+          "source_tool": "enzywizard-clean",
+          "side": "single",
+          "path": "turn_001/plan_001/01_clean/clean_report_structure.json",
+          "field_path": "$.clean_statistics.added_heavy_atom_count",
+          "source_uri": null,
+          "source_label": null,
+          "source_version": null,
+          "metadata": {
+            "role": "report_metric",
+            "metric_name": "added_heavy_atom_count"
+          }
+        },
+        {
+          "evidence_id": "report-1-metric-6",
+          "source_kind": "report",
+          "inference_level": "direct",
+          "turn_id": 1,
+          "plan_id": 1,
+          "artifact_type": "clean_report_json",
+          "source_tool": "enzywizard-clean",
+          "side": "single",
+          "path": "turn_001/plan_001/01_clean/clean_report_structure.json",
+          "field_path": "$.clean_statistics.added_hydrogen_atom_count",
+          "source_uri": null,
+          "source_label": null,
+          "source_version": null,
+          "metadata": {
+            "role": "report_metric",
+            "metric_name": "added_hydrogen_atom_count"
+          }
+        },
+        {
+          "evidence_id": "report-1-metric-7",
+          "source_kind": "report",
+          "inference_level": "direct",
+          "turn_id": 1,
+          "plan_id": 1,
+          "artifact_type": "clean_report_json",
+          "source_tool": "enzywizard-clean",
+          "side": "single",
+          "path": "turn_001/plan_001/01_clean/clean_report_structure.json",
+          "field_path": "$.clean_statistics.retained_residue_count",
+          "source_uri": null,
+          "source_label": null,
+          "source_version": null,
+          "metadata": {
+            "role": "report_metric",
+            "metric_name": "retained_residue_count"
+          }
+        },
+        {
+          "evidence_id": "report-2",
+          "source_kind": "report",
+          "inference_level": "direct",
+          "turn_id": 1,
+          "plan_id": 1,
+          "artifact_type": "substrate_report_json",
+          "source_tool": "enzywizard-substrate",
+          "side": "single",
+          "path": "turn_001/plan_001/02_substrate/substrate_report_4-nitrophenyl_butyrate.json",
+          "field_path": "$",
+          "source_uri": null,
+          "source_label": null,
+          "source_version": null,
+          "metadata": {}
+        },
+        {
+          "evidence_id": "report-2-metric-1",
+          "source_kind": "report",
+          "inference_level": "calculated",
+          "turn_id": 1,
+          "plan_id": 1,
+          "artifact_type": "substrate_report_json",
+          "source_tool": "enzywizard-substrate",
+          "side": "single",
+          "path": "turn_001/plan_001/02_substrate/substrate_report_4-nitrophenyl_butyrate.json",
+          "field_path": "$.substrates",
+          "source_uri": null,
+          "source_label": null,
+          "source_version": null,
+          "metadata": {
+            "role": "report_metric",
+            "metric_name": "substrates_count"
+          }
+        },
+        {
+          "evidence_id": "report-2-metric-2",
+          "source_kind": "report",
+          "inference_level": "calculated",
+          "turn_id": 1,
+          "plan_id": 1,
+          "artifact_type": "substrate_report_json",
+          "source_tool": "enzywizard-substrate",
+          "side": "single",
+          "path": "turn_001/plan_001/02_substrate/substrate_report_4-nitrophenyl_butyrate.json",
+          "field_path": "$.substrates[*].substrate_molecular_weight",
+          "source_uri": null,
+          "source_label": null,
+          "source_version": null,
+          "metadata": {
+            "role": "report_metric",
+            "metric_name": "substrate_molecular_weight_mean"
+          }
+        },
+        {
+          "evidence_id": "report-2-metric-3",
+          "source_kind": "report",
+          "inference_level": "calculated",
+          "turn_id": 1,
+          "plan_id": 1,
+          "artifact_type": "substrate_report_json",
+          "source_tool": "enzywizard-substrate",
+          "side": "single",
+          "path": "turn_001/plan_001/02_substrate/substrate_report_4-nitrophenyl_butyrate.json",
+          "field_path": "$.substrates[*].substrate_molecular_weight",
+          "source_uri": null,
+          "source_label": null,
+          "source_version": null,
+          "metadata": {
+            "role": "report_metric",
+            "metric_name": "substrate_molecular_weight_min"
+          }
+        },
+        {
+          "evidence_id": "report-2-metric-4",
+          "source_kind": "report",
+          "inference_level": "calculated",
+          "turn_id": 1,
+          "plan_id": 1,
+          "artifact_type": "substrate_report_json",
+          "source_tool": "enzywizard-substrate",
+          "side": "single",
+          "path": "turn_001/plan_001/02_substrate/substrate_report_4-nitrophenyl_butyrate.json",
+          "field_path": "$.substrates[*].substrate_molecular_weight",
+          "source_uri": null,
+          "source_label": null,
+          "source_version": null,
+          "metadata": {
+            "role": "report_metric",
+            "metric_name": "substrate_molecular_weight_max"
+          }
+        },
+        {
+          "evidence_id": "report-2-metric-5",
+          "source_kind": "report",
+          "inference_level": "calculated",
+          "turn_id": 1,
+          "plan_id": 1,
+          "artifact_type": "substrate_report_json",
+          "source_tool": "enzywizard-substrate",
+          "side": "single",
+          "path": "turn_001/plan_001/02_substrate/substrate_report_4-nitrophenyl_butyrate.json",
+          "field_path": "$.substrates[*].substrate_logp",
+          "source_uri": null,
+          "source_label": null,
+          "source_version": null,
+          "metadata": {
+            "role": "report_metric",
+            "metric_name": "substrate_logp_mean"
+          }
+        },
+        {
+          "evidence_id": "report-2-metric-6",
+          "source_kind": "report",
+          "inference_level": "calculated",
+          "turn_id": 1,
+          "plan_id": 1,
+          "artifact_type": "substrate_report_json",
+          "source_tool": "enzywizard-substrate",
+          "side": "single",
+          "path": "turn_001/plan_001/02_substrate/substrate_report_4-nitrophenyl_butyrate.json",
+          "field_path": "$.substrates[*].substrate_logp",
+          "source_uri": null,
+          "source_label": null,
+          "source_version": null,
+          "metadata": {
+            "role": "report_metric",
+            "metric_name": "substrate_logp_min"
+          }
+        },
+        {
+          "evidence_id": "report-2-metric-7",
+          "source_kind": "report",
+          "inference_level": "calculated",
+          "turn_id": 1,
+          "plan_id": 1,
+          "artifact_type": "substrate_report_json",
+          "source_tool": "enzywizard-substrate",
+          "side": "single",
+          "path": "turn_001/plan_001/02_substrate/substrate_report_4-nitrophenyl_butyrate.json",
+          "field_path": "$.substrates[*].substrate_logp",
+          "source_uri": null,
+          "source_label": null,
+          "source_version": null,
+          "metadata": {
+            "role": "report_metric",
+            "metric_name": "substrate_logp_max"
+          }
+        },
+        {
+          "evidence_id": "report-2-metric-8",
+          "source_kind": "report",
+          "inference_level": "calculated",
+          "turn_id": 1,
+          "plan_id": 1,
+          "artifact_type": "substrate_report_json",
+          "source_tool": "enzywizard-substrate",
+          "side": "single",
+          "path": "turn_001/plan_001/02_substrate/substrate_report_4-nitrophenyl_butyrate.json",
+          "field_path": "$.substrates[*].substrate_tpsa",
+          "source_uri": null,
+          "source_label": null,
+          "source_version": null,
+          "metadata": {
+            "role": "report_metric",
+            "metric_name": "substrate_tpsa_mean"
+          }
+        },
+        {
+          "evidence_id": "report-3",
+          "source_kind": "report",
+          "inference_level": "direct",
+          "turn_id": 1,
+          "plan_id": 1,
+          "artifact_type": "dock_report_json",
+          "source_tool": "enzywizard-dock",
+          "side": "single",
+          "path": "turn_001/plan_001/03_dock/dock_report_cleaned_structure_4-nitrophenyl_butyrate.json",
+          "field_path": "$",
+          "source_uri": null,
+          "source_label": null,
+          "source_version": null,
+          "metadata": {}
+        },
+        {
+          "evidence_id": "report-3-metric-1",
+          "source_kind": "report",
+          "inference_level": "direct",
+          "turn_id": 1,
+          "plan_id": 1,
+          "artifact_type": "dock_report_json",
+          "source_tool": "enzywizard-dock",
+          "side": "single",
+          "path": "turn_001/plan_001/03_dock/dock_report_cleaned_structure_4-nitrophenyl_butyrate.json",
+          "field_path": "$.enzyme_substrate_docking_result.enzyme_substrate_binding_affinity",
+          "source_uri": null,
+          "source_label": null,
+          "source_version": null,
+          "metadata": {
+            "role": "report_metric",
+            "metric_name": "enzyme_substrate_binding_affinity"
+          }
+        },
+        {
+          "evidence_id": "report-3-metric-2",
+          "source_kind": "report",
+          "inference_level": "direct",
+          "turn_id": 1,
+          "plan_id": 1,
+          "artifact_type": "dock_report_json",
+          "source_tool": "enzywizard-dock",
+          "side": "single",
+          "path": "turn_001/plan_001/03_dock/dock_report_cleaned_structure_4-nitrophenyl_butyrate.json",
+          "field_path": "$.enzyme_substrate_docking_result.enzyme_substrate_complex_name",
+          "source_uri": null,
+          "source_label": null,
+          "source_version": null,
+          "metadata": {
+            "role": "report_metric",
+            "metric_name": "enzyme_substrate_complex_name"
+          }
+        },
+        {
+          "evidence_id": "report-3-metric-3",
+          "source_kind": "report",
+          "inference_level": "direct",
+          "turn_id": 1,
+          "plan_id": 1,
+          "artifact_type": "dock_report_json",
+          "source_tool": "enzywizard-dock",
+          "side": "single",
+          "path": "turn_001/plan_001/03_dock/dock_report_cleaned_structure_4-nitrophenyl_butyrate.json",
+          "field_path": "$.enzyme_substrate_docking_result.docked_substrate_names",
+          "source_uri": null,
+          "source_label": null,
+          "source_version": null,
+          "metadata": {
+            "role": "report_metric",
+            "metric_name": "docked_substrate_names"
+          }
+        },
+        {
+          "evidence_id": "report-4",
+          "source_kind": "report",
+          "inference_level": "direct",
+          "turn_id": 1,
+          "plan_id": 1,
+          "artifact_type": "interaction_report_json",
+          "source_tool": "enzywizard-interaction",
+          "side": "single",
+          "path": "turn_001/plan_001/04_interaction/interaction_report_cleaned_structure_docked_4-nitrophenyl_butyrate.json",
+          "field_path": "$",
+          "source_uri": null,
+          "source_label": null,
+          "source_version": null,
+          "metadata": {}
+        },
+        {
+          "evidence_id": "report-4-metric-1",
+          "source_kind": "report",
+          "inference_level": "direct",
+          "turn_id": 1,
+          "plan_id": 1,
+          "artifact_type": "interaction_report_json",
+          "source_tool": "enzywizard-interaction",
+          "side": "single",
+          "path": "turn_001/plan_001/04_interaction/interaction_report_cleaned_structure_docked_4-nitrophenyl_butyrate.json",
+          "field_path": "$.molecular_interaction_statistics.overall_molecular_interaction_statistics.hydrogen_bond_count",
+          "source_uri": null,
+          "source_label": null,
+          "source_version": null,
+          "metadata": {
+            "role": "report_metric",
+            "metric_name": "hydrogen_bond_count"
+          }
+        },
+        {
+          "evidence_id": "report-4-metric-2",
+          "source_kind": "report",
+          "inference_level": "direct",
+          "turn_id": 1,
+          "plan_id": 1,
+          "artifact_type": "interaction_report_json",
+          "source_tool": "enzywizard-interaction",
+          "side": "single",
+          "path": "turn_001/plan_001/04_interaction/interaction_report_cleaned_structure_docked_4-nitrophenyl_butyrate.json",
+          "field_path": "$.molecular_interaction_statistics.intra_enzyme_interaction_statistics.hydrogen_bond_count",
+          "source_uri": null,
+          "source_label": null,
+          "source_version": null,
+          "metadata": {
+            "role": "report_metric",
+            "metric_name": "molecular_interaction_statistics.intra_enzyme_interaction_statistics.hydrogen_bond_count"
+          }
+        },
+        {
+          "evidence_id": "report-4-metric-3",
+          "source_kind": "report",
+          "inference_level": "direct",
+          "turn_id": 1,
+          "plan_id": 1,
+          "artifact_type": "interaction_report_json",
+          "source_tool": "enzywizard-interaction",
+          "side": "single",
+          "path": "turn_001/plan_001/04_interaction/interaction_report_cleaned_structure_docked_4-nitrophenyl_butyrate.json",
+          "field_path": "$.molecular_interaction_statistics.enzyme_substrate_interaction_statistics.hydrogen_bond_count",
+          "source_uri": null,
+          "source_label": null,
+          "source_version": null,
+          "metadata": {
+            "role": "report_metric",
+            "metric_name": "molecular_interaction_statistics.enzyme_substrate_interaction_statistics.hydrogen_bond_count"
+          }
+        },
+        {
+          "evidence_id": "report-4-metric-4",
+          "source_kind": "report",
+          "inference_level": "direct",
+          "turn_id": 1,
+          "plan_id": 1,
+          "artifact_type": "interaction_report_json",
+          "source_tool": "enzywizard-interaction",
+          "side": "single",
+          "path": "turn_001/plan_001/04_interaction/interaction_report_cleaned_structure_docked_4-nitrophenyl_butyrate.json",
+          "field_path": "$.molecular_interaction_statistics.overall_molecular_interaction_statistics.ionic_bond_count",
+          "source_uri": null,
+          "source_label": null,
+          "source_version": null,
+          "metadata": {
+            "role": "report_metric",
+            "metric_name": "ionic_bond_count"
+          }
+        },
+        {
+          "evidence_id": "report-4-metric-5",
+          "source_kind": "report",
+          "inference_level": "direct",
+          "turn_id": 1,
+          "plan_id": 1,
+          "artifact_type": "interaction_report_json",
+          "source_tool": "enzywizard-interaction",
+          "side": "single",
+          "path": "turn_001/plan_001/04_interaction/interaction_report_cleaned_structure_docked_4-nitrophenyl_butyrate.json",
+          "field_path": "$.molecular_interaction_statistics.intra_enzyme_interaction_statistics.ionic_bond_count",
+          "source_uri": null,
+          "source_label": null,
+          "source_version": null,
+          "metadata": {
+            "role": "report_metric",
+            "metric_name": "molecular_interaction_statistics.intra_enzyme_interaction_statistics.ionic_bond_count"
+          }
+        },
+        {
+          "evidence_id": "report-4-metric-6",
+          "source_kind": "report",
+          "inference_level": "direct",
+          "turn_id": 1,
+          "plan_id": 1,
+          "artifact_type": "interaction_report_json",
+          "source_tool": "enzywizard-interaction",
+          "side": "single",
+          "path": "turn_001/plan_001/04_interaction/interaction_report_cleaned_structure_docked_4-nitrophenyl_butyrate.json",
+          "field_path": "$.molecular_interaction_statistics.enzyme_substrate_interaction_statistics.ionic_bond_count",
+          "source_uri": null,
+          "source_label": null,
+          "source_version": null,
+          "metadata": {
+            "role": "report_metric",
+            "metric_name": "molecular_interaction_statistics.enzyme_substrate_interaction_statistics.ionic_bond_count"
+          }
+        },
+        {
+          "evidence_id": "report-4-metric-7",
+          "source_kind": "report",
+          "inference_level": "direct",
+          "turn_id": 1,
+          "plan_id": 1,
+          "artifact_type": "interaction_report_json",
+          "source_tool": "enzywizard-interaction",
+          "side": "single",
+          "path": "turn_001/plan_001/04_interaction/interaction_report_cleaned_structure_docked_4-nitrophenyl_butyrate.json",
+          "field_path": "$.molecular_interaction_statistics.overall_molecular_interaction_statistics.van_der_waals_contact_count",
+          "source_uri": null,
+          "source_label": null,
+          "source_version": null,
+          "metadata": {
+            "role": "report_metric",
+            "metric_name": "van_der_waals_contact_count"
+          }
+        },
+        {
+          "evidence_id": "report-4-metric-8",
+          "source_kind": "report",
+          "inference_level": "direct",
+          "turn_id": 1,
+          "plan_id": 1,
+          "artifact_type": "interaction_report_json",
+          "source_tool": "enzywizard-interaction",
+          "side": "single",
+          "path": "turn_001/plan_001/04_interaction/interaction_report_cleaned_structure_docked_4-nitrophenyl_butyrate.json",
+          "field_path": "$.molecular_interaction_statistics.intra_enzyme_interaction_statistics.van_der_waals_contact_count",
+          "source_uri": null,
+          "source_label": null,
+          "source_version": null,
+          "metadata": {
+            "role": "report_metric",
+            "metric_name": "molecular_interaction_statistics.intra_enzyme_interaction_statistics.van_der_waals_contact_count"
+          }
+        },
+        {
+          "evidence_id": "report-5",
+          "source_kind": "report",
+          "inference_level": "direct",
+          "turn_id": 1,
+          "plan_id": 1,
+          "artifact_type": "integrate_report_json",
+          "source_tool": "enzywizard-integrate",
+          "side": "single",
+          "path": "turn_001/plan_001/05_integrate/integrate_report_structure.json",
+          "field_path": "$",
+          "source_uri": null,
+          "source_label": null,
+          "source_version": null,
+          "metadata": {}
+        },
+        {
+          "evidence_id": "report-5-metric-1",
+          "source_kind": "report",
+          "inference_level": "direct",
+          "turn_id": 1,
+          "plan_id": 1,
+          "artifact_type": "integrate_report_json",
+          "source_tool": "enzywizard-integrate",
+          "side": "single",
+          "path": "turn_001/plan_001/05_integrate/integrate_report_structure.json",
+          "field_path": "$.overall_statistics.sequence_length",
+          "source_uri": null,
+          "source_label": null,
+          "source_version": null,
+          "metadata": {
+            "role": "report_metric",
+            "metric_name": "sequence_length"
+          }
+        },
+        {
+          "evidence_id": "report-5-metric-2",
+          "source_kind": "report",
+          "inference_level": "direct",
+          "turn_id": 1,
+          "plan_id": 1,
+          "artifact_type": "integrate_report_json",
+          "source_tool": "enzywizard-integrate",
+          "side": "single",
+          "path": "turn_001/plan_001/05_integrate/integrate_report_structure.json",
+          "field_path": "$.overall_statistics.enzyme_substrate_binding_affinity",
+          "source_uri": null,
+          "source_label": null,
+          "source_version": null,
+          "metadata": {
+            "role": "report_metric",
+            "metric_name": "enzyme_substrate_binding_affinity"
+          }
+        },
+        {
+          "evidence_id": "report-5-metric-3",
+          "source_kind": "report",
+          "inference_level": "direct",
+          "turn_id": 1,
+          "plan_id": 1,
+          "artifact_type": "integrate_report_json",
+          "source_tool": "enzywizard-integrate",
+          "side": "single",
+          "path": "turn_001/plan_001/05_integrate/integrate_report_structure.json",
+          "field_path": "$.overall_statistics.hydrogen_bond_count",
+          "source_uri": null,
+          "source_label": null,
+          "source_version": null,
+          "metadata": {
+            "role": "report_metric",
+            "metric_name": "hydrogen_bond_count"
+          }
+        },
+        {
+          "evidence_id": "report-5-metric-4",
+          "source_kind": "report",
+          "inference_level": "direct",
+          "turn_id": 1,
+          "plan_id": 1,
+          "artifact_type": "integrate_report_json",
+          "source_tool": "enzywizard-integrate",
+          "side": "single",
+          "path": "turn_001/plan_001/05_integrate/integrate_report_structure.json",
+          "field_path": "$.overall_statistics.ionic_bond_count",
+          "source_uri": null,
+          "source_label": null,
+          "source_version": null,
+          "metadata": {
+            "role": "report_metric",
+            "metric_name": "ionic_bond_count"
+          }
+        },
+        {
+          "evidence_id": "report-5-metric-5",
+          "source_kind": "report",
+          "inference_level": "direct",
+          "turn_id": 1,
+          "plan_id": 1,
+          "artifact_type": "integrate_report_json",
+          "source_tool": "enzywizard-integrate",
+          "side": "single",
+          "path": "turn_001/plan_001/05_integrate/integrate_report_structure.json",
+          "field_path": "$.overall_statistics.van_der_waals_contact_count",
+          "source_uri": null,
+          "source_label": null,
+          "source_version": null,
+          "metadata": {
+            "role": "report_metric",
+            "metric_name": "van_der_waals_contact_count"
+          }
+        },
+        {
+          "evidence_id": "report-5-metric-6",
+          "source_kind": "report",
+          "inference_level": "direct",
+          "turn_id": 1,
+          "plan_id": 1,
+          "artifact_type": "integrate_report_json",
+          "source_tool": "enzywizard-integrate",
+          "side": "single",
+          "path": "turn_001/plan_001/05_integrate/integrate_report_structure.json",
+          "field_path": "$.overall_statistics.pi_pi_stacking_count",
+          "source_uri": null,
+          "source_label": null,
+          "source_version": null,
+          "metadata": {
+            "role": "report_metric",
+            "metric_name": "pi_pi_stacking_count"
+          }
+        },
+        {
+          "evidence_id": "report-5-metric-7",
+          "source_kind": "report",
+          "inference_level": "direct",
+          "turn_id": 1,
+          "plan_id": 1,
+          "artifact_type": "integrate_report_json",
+          "source_tool": "enzywizard-integrate",
+          "side": "single",
+          "path": "turn_001/plan_001/05_integrate/integrate_report_structure.json",
+          "field_path": "$.overall_statistics.pi_cation_interaction_count",
+          "source_uri": null,
+          "source_label": null,
+          "source_version": null,
+          "metadata": {
+            "role": "report_metric",
+            "metric_name": "pi_cation_interaction_count"
+          }
+        },
+        {
+          "evidence_id": "report-5-metric-8",
+          "source_kind": "report",
+          "inference_level": "direct",
+          "turn_id": 1,
+          "plan_id": 1,
+          "artifact_type": "integrate_report_json",
+          "source_tool": "enzywizard-integrate",
+          "side": "single",
+          "path": "turn_001/plan_001/05_integrate/integrate_report_structure.json",
+          "field_path": "$.overall_statistics.disulfide_bond_count",
+          "source_uri": null,
+          "source_label": null,
+          "source_version": null,
+          "metadata": {
+            "role": "report_metric",
+            "metric_name": "disulfide_bond_count"
+          }
+        },
+        {
+          "evidence_id": "fair-term-1",
+          "source_kind": "knowledge_base",
+          "inference_level": "direct",
+          "turn_id": 1,
+          "plan_id": 1,
+          "artifact_type": null,
+          "source_tool": null,
+          "side": null,
+          "path": null,
+          "field_path": "description",
+          "source_uri": "https://goldbook.iupac.org/terms/view/11437",
+          "source_label": "docking",
+          "source_version": "a1d83733a6447dc6f7347fd71ada1b4e20a34fe5b15509ee594ed8d19e30dd1f",
+          "metadata": {
+            "role": "terminology_definition",
+            "stage": "analysis.scientific_narrative",
+            "source_documents": [
+              "enzywizard-batch",
+              "enzywizard-dock",
+              "enzywizard-integrate",
+              "enzywizard-mut-batch",
+              "enzywizard-mut-integrate"
+            ],
+            "related_tools": [
+              "enzywizard-batch",
+              "enzywizard-dock",
+              "enzywizard-integrate",
+              "enzywizard-mut-batch",
+              "enzywizard-mut-integrate"
+            ]
+          }
+        },
+        {
+          "evidence_id": "fair-term-2",
+          "source_kind": "knowledge_base",
+          "inference_level": "direct",
+          "turn_id": 1,
+          "plan_id": 1,
+          "artifact_type": null,
+          "source_tool": null,
+          "side": null,
+          "path": null,
+          "field_path": "description",
+          "source_uri": "https://goldbook.iupac.org/terms/view/E02159",
+          "source_label": "enzyme",
+          "source_version": "a1d83733a6447dc6f7347fd71ada1b4e20a34fe5b15509ee594ed8d19e30dd1f",
+          "metadata": {
+            "role": "terminology_definition",
+            "stage": "analysis.scientific_narrative",
+            "source_documents": [
+              "enzywizard-batch",
+              "enzywizard-dock",
+              "enzywizard-integrate",
+              "enzywizard-interaction",
+              "enzywizard-mut-batch",
+              "enzywizard-mut-integrate"
+            ],
+            "related_tools": [
+              "enzywizard-batch",
+              "enzywizard-dock",
+              "enzywizard-integrate",
+              "enzywizard-interaction",
+              "enzywizard-mut-batch",
+              "enzywizard-mut-integrate"
+            ]
+          }
+        },
+        {
+          "evidence_id": "fair-term-3",
+          "source_kind": "knowledge_base",
+          "inference_level": "direct",
+          "turn_id": 1,
+          "plan_id": 1,
+          "artifact_type": null,
+          "source_tool": null,
+          "side": null,
+          "path": null,
+          "field_path": "description",
+          "source_uri": "https://goldbook.iupac.org/terms/view/S06083",
+          "source_label": "substrate",
+          "source_version": "a1d83733a6447dc6f7347fd71ada1b4e20a34fe5b15509ee594ed8d19e30dd1f",
+          "metadata": {
+            "role": "terminology_definition",
+            "stage": "analysis.scientific_narrative",
+            "source_documents": [
+              "enzywizard-batch",
+              "enzywizard-dock",
+              "enzywizard-integrate",
+              "enzywizard-interaction",
+              "enzywizard-mut-batch",
+              "enzywizard-mut-integrate",
+              "enzywizard-substrate"
+            ],
+            "related_tools": [
+              "enzywizard-batch",
+              "enzywizard-dock",
+              "enzywizard-integrate",
+              "enzywizard-interaction",
+              "enzywizard-mut-batch",
+              "enzywizard-mut-integrate",
+              "enzywizard-substrate"
+            ]
+          }
+        },
+        {
+          "evidence_id": "fair-term-4",
+          "source_kind": "knowledge_base",
+          "inference_level": "direct",
+          "turn_id": 1,
+          "plan_id": 1,
+          "artifact_type": null,
+          "source_tool": null,
+          "side": null,
+          "path": null,
+          "field_path": "description",
+          "source_uri": "https://vina.scripps.edu/manual/#output",
+          "source_label": "binding affinity",
+          "source_version": "a1d83733a6447dc6f7347fd71ada1b4e20a34fe5b15509ee594ed8d19e30dd1f",
+          "metadata": {
+            "role": "terminology_definition",
+            "stage": "analysis.scientific_narrative",
+            "source_documents": [
+              "enzywizard-batch",
+              "enzywizard-dock",
+              "enzywizard-integrate",
+              "enzywizard-mut-batch",
+              "enzywizard-mut-integrate"
+            ],
+            "related_tools": [
+              "enzywizard-batch",
+              "enzywizard-dock",
+              "enzywizard-integrate",
+              "enzywizard-mut-batch",
+              "enzywizard-mut-integrate"
+            ]
+          }
+        },
+        {
+          "evidence_id": "fair-term-5",
+          "source_kind": "knowledge_base",
+          "inference_level": "direct",
+          "turn_id": 1,
+          "plan_id": 1,
+          "artifact_type": null,
+          "source_tool": null,
+          "side": null,
+          "path": null,
+          "field_path": "description",
+          "source_uri": "https://goldbook.iupac.org/terms/view/H02899",
+          "source_label": "hydrogen bond",
+          "source_version": "a1d83733a6447dc6f7347fd71ada1b4e20a34fe5b15509ee594ed8d19e30dd1f",
+          "metadata": {
+            "role": "terminology_definition",
+            "stage": "analysis.scientific_narrative",
+            "source_documents": [
+              "enzywizard-batch",
+              "enzywizard-integrate",
+              "enzywizard-interaction",
+              "enzywizard-mut-batch",
+              "enzywizard-mut-integrate",
+              "enzywizard-substrate"
+            ],
+            "related_tools": [
+              "enzywizard-batch",
+              "enzywizard-integrate",
+              "enzywizard-interaction",
+              "enzywizard-mut-batch",
+              "enzywizard-mut-integrate",
+              "enzywizard-substrate"
+            ]
+          }
+        },
+        {
+          "evidence_id": "fair-term-6",
+          "source_kind": "knowledge_base",
+          "inference_level": "direct",
+          "turn_id": 1,
+          "plan_id": 1,
+          "artifact_type": null,
+          "source_tool": null,
+          "side": null,
+          "path": null,
+          "field_path": "description",
+          "source_uri": "https://goldbook.iupac.org/terms/view/IT07058",
+          "source_label": "ionic bond",
+          "source_version": "a1d83733a6447dc6f7347fd71ada1b4e20a34fe5b15509ee594ed8d19e30dd1f",
+          "metadata": {
+            "role": "terminology_definition",
+            "stage": "analysis.scientific_narrative",
+            "source_documents": [
+              "enzywizard-batch",
+              "enzywizard-integrate",
+              "enzywizard-interaction",
+              "enzywizard-mut-batch",
+              "enzywizard-mut-integrate"
+            ],
+            "related_tools": [
+              "enzywizard-batch",
+              "enzywizard-integrate",
+              "enzywizard-interaction",
+              "enzywizard-mut-batch",
+              "enzywizard-mut-integrate"
+            ]
+          }
+        },
+        {
+          "evidence_id": "fair-term-7",
+          "source_kind": "knowledge_base",
+          "inference_level": "direct",
+          "turn_id": 1,
+          "plan_id": 1,
+          "artifact_type": null,
+          "source_tool": null,
+          "side": null,
+          "path": null,
+          "field_path": "description",
+          "source_uri": "https://goldbook.iupac.org/terms/view/A00279",
+          "source_label": "residue",
+          "source_version": "a1d83733a6447dc6f7347fd71ada1b4e20a34fe5b15509ee594ed8d19e30dd1f",
+          "metadata": {
+            "role": "terminology_definition",
+            "stage": "analysis.scientific_narrative",
+            "source_documents": [
+              "enzywizard-aaprops",
+              "enzywizard-batch",
+              "enzywizard-clean",
+              "enzywizard-conservation",
+              "enzywizard-disorder",
+              "enzywizard-embedding",
+              "enzywizard-flexibility",
+              "enzywizard-hydrocluster",
+              "enzywizard-integrate",
+              "enzywizard-interaction",
+              "enzywizard-mut-batch",
+              "enzywizard-mut-clean",
+              "enzywizard-mut-integrate",
+              "enzywizard-pocket"
+            ],
+            "related_tools": [
+              "enzywizard-aaprops",
+              "enzywizard-batch",
+              "enzywizard-clean",
+              "enzywizard-conservation",
+              "enzywizard-disorder",
+              "enzywizard-embedding",
+              "enzywizard-flexibility",
+              "enzywizard-hydrocluster",
+              "enzywizard-integrate",
+              "enzywizard-interaction",
+              "enzywizard-mut-batch",
+              "enzywizard-mut-clean",
+              "enzywizard-mut-integrate",
+              "enzywizard-pocket"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "turn_001/plan_001/01_clean/cleaned_structure.cif",
+      "exists": true,
+      "size_bytes": 583759,
+      "sha256": "a88c65498c6b320225b33d8236e7c6b54ea7474ee600fd8cfe2e2b466b979c7a",
+      "turn_id": 1,
+      "plan_id": 1,
+      "artifact_type": "cleaned_structure_cif",
+      "source_tool": "enzywizard-clean",
+      "side": "single"
+    },
+    {
+      "path": "turn_001/plan_001/01_clean/cleaned_structure.pdb",
+      "exists": true,
+      "size_bytes": 374724,
+      "sha256": "6846bd4f85a848770c976a7442aba3ac38c19430aa12a272c455dec95959a6a2",
+      "turn_id": 1,
+      "plan_id": 1,
+      "artifact_type": "cleaned_structure_pdb",
+      "source_tool": "enzywizard-clean",
+      "side": "single"
+    },
+    {
+      "path": "turn_001/plan_001/01_clean/cleaned_structure.fasta",
+      "exists": true,
+      "size_bytes": 329,
+      "sha256": "411622f204a909dba162412b49877e32f6da093005ba3abcdd8d4736af4ff76f",
+      "turn_id": 1,
+      "plan_id": 1,
+      "artifact_type": "cleaned_sequence_fasta",
+      "source_tool": "enzywizard-clean",
+      "side": "single"
+    },
+    {
+      "path": "turn_001/plan_001/01_clean/clean_report_structure.json",
+      "exists": true,
+      "size_bytes": 82650,
+      "sha256": "fc92b50242fe29b245c43590eee0764c69cbb15de455f3feb5f809ac80bf0594",
+      "turn_id": 1,
+      "plan_id": 1,
+      "artifact_type": "clean_report_json",
+      "source_tool": "enzywizard-clean",
+      "side": "single"
+    },
+    {
+      "path": "turn_001/plan_001/01_clean/log.txt",
+      "exists": true,
+      "size_bytes": 1265,
+      "sha256": "8e26e01b2dc0e10398a8b7a64a68c52abeeb776be6ca5867cd2c2c720794d91a",
+      "turn_id": 1,
+      "plan_id": 1,
+      "artifact_type": "log_file",
+      "source_tool": "enzywizard-clean",
+      "side": "single"
+    },
+    {
+      "path": "turn_001/plan_001/01_clean/stdout.txt",
+      "exists": true,
+      "size_bytes": 1245,
+      "sha256": "485cfa0fb00295141343dbe17bdb41b8bfca15f8bb045db4bdeb643280a5a619",
+      "turn_id": 1,
+      "plan_id": 1,
+      "artifact_type": "agent_stdout_log",
+      "source_tool": "enzywizard-clean",
+      "side": "single"
+    },
+    {
+      "path": "turn_001/plan_001/01_clean/stderr.txt",
+      "exists": true,
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "turn_id": 1,
+      "plan_id": 1,
+      "artifact_type": "agent_stderr_log",
+      "source_tool": "enzywizard-clean",
+      "side": "single"
+    },
+    {
+      "path": "turn_001/plan_001/02_substrate/substrate_report_4-nitrophenyl_butyrate.json",
+      "exists": true,
+      "size_bytes": 4792,
+      "sha256": "731f0a8387bdf26411e0dc3e0ab2f86a339aaf1e0f8b464b8fdf2a1bd602f5ae",
+      "turn_id": 1,
+      "plan_id": 1,
+      "artifact_type": "substrate_report_json",
+      "source_tool": "enzywizard-substrate",
+      "side": "single"
+    },
+    {
+      "path": "turn_001/plan_001/02_substrate/4-nitrophenyl_butyrate_1.sdf",
+      "exists": true,
+      "size_bytes": 2261,
+      "sha256": "c344d45f4221a1a3998a68324d91e7004cb90046aef46d97d5562c5b55a7d1b0",
+      "turn_id": 1,
+      "plan_id": 1,
+      "artifact_type": "substrate_sdf",
+      "source_tool": "enzywizard-substrate",
+      "side": "single"
+    },
+    {
+      "path": "turn_001/plan_001/02_substrate/4-nitrophenyl_butyrate_2.sdf",
+      "exists": true,
+      "size_bytes": 2261,
+      "sha256": "0b91b70ff92e8aa34c42d08ab29fb90edf9c6defd0682b2c7f926f6ba80cb8a7",
+      "turn_id": 1,
+      "plan_id": 1,
+      "artifact_type": "substrate_sdf",
+      "source_tool": "enzywizard-substrate",
+      "side": "single"
+    },
+    {
+      "path": "turn_001/plan_001/02_substrate/4-nitrophenyl_butyrate_3.sdf",
+      "exists": true,
+      "size_bytes": 2261,
+      "sha256": "6d2d8894dffd9256c5d4fd0ea3bc62857533a3d2364d765f6a066e62839a7792",
+      "turn_id": 1,
+      "plan_id": 1,
+      "artifact_type": "substrate_sdf",
+      "source_tool": "enzywizard-substrate",
+      "side": "single"
+    },
+    {
+      "path": "turn_001/plan_001/02_substrate/4-nitrophenyl_butyrate_4.sdf",
+      "exists": true,
+      "size_bytes": 2261,
+      "sha256": "5dae5c27e9546e7f417ea81868806e01d4b4f5e0fd6151b2745e10740394c165",
+      "turn_id": 1,
+      "plan_id": 1,
+      "artifact_type": "substrate_sdf",
+      "source_tool": "enzywizard-substrate",
+      "side": "single"
+    },
+    {
+      "path": "turn_001/plan_001/02_substrate/log.txt",
+      "exists": true,
+      "size_bytes": 1395,
+      "sha256": "39beee39b19e7df593b01ec4095f167db47dab11a84eb259e8e0bf3d7f4a6832",
+      "turn_id": 1,
+      "plan_id": 1,
+      "artifact_type": "log_file",
+      "source_tool": "enzywizard-substrate",
+      "side": "single"
+    },
+    {
+      "path": "turn_001/plan_001/02_substrate/stdout.txt",
+      "exists": true,
+      "size_bytes": 1387,
+      "sha256": "bdcb3f7eed6e4efce36d67f09de37af40f25a44f247115a027061176c8d6d7b5",
+      "turn_id": 1,
+      "plan_id": 1,
+      "artifact_type": "agent_stdout_log",
+      "source_tool": "enzywizard-substrate",
+      "side": "single"
+    },
+    {
+      "path": "turn_001/plan_001/02_substrate/stderr.txt",
+      "exists": true,
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "turn_id": 1,
+      "plan_id": 1,
+      "artifact_type": "agent_stderr_log",
+      "source_tool": "enzywizard-substrate",
+      "side": "single"
+    },
+    {
+      "path": "turn_001/plan_001/03_dock/dock_report_cleaned_structure_4-nitrophenyl_butyrate.json",
+      "exists": true,
+      "size_bytes": 733,
+      "sha256": "9eaad3afb5350450a883d3c64bb632ccf9955a466a876bc60ef08fa02fb2c55a",
+      "turn_id": 1,
+      "plan_id": 1,
+      "artifact_type": "dock_report_json",
+      "source_tool": "enzywizard-dock",
+      "side": "single"
+    },
+    {
+      "path": "turn_001/plan_001/03_dock/docked_4-nitrophenyl_butyrate.sdf",
+      "exists": true,
+      "size_bytes": 1348,
+      "sha256": "c79d354f9f83703f656c93d343449a9e5798ca822016085782d86c3c3dd9791e",
+      "turn_id": 1,
+      "plan_id": 1,
+      "artifact_type": "docked_substrate_sdf",
+      "source_tool": "enzywizard-dock",
+      "side": "single"
+    },
+    {
+      "path": "turn_001/plan_001/03_dock/docked_cleaned_structure_4-nitrophenyl_butyrate.cif",
+      "exists": true,
+      "size_bytes": 348366,
+      "sha256": "5a57b1976643e546fa030d26e8244fbc69ed00c31d14b25cddb264981f824ed1",
+      "turn_id": 1,
+      "plan_id": 1,
+      "artifact_type": "docked_complex_structure",
+      "source_tool": "enzywizard-dock",
+      "side": "single"
+    },
+    {
+      "path": "turn_001/plan_001/03_dock/docked_cleaned_structure_4-nitrophenyl_butyrate.pdb",
+      "exists": true,
+      "size_bytes": 371291,
+      "sha256": "8e7a923532f65c03953fa8dc25ba93c1bbd7f0926c84c7b80fbcc2d220f3ce84",
+      "turn_id": 1,
+      "plan_id": 1,
+      "artifact_type": "docked_complex_structure",
+      "source_tool": "enzywizard-dock",
+      "side": "single"
+    },
+    {
+      "path": "turn_001/plan_001/03_dock/log.txt",
+      "exists": true,
+      "size_bytes": 967,
+      "sha256": "36d3e0c571a693a9923a35b11f1a5277ee1aa6753484ed8fc9f33e0f69584445",
+      "turn_id": 1,
+      "plan_id": 1,
+      "artifact_type": "log_file",
+      "source_tool": "enzywizard-dock",
+      "side": "single"
+    },
+    {
+      "path": "turn_001/plan_001/03_dock/stdout.txt",
+      "exists": true,
+      "size_bytes": 959,
+      "sha256": "e9b25bb92bda33ea094af344c57979780840e5103815b0e85fb1708662657581",
+      "turn_id": 1,
+      "plan_id": 1,
+      "artifact_type": "agent_stdout_log",
+      "source_tool": "enzywizard-dock",
+      "side": "single"
+    },
+    {
+      "path": "turn_001/plan_001/03_dock/stderr.txt",
+      "exists": true,
+      "size_bytes": 74,
+      "sha256": "488901bb7acd60e120d89355c05f6a960193d696398c2a4a86e7541afa4be342",
+      "turn_id": 1,
+      "plan_id": 1,
+      "artifact_type": "agent_stderr_log",
+      "source_tool": "enzywizard-dock",
+      "side": "single"
+    },
+    {
+      "path": "turn_001/plan_001/04_interaction/interaction_report_cleaned_structure_docked_4-nitrophenyl_butyrate.json",
+      "exists": true,
+      "size_bytes": 158661,
+      "sha256": "f8d55dcc25d1dbd37633c4ff76ec61e28acb58c31d64d79fbf156343f8331dc5",
+      "turn_id": 1,
+      "plan_id": 1,
+      "artifact_type": "interaction_report_json",
+      "source_tool": "enzywizard-interaction",
+      "side": "single"
+    },
+    {
+      "path": "turn_001/plan_001/04_interaction/log.txt",
+      "exists": true,
+      "size_bytes": 1385,
+      "sha256": "7dafac326bfd8f29550d06930e07310a46f133a7c99b4f023a0c91497e3c5aac",
+      "turn_id": 1,
+      "plan_id": 1,
+      "artifact_type": "log_file",
+      "source_tool": "enzywizard-interaction",
+      "side": "single"
+    },
+    {
+      "path": "turn_001/plan_001/04_interaction/stdout.txt",
+      "exists": true,
+      "size_bytes": 1377,
+      "sha256": "0c369b3f13ef06df5a18c498d0ae858675497717789b95ef83510389c8f5578c",
+      "turn_id": 1,
+      "plan_id": 1,
+      "artifact_type": "agent_stdout_log",
+      "source_tool": "enzywizard-interaction",
+      "side": "single"
+    },
+    {
+      "path": "turn_001/plan_001/04_interaction/stderr.txt",
+      "exists": true,
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "turn_id": 1,
+      "plan_id": 1,
+      "artifact_type": "agent_stderr_log",
+      "source_tool": "enzywizard-interaction",
+      "side": "single"
+    },
+    {
+      "path": "turn_001/plan_001/05_integrate/integrate_report_structure.json",
+      "exists": true,
+      "size_bytes": 293655,
+      "sha256": "43bc8e5f709bd1314df7d99d5e53b24c99581671673fbd7d3d6ea5424affd5b0",
+      "turn_id": 1,
+      "plan_id": 1,
+      "artifact_type": "integrate_report_json",
+      "source_tool": "enzywizard-integrate",
+      "side": "single"
+    },
+    {
+      "path": "turn_001/plan_001/05_integrate/integrate_nodes_structure.json",
+      "exists": true,
+      "size_bytes": 50761,
+      "sha256": "8323ee2dc48044184e7a0a106d25179c41daca205a1cc0dda478b6938dd5442d",
+      "turn_id": 1,
+      "plan_id": 1,
+      "artifact_type": "integrate_nodes_json",
+      "source_tool": "enzywizard-integrate",
+      "side": "single"
+    },
+    {
+      "path": "turn_001/plan_001/05_integrate/integrate_edges_structure.json",
+      "exists": true,
+      "size_bytes": 140663,
+      "sha256": "58ed1e6428dbd9ab3284a517b6d7ff8f9edc2d4742c4e61d4d620654fa8f52ea",
+      "turn_id": 1,
+      "plan_id": 1,
+      "artifact_type": "integrate_edges_json",
+      "source_tool": "enzywizard-integrate",
+      "side": "single"
+    },
+    {
+      "path": "turn_001/plan_001/05_integrate/log.txt",
+      "exists": true,
+      "size_bytes": 2331,
+      "sha256": "b1fac37d37c15b3f945939f3f77d304233b88571925703a86f51c4d6f439e50d",
+      "turn_id": 1,
+      "plan_id": 1,
+      "artifact_type": "log_file",
+      "source_tool": "enzywizard-integrate",
+      "side": "single"
+    },
+    {
+      "path": "turn_001/plan_001/05_integrate/stdout.txt",
+      "exists": true,
+      "size_bytes": 2315,
+      "sha256": "09b89f129fc9676217a92aed675f39231b6f1b281ec2f82bafcc5c2027da1056",
+      "turn_id": 1,
+      "plan_id": 1,
+      "artifact_type": "agent_stdout_log",
+      "source_tool": "enzywizard-integrate",
+      "side": "single"
+    },
+    {
+      "path": "turn_001/plan_001/05_integrate/stderr.txt",
+      "exists": true,
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "turn_id": 1,
+      "plan_id": 1,
+      "artifact_type": "agent_stderr_log",
+      "source_tool": "enzywizard-integrate",
+      "side": "single"
+    }
+  ]
+}

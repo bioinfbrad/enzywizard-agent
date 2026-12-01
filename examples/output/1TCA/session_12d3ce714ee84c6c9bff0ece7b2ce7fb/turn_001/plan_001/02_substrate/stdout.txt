@@ -1,0 +1,16 @@
+[2026-12-01 19:37:19] [INFO] Substrate processing started: 4-nitrophenyl butyrate
+[2026-12-01 19:37:19] [INFO] Substrate input resolved
+[2026-12-01 19:37:27] [INFO] Substrate SMILES completed
+[2026-12-01 19:37:27] [INFO] Successfully generated 4 conformers.
+[2026-12-01 19:37:27] [INFO] UFF optimization success, conf_id=0
+[2026-12-01 19:37:28] [INFO] UFF optimization success, conf_id=1
+[2026-12-01 19:37:28] [INFO] UFF optimization success, conf_id=2
+[2026-12-01 19:37:28] [INFO] UFF optimization success, conf_id=3
+[2026-12-01 19:37:28] [INFO] UFF energy calculated, conf_id=0, energy=23.9798
+[2026-12-01 19:37:28] [INFO] UFF energy calculated, conf_id=1, energy=23.9798
+[2026-12-01 19:37:28] [INFO] UFF energy calculated, conf_id=2, energy=24.0934
+[2026-12-01 19:37:28] [INFO] UFF energy calculated, conf_id=3, energy=24.0588
+[2026-12-01 19:37:28] [INFO] Substrate calculation finished
+[2026-12-01 19:37:28] [INFO] Substrate structures saved: $HOME/Python_Pro/enzywizard_tools/enzywizard-agent/examples/output/1TCA/session_12d3ce714ee84c6c9bff0ece7b2ce7fb/turn_001/plan_001/02_substrate
+[2026-12-01 19:37:28] [INFO] Report JSON saved: $HOME/Python_Pro/enzywizard_tools/enzywizard-agent/examples/output/1TCA/session_12d3ce714ee84c6c9bff0ece7b2ce7fb/turn_001/plan_001/02_substrate/substrate_report_4-nitrophenyl_butyrate.json
+[2026-12-01 19:37:28] [INFO] Substrate processing finished

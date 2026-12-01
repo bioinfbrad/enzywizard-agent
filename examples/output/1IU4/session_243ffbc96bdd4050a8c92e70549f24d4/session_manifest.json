@@ -1,0 +1,2707 @@
+{
+  "manifest_schema_version": "2",
+  "agent_version": "0.1.0",
+  "session_id": "243ffbc96bdd4050a8c92e70549f24d4",
+  "status": "completed",
+  "stop_reason": "graph_completed",
+  "started_at": "2026-12-01T19:36:11.470891+00:00",
+  "updated_at": "2026-12-01T19:38:22.093384+00:00",
+  "elapsed_seconds": 130.622391,
+  "current_turn_id": 1,
+  "current_plan_id": 1,
+  "model": {
+    "base_url": "https://api.openai.com/v1",
+    "model": "gpt-6-luna",
+    "temperature": null,
+    "max_completion_tokens": null,
+    "reasoning_effort": null,
+    "extra_body": null,
+    "timeout_seconds": 60.0,
+    "max_retries": 2,
+    "capability_check_enabled": true,
+    "ontology_mode": "retrieve",
+    "tool_recovery_mode": "safe",
+    "max_tool_recovery_attempts": 1,
+    "failure_diagnosis_mode": "hybrid"
+  },
+  "budgets": {
+    "max_turns": 1,
+    "max_llm_calls": 64,
+    "max_input_tokens": 500000,
+    "max_output_tokens": 128000,
+    "session_timeout_seconds": 21600.0,
+    "tool_timeout_seconds": 3600.0
+  },
+  "usage": {
+    "llm_call_count": 10,
+    "input_tokens": 21913,
+    "output_tokens": 1528,
+    "calls": [
+      {
+        "stage": "model_capability_check.routing",
+        "started_at": "2026-12-01T19:36:14.963490+00:00",
+        "duration_seconds": 2.7504174910000074,
+        "status": "succeeded",
+        "input_tokens": 175,
+        "output_tokens": 40,
+        "total_tokens": 215,
+        "reasoning_tokens": 7,
+        "usage_quality": "exact",
+        "error_category": null
+      },
+      {
+        "stage": "model_capability_check.history_selection",
+        "started_at": "2026-12-01T19:36:17.716728+00:00",
+        "duration_seconds": 1.23141109900007,
+        "status": "succeeded",
+        "input_tokens": 150,
+        "output_tokens": 38,
+        "total_tokens": 188,
+        "reasoning_tokens": 6,
+        "usage_quality": "exact",
+        "error_category": null
+      },
+      {
+        "stage": "model_capability_check.planning_structure",
+        "started_at": "2026-12-01T19:36:18.950787+00:00",
+        "duration_seconds": 1.6805206520002685,
+        "status": "succeeded",
+        "input_tokens": 267,
+        "output_tokens": 54,
+        "total_tokens": 321,
+        "reasoning_tokens": 0,
+        "usage_quality": "exact",
+        "error_category": null
+      },
+      {
+        "stage": "routing.request",
+        "started_at": "2026-12-01T19:36:21.455777+00:00",
+        "duration_seconds": 2.057416412999828,
+        "status": "succeeded",
+        "input_tokens": 1439,
+        "output_tokens": 62,
+        "total_tokens": 1501,
+        "reasoning_tokens": 19,
+        "usage_quality": "exact",
+        "error_category": null
+      },
+      {
+        "stage": "routing.request_review",
+        "started_at": "2026-12-01T19:36:23.520162+00:00",
+        "duration_seconds": 1.7501891430001706,
+        "status": "succeeded",
+        "input_tokens": 975,
+        "output_tokens": 101,
+        "total_tokens": 1076,
+        "reasoning_tokens": 58,
+        "usage_quality": "exact",
+        "error_category": null
+      },
+      {
+        "stage": "planning.intent_classification",
+        "started_at": "2026-12-01T19:36:25.341448+00:00",
+        "duration_seconds": 3.219543593000253,
+        "status": "succeeded",
+        "input_tokens": 1406,
+        "output_tokens": 61,
+        "total_tokens": 1467,
+        "reasoning_tokens": 11,
+        "usage_quality": "exact",
+        "error_category": null
+      },
+      {
+        "stage": "planning.workflow_requirements",
+        "started_at": "2026-12-01T19:36:29.345691+00:00",
+        "duration_seconds": 2.204121279999981,
+        "status": "succeeded",
+        "input_tokens": 1855,
+        "output_tokens": 94,
+        "total_tokens": 1949,
+        "reasoning_tokens": 25,
+        "usage_quality": "exact",
+        "error_category": null
+      },
+      {
+        "stage": "planning.workflow_requirements_review",
+        "started_at": "2026-12-01T19:36:31.557715+00:00",
+        "duration_seconds": 1.776469188000192,
+        "status": "succeeded",
+        "input_tokens": 1537,
+        "output_tokens": 120,
+        "total_tokens": 1657,
+        "reasoning_tokens": 30,
+        "usage_quality": "exact",
+        "error_category": null
+      },
+      {
+        "stage": "planning.parameter_extraction",
+        "started_at": "2026-12-01T19:36:37.301498+00:00",
+        "duration_seconds": 1.55145295300008,
+        "status": "succeeded",
+        "input_tokens": 4112,
+        "output_tokens": 92,
+        "total_tokens": 4204,
+        "reasoning_tokens": 29,
+        "usage_quality": "exact",
+        "error_category": null
+      },
+      {
+        "stage": "analysis.scientific_narrative",
+        "started_at": "2026-12-01T19:38:15.475669+00:00",
+        "duration_seconds": 6.584339268999884,
+        "status": "succeeded",
+        "input_tokens": 9997,
+        "output_tokens": 866,
+        "total_tokens": 10863,
+        "reasoning_tokens": 512,
+        "usage_quality": "exact",
+        "error_category": null
+      }
+    ]
+  },
+  "model_capability": {
+    "status": "passed",
+    "chat_completions": true,
+    "system_messages": true,
+    "strict_structured_output": true,
+    "token_usage_available": true,
+    "checked_at": "2026-12-01T19:36:20.631537+00:00",
+    "detail": "OpenAI-compatible Chat Completions and routing, history-selection, and planning-structure strict JSON Schema probes passed.",
+    "cached": false
+  },
+  "errors": [],
+  "runtime_metadata": {
+    "knowledge_retrieval": [
+      {
+        "timestamp": "2026-12-01T19:36:21.454330+00:00",
+        "stage": "routing.request",
+        "mode": "retrieve",
+        "knowledge_base_sha256": "a1d83733a6447dc6f7347fd71ada1b4e20a34fe5b15509ee594ed8d19e30dd1f",
+        "related_match_count": 3,
+        "query_character_count": 80,
+        "query_sources": [
+          "current_user_message"
+        ],
+        "matched_terms": [
+          {
+            "term": "wild-type",
+            "uri": "https://www.genome.gov/11511688/teaching-guide-for-life-in-the-lab",
+            "description": "Wild-type denotes the genotype or phenotype found in nature or in a standard laboratory stock for an organism, commonly used as the reference against which mutants are compared.",
+            "source_documents": [
+              "enzywizard-mut-batch",
+              "enzywizard-mut-clean",
+              "enzywizard-mut-integrate"
+            ],
+            "related_tools": [
+              "enzywizard-mut-batch",
+              "enzywizard-mut-clean",
+              "enzywizard-mut-integrate"
+            ],
+            "usage_categories": [
+              "request_routing",
+              "history_query",
+              "workflow_planning",
+              "parameter_extraction",
+              "scientific_analysis"
+            ],
+            "score": 1.0,
+            "matched_field": "term",
+            "match_reason": "exact_phrase"
+          },
+          {
+            "term": "residue",
+            "uri": "https://goldbook.iupac.org/terms/view/A00279",
+            "description": "An amino-acid residue is the portion of an amino acid remaining after loss of the elements of water during peptide formation.",
+            "source_documents": [
+              "enzywizard-aaprops",
+              "enzywizard-batch",
+              "enzywizard-clean",
+              "enzywizard-conservation",
+              "enzywizard-disorder",
+              "enzywizard-embedding",
+              "enzywizard-flexibility",
+              "enzywizard-hydrocluster",
+              "enzywizard-integrate",
+              "enzywizard-interaction",
+              "enzywizard-mut-batch",
+              "enzywizard-mut-clean",
+              "enzywizard-mut-integrate",
+              "enzywizard-pocket"
+            ],
+            "related_tools": [
+              "enzywizard-aaprops",
+              "enzywizard-batch",
+              "enzywizard-clean",
+              "enzywizard-conservation",
+              "enzywizard-disorder",
+              "enzywizard-embedding",
+              "enzywizard-flexibility",
+              "enzywizard-hydrocluster",
+              "enzywizard-integrate",
+              "enzywizard-interaction",
+              "enzywizard-mut-batch",
+              "enzywizard-mut-clean",
+              "enzywizard-mut-integrate",
+              "enzywizard-pocket"
+            ],
+            "usage_categories": [
+              "request_routing",
+              "history_query",
+              "workflow_planning",
+              "parameter_extraction",
+              "scientific_analysis"
+            ],
+            "score": 1.0,
+            "matched_field": "term",
+            "match_reason": "exact_phrase"
+          },
+          {
+            "term": "mutant",
+            "uri": "https://www.genome.gov/11511688/teaching-guide-for-life-in-the-lab",
+            "description": "A mutant is an organism with a permanent structural alteration in its DNA.",
+            "source_documents": [
+              "enzywizard-mut-batch",
+              "enzywizard-mut-clean",
+              "enzywizard-mut-integrate"
+            ],
+            "related_tools": [
+              "enzywizard-mut-batch",
+              "enzywizard-mut-clean",
+              "enzywizard-mut-integrate"
+            ],
+            "usage_categories": [
+              "request_routing",
+              "history_query",
+              "workflow_planning",
+              "parameter_extraction",
+              "scientific_analysis"
+            ],
+            "score": 1.0,
+            "matched_field": "term",
+            "match_reason": "exact_phrase"
+          }
+        ],
+        "injected_term_count": 3,
+        "injected_character_count": 672,
+        "estimated_input_tokens": 168,
+        "retrieval_duration_ms": 718.819,
+        "no_match_reason": null
+      },
+      {
+        "timestamp": "2026-12-01T19:36:23.519878+00:00",
+        "stage": "routing.request_review",
+        "mode": "retrieve",
+        "knowledge_base_sha256": "a1d83733a6447dc6f7347fd71ada1b4e20a34fe5b15509ee594ed8d19e30dd1f",
+        "related_match_count": 3,
+        "query_character_count": 80,
+        "query_sources": [
+          "current_user_message"
+        ],
+        "matched_terms": [
+          {
+            "term": "wild-type",
+            "uri": "https://www.genome.gov/11511688/teaching-guide-for-life-in-the-lab",
+            "description": "Wild-type denotes the genotype or phenotype found in nature or in a standard laboratory stock for an organism, commonly used as the reference against which mutants are compared.",
+            "source_documents": [
+              "enzywizard-mut-batch",
+              "enzywizard-mut-clean",
+              "enzywizard-mut-integrate"
+            ],
+            "related_tools": [
+              "enzywizard-mut-batch",
+              "enzywizard-mut-clean",
+              "enzywizard-mut-integrate"
+            ],
+            "usage_categories": [
+              "request_routing",
+              "history_query",
+              "workflow_planning",
+              "parameter_extraction",
+              "scientific_analysis"
+            ],
+            "score": 1.0,
+            "matched_field": "term",
+            "match_reason": "exact_phrase"
+          },
+          {
+            "term": "residue",
+            "uri": "https://goldbook.iupac.org/terms/view/A00279",
+            "description": "An amino-acid residue is the portion of an amino acid remaining after loss of the elements of water during peptide formation.",
+            "source_documents": [
+              "enzywizard-aaprops",
+              "enzywizard-batch",
+              "enzywizard-clean",
+              "enzywizard-conservation",
+              "enzywizard-disorder",
+              "enzywizard-embedding",
+              "enzywizard-flexibility",
+              "enzywizard-hydrocluster",
+              "enzywizard-integrate",
+              "enzywizard-interaction",
+              "enzywizard-mut-batch",
+              "enzywizard-mut-clean",
+              "enzywizard-mut-integrate",
+              "enzywizard-pocket"
+            ],
+            "related_tools": [
+              "enzywizard-aaprops",
+              "enzywizard-batch",
+              "enzywizard-clean",
+              "enzywizard-conservation",
+              "enzywizard-disorder",
+              "enzywizard-embedding",
+              "enzywizard-flexibility",
+              "enzywizard-hydrocluster",
+              "enzywizard-integrate",
+              "enzywizard-interaction",
+              "enzywizard-mut-batch",
+              "enzywizard-mut-clean",
+              "enzywizard-mut-integrate",
+              "enzywizard-pocket"
+            ],
+            "usage_categories": [
+              "request_routing",
+              "history_query",
+              "workflow_planning",
+              "parameter_extraction",
+              "scientific_analysis"
+            ],
+            "score": 1.0,
+            "matched_field": "term",
+            "match_reason": "exact_phrase"
+          },
+          {
+            "term": "mutant",
+            "uri": "https://www.genome.gov/11511688/teaching-guide-for-life-in-the-lab",
+            "description": "A mutant is an organism with a permanent structural alteration in its DNA.",
+            "source_documents": [
+              "enzywizard-mut-batch",
+              "enzywizard-mut-clean",
+              "enzywizard-mut-integrate"
+            ],
+            "related_tools": [
+              "enzywizard-mut-batch",
+              "enzywizard-mut-clean",
+              "enzywizard-mut-integrate"
+            ],
+            "usage_categories": [
+              "request_routing",
+              "history_query",
+              "workflow_planning",
+              "parameter_extraction",
+              "scientific_analysis"
+            ],
+            "score": 1.0,
+            "matched_field": "term",
+            "match_reason": "exact_phrase"
+          }
+        ],
+        "injected_term_count": 3,
+        "injected_character_count": 672,
+        "estimated_input_tokens": 168,
+        "retrieval_duration_ms": 4.233,
+        "no_match_reason": null
+      },
+      {
+        "timestamp": "2026-12-01T19:36:25.341173+00:00",
+        "stage": "planning.intent_classification",
+        "mode": "retrieve",
+        "knowledge_base_sha256": "a1d83733a6447dc6f7347fd71ada1b4e20a34fe5b15509ee594ed8d19e30dd1f",
+        "related_match_count": 3,
+        "query_character_count": 80,
+        "query_sources": [
+          "current_user_message"
+        ],
+        "matched_terms": [
+          {
+            "term": "wild-type",
+            "uri": "https://www.genome.gov/11511688/teaching-guide-for-life-in-the-lab",
+            "description": "Wild-type denotes the genotype or phenotype found in nature or in a standard laboratory stock for an organism, commonly used as the reference against which mutants are compared.",
+            "source_documents": [
+              "enzywizard-mut-batch",
+              "enzywizard-mut-clean",
+              "enzywizard-mut-integrate"
+            ],
+            "related_tools": [
+              "enzywizard-mut-batch",
+              "enzywizard-mut-clean",
+              "enzywizard-mut-integrate"
+            ],
+            "usage_categories": [
+              "request_routing",
+              "history_query",
+              "workflow_planning",
+              "parameter_extraction",
+              "scientific_analysis"
+            ],
+            "score": 1.0,
+            "matched_field": "term",
+            "match_reason": "exact_phrase"
+          },
+          {
+            "term": "residue",
+            "uri": "https://goldbook.iupac.org/terms/view/A00279",
+            "description": "An amino-acid residue is the portion of an amino acid remaining after loss of the elements of water during peptide formation.",
+            "source_documents": [
+              "enzywizard-aaprops",
+              "enzywizard-batch",
+              "enzywizard-clean",
+              "enzywizard-conservation",
+              "enzywizard-disorder",
+              "enzywizard-embedding",
+              "enzywizard-flexibility",
+              "enzywizard-hydrocluster",
+              "enzywizard-integrate",
+              "enzywizard-interaction",
+              "enzywizard-mut-batch",
+              "enzywizard-mut-clean",
+              "enzywizard-mut-integrate",
+              "enzywizard-pocket"
+            ],
+            "related_tools": [
+              "enzywizard-aaprops",
+              "enzywizard-batch",
+              "enzywizard-clean",
+              "enzywizard-conservation",
+              "enzywizard-disorder",
+              "enzywizard-embedding",
+              "enzywizard-flexibility",
+              "enzywizard-hydrocluster",
+              "enzywizard-integrate",
+              "enzywizard-interaction",
+              "enzywizard-mut-batch",
+              "enzywizard-mut-clean",
+              "enzywizard-mut-integrate",
+              "enzywizard-pocket"
+            ],
+            "usage_categories": [
+              "request_routing",
+              "history_query",
+              "workflow_planning",
+              "parameter_extraction",
+              "scientific_analysis"
+            ],
+            "score": 1.0,
+            "matched_field": "term",
+            "match_reason": "exact_phrase"
+          },
+          {
+            "term": "mutant",
+            "uri": "https://www.genome.gov/11511688/teaching-guide-for-life-in-the-lab",
+            "description": "A mutant is an organism with a permanent structural alteration in its DNA.",
+            "source_documents": [
+              "enzywizard-mut-batch",
+              "enzywizard-mut-clean",
+              "enzywizard-mut-integrate"
+            ],
+            "related_tools": [
+              "enzywizard-mut-batch",
+              "enzywizard-mut-clean",
+              "enzywizard-mut-integrate"
+            ],
+            "usage_categories": [
+              "request_routing",
+              "history_query",
+              "workflow_planning",
+              "parameter_extraction",
+              "scientific_analysis"
+            ],
+            "score": 1.0,
+            "matched_field": "term",
+            "match_reason": "exact_phrase"
+          }
+        ],
+        "injected_term_count": 3,
+        "injected_character_count": 672,
+        "estimated_input_tokens": 168,
+        "retrieval_duration_ms": 61.116,
+        "no_match_reason": null
+      },
+      {
+        "timestamp": "2026-12-01T19:36:29.345410+00:00",
+        "stage": "planning.workflow_requirements",
+        "mode": "retrieve",
+        "knowledge_base_sha256": "a1d83733a6447dc6f7347fd71ada1b4e20a34fe5b15509ee594ed8d19e30dd1f",
+        "related_match_count": 3,
+        "query_character_count": 80,
+        "query_sources": [
+          "current_user_message"
+        ],
+        "matched_terms": [
+          {
+            "term": "wild-type",
+            "uri": "https://www.genome.gov/11511688/teaching-guide-for-life-in-the-lab",
+            "description": "Wild-type denotes the genotype or phenotype found in nature or in a standard laboratory stock for an organism, commonly used as the reference against which mutants are compared.",
+            "source_documents": [
+              "enzywizard-mut-batch",
+              "enzywizard-mut-clean",
+              "enzywizard-mut-integrate"
+            ],
+            "related_tools": [
+              "enzywizard-mut-batch",
+              "enzywizard-mut-clean",
+              "enzywizard-mut-integrate"
+            ],
+            "usage_categories": [
+              "request_routing",
+              "history_query",
+              "workflow_planning",
+              "parameter_extraction",
+              "scientific_analysis"
+            ],
+            "score": 1.0,
+            "matched_field": "term",
+            "match_reason": "exact_phrase"
+          },
+          {
+            "term": "residue",
+            "uri": "https://goldbook.iupac.org/terms/view/A00279",
+            "description": "An amino-acid residue is the portion of an amino acid remaining after loss of the elements of water during peptide formation.",
+            "source_documents": [
+              "enzywizard-aaprops",
+              "enzywizard-batch",
+              "enzywizard-clean",
+              "enzywizard-conservation",
+              "enzywizard-disorder",
+              "enzywizard-embedding",
+              "enzywizard-flexibility",
+              "enzywizard-hydrocluster",
+              "enzywizard-integrate",
+              "enzywizard-interaction",
+              "enzywizard-mut-batch",
+              "enzywizard-mut-clean",
+              "enzywizard-mut-integrate",
+              "enzywizard-pocket"
+            ],
+            "related_tools": [
+              "enzywizard-aaprops",
+              "enzywizard-batch",
+              "enzywizard-clean",
+              "enzywizard-conservation",
+              "enzywizard-disorder",
+              "enzywizard-embedding",
+              "enzywizard-flexibility",
+              "enzywizard-hydrocluster",
+              "enzywizard-integrate",
+              "enzywizard-interaction",
+              "enzywizard-mut-batch",
+              "enzywizard-mut-clean",
+              "enzywizard-mut-integrate",
+              "enzywizard-pocket"
+            ],
+            "usage_categories": [
+              "request_routing",
+              "history_query",
+              "workflow_planning",
+              "parameter_extraction",
+              "scientific_analysis"
+            ],
+            "score": 1.0,
+            "matched_field": "term",
+            "match_reason": "exact_phrase"
+          },
+          {
+            "term": "mutant",
+            "uri": "https://www.genome.gov/11511688/teaching-guide-for-life-in-the-lab",
+            "description": "A mutant is an organism with a permanent structural alteration in its DNA.",
+            "source_documents": [
+              "enzywizard-mut-batch",
+              "enzywizard-mut-clean",
+              "enzywizard-mut-integrate"
+            ],
+            "related_tools": [
+              "enzywizard-mut-batch",
+              "enzywizard-mut-clean",
+              "enzywizard-mut-integrate"
+            ],
+            "usage_categories": [
+              "request_routing",
+              "history_query",
+              "workflow_planning",
+              "parameter_extraction",
+              "scientific_analysis"
+            ],
+            "score": 1.0,
+            "matched_field": "term",
+            "match_reason": "exact_phrase"
+          }
+        ],
+        "injected_term_count": 3,
+        "injected_character_count": 672,
+        "estimated_input_tokens": 168,
+        "retrieval_duration_ms": 5.484,
+        "no_match_reason": null
+      },
+      {
+        "timestamp": "2026-12-01T19:36:31.557444+00:00",
+        "stage": "planning.workflow_requirements_review",
+        "mode": "retrieve",
+        "knowledge_base_sha256": "a1d83733a6447dc6f7347fd71ada1b4e20a34fe5b15509ee594ed8d19e30dd1f",
+        "related_match_count": 3,
+        "query_character_count": 80,
+        "query_sources": [
+          "current_user_message"
+        ],
+        "matched_terms": [
+          {
+            "term": "wild-type",
+            "uri": "https://www.genome.gov/11511688/teaching-guide-for-life-in-the-lab",
+            "description": "Wild-type denotes the genotype or phenotype found in nature or in a standard laboratory stock for an organism, commonly used as the reference against which mutants are compared.",
+            "source_documents": [
+              "enzywizard-mut-batch",
+              "enzywizard-mut-clean",
+              "enzywizard-mut-integrate"
+            ],
+            "related_tools": [
+              "enzywizard-mut-batch",
+              "enzywizard-mut-clean",
+              "enzywizard-mut-integrate"
+            ],
+            "usage_categories": [
+              "request_routing",
+              "history_query",
+              "workflow_planning",
+              "parameter_extraction",
+              "scientific_analysis"
+            ],
+            "score": 1.0,
+            "matched_field": "term",
+            "match_reason": "exact_phrase"
+          },
+          {
+            "term": "residue",
+            "uri": "https://goldbook.iupac.org/terms/view/A00279",
+            "description": "An amino-acid residue is the portion of an amino acid remaining after loss of the elements of water during peptide formation.",
+            "source_documents": [
+              "enzywizard-aaprops",
+              "enzywizard-batch",
+              "enzywizard-clean",
+              "enzywizard-conservation",
+              "enzywizard-disorder",
+              "enzywizard-embedding",
+              "enzywizard-flexibility",
+              "enzywizard-hydrocluster",
+              "enzywizard-integrate",
+              "enzywizard-interaction",
+              "enzywizard-mut-batch",
+              "enzywizard-mut-clean",
+              "enzywizard-mut-integrate",
+              "enzywizard-pocket"
+            ],
+            "related_tools": [
+              "enzywizard-aaprops",
+              "enzywizard-batch",
+              "enzywizard-clean",
+              "enzywizard-conservation",
+              "enzywizard-disorder",
+              "enzywizard-embedding",
+              "enzywizard-flexibility",
+              "enzywizard-hydrocluster",
+              "enzywizard-integrate",
+              "enzywizard-interaction",
+              "enzywizard-mut-batch",
+              "enzywizard-mut-clean",
+              "enzywizard-mut-integrate",
+              "enzywizard-pocket"
+            ],
+            "usage_categories": [
+              "request_routing",
+              "history_query",
+              "workflow_planning",
+              "parameter_extraction",
+              "scientific_analysis"
+            ],
+            "score": 1.0,
+            "matched_field": "term",
+            "match_reason": "exact_phrase"
+          },
+          {
+            "term": "mutant",
+            "uri": "https://www.genome.gov/11511688/teaching-guide-for-life-in-the-lab",
+            "description": "A mutant is an organism with a permanent structural alteration in its DNA.",
+            "source_documents": [
+              "enzywizard-mut-batch",
+              "enzywizard-mut-clean",
+              "enzywizard-mut-integrate"
+            ],
+            "related_tools": [
+              "enzywizard-mut-batch",
+              "enzywizard-mut-clean",
+              "enzywizard-mut-integrate"
+            ],
+            "usage_categories": [
+              "request_routing",
+              "history_query",
+              "workflow_planning",
+              "parameter_extraction",
+              "scientific_analysis"
+            ],
+            "score": 1.0,
+            "matched_field": "term",
+            "match_reason": "exact_phrase"
+          }
+        ],
+        "injected_term_count": 3,
+        "injected_character_count": 672,
+        "estimated_input_tokens": 168,
+        "retrieval_duration_ms": 5.286,
+        "no_match_reason": null
+      },
+      {
+        "timestamp": "2026-12-01T19:36:37.301228+00:00",
+        "stage": "planning.parameter_extraction",
+        "mode": "retrieve",
+        "knowledge_base_sha256": "a1d83733a6447dc6f7347fd71ada1b4e20a34fe5b15509ee594ed8d19e30dd1f",
+        "related_match_count": 3,
+        "query_character_count": 80,
+        "query_sources": [
+          "current_user_message"
+        ],
+        "matched_terms": [
+          {
+            "term": "wild-type",
+            "uri": "https://www.genome.gov/11511688/teaching-guide-for-life-in-the-lab",
+            "description": "Wild-type denotes the genotype or phenotype found in nature or in a standard laboratory stock for an organism, commonly used as the reference against which mutants are compared.",
+            "source_documents": [
+              "enzywizard-mut-batch",
+              "enzywizard-mut-clean",
+              "enzywizard-mut-integrate"
+            ],
+            "related_tools": [
+              "enzywizard-mut-batch",
+              "enzywizard-mut-clean",
+              "enzywizard-mut-integrate"
+            ],
+            "usage_categories": [
+              "request_routing",
+              "history_query",
+              "workflow_planning",
+              "parameter_extraction",
+              "scientific_analysis"
+            ],
+            "score": 1.0,
+            "matched_field": "term",
+            "match_reason": "exact_phrase"
+          },
+          {
+            "term": "residue",
+            "uri": "https://goldbook.iupac.org/terms/view/A00279",
+            "description": "An amino-acid residue is the portion of an amino acid remaining after loss of the elements of water during peptide formation.",
+            "source_documents": [
+              "enzywizard-aaprops",
+              "enzywizard-batch",
+              "enzywizard-clean",
+              "enzywizard-conservation",
+              "enzywizard-disorder",
+              "enzywizard-embedding",
+              "enzywizard-flexibility",
+              "enzywizard-hydrocluster",
+              "enzywizard-integrate",
+              "enzywizard-interaction",
+              "enzywizard-mut-batch",
+              "enzywizard-mut-clean",
+              "enzywizard-mut-integrate",
+              "enzywizard-pocket"
+            ],
+            "related_tools": [
+              "enzywizard-aaprops",
+              "enzywizard-batch",
+              "enzywizard-clean",
+              "enzywizard-conservation",
+              "enzywizard-disorder",
+              "enzywizard-embedding",
+              "enzywizard-flexibility",
+              "enzywizard-hydrocluster",
+              "enzywizard-integrate",
+              "enzywizard-interaction",
+              "enzywizard-mut-batch",
+              "enzywizard-mut-clean",
+              "enzywizard-mut-integrate",
+              "enzywizard-pocket"
+            ],
+            "usage_categories": [
+              "request_routing",
+              "history_query",
+              "workflow_planning",
+              "parameter_extraction",
+              "scientific_analysis"
+            ],
+            "score": 1.0,
+            "matched_field": "term",
+            "match_reason": "exact_phrase"
+          },
+          {
+            "term": "mutant",
+            "uri": "https://www.genome.gov/11511688/teaching-guide-for-life-in-the-lab",
+            "description": "A mutant is an organism with a permanent structural alteration in its DNA.",
+            "source_documents": [
+              "enzywizard-mut-batch",
+              "enzywizard-mut-clean",
+              "enzywizard-mut-integrate"
+            ],
+            "related_tools": [
+              "enzywizard-mut-batch",
+              "enzywizard-mut-clean",
+              "enzywizard-mut-integrate"
+            ],
+            "usage_categories": [
+              "request_routing",
+              "history_query",
+              "workflow_planning",
+              "parameter_extraction",
+              "scientific_analysis"
+            ],
+            "score": 1.0,
+            "matched_field": "term",
+            "match_reason": "exact_phrase"
+          }
+        ],
+        "injected_term_count": 3,
+        "injected_character_count": 672,
+        "estimated_input_tokens": 168,
+        "retrieval_duration_ms": 25.723,
+        "no_match_reason": null
+      },
+      {
+        "timestamp": "2026-12-01T19:38:15.475254+00:00",
+        "stage": "analysis.scientific_narrative",
+        "mode": "retrieve",
+        "knowledge_base_sha256": "a1d83733a6447dc6f7347fd71ada1b4e20a34fe5b15509ee594ed8d19e30dd1f",
+        "related_match_count": 6,
+        "query_character_count": 186,
+        "query_sources": [
+          "current_user_message",
+          "stage_focus"
+        ],
+        "matched_terms": [
+          {
+            "term": "wild-type",
+            "uri": "https://www.genome.gov/11511688/teaching-guide-for-life-in-the-lab",
+            "description": "Wild-type denotes the genotype or phenotype found in nature or in a standard laboratory stock for an organism, commonly used as the reference against which mutants are compared.",
+            "source_documents": [
+              "enzywizard-mut-batch",
+              "enzywizard-mut-clean",
+              "enzywizard-mut-integrate"
+            ],
+            "related_tools": [
+              "enzywizard-mut-batch",
+              "enzywizard-mut-clean",
+              "enzywizard-mut-integrate"
+            ],
+            "usage_categories": [
+              "request_routing",
+              "history_query",
+              "workflow_planning",
+              "parameter_extraction",
+              "scientific_analysis"
+            ],
+            "score": 1.0,
+            "matched_field": "term",
+            "match_reason": "exact_phrase"
+          },
+          {
+            "term": "residue",
+            "uri": "https://goldbook.iupac.org/terms/view/A00279",
+            "description": "An amino-acid residue is the portion of an amino acid remaining after loss of the elements of water during peptide formation.",
+            "source_documents": [
+              "enzywizard-aaprops",
+              "enzywizard-batch",
+              "enzywizard-clean",
+              "enzywizard-conservation",
+              "enzywizard-disorder",
+              "enzywizard-embedding",
+              "enzywizard-flexibility",
+              "enzywizard-hydrocluster",
+              "enzywizard-integrate",
+              "enzywizard-interaction",
+              "enzywizard-mut-batch",
+              "enzywizard-mut-clean",
+              "enzywizard-mut-integrate",
+              "enzywizard-pocket"
+            ],
+            "related_tools": [
+              "enzywizard-aaprops",
+              "enzywizard-batch",
+              "enzywizard-clean",
+              "enzywizard-conservation",
+              "enzywizard-disorder",
+              "enzywizard-embedding",
+              "enzywizard-flexibility",
+              "enzywizard-hydrocluster",
+              "enzywizard-integrate",
+              "enzywizard-interaction",
+              "enzywizard-mut-batch",
+              "enzywizard-mut-clean",
+              "enzywizard-mut-integrate",
+              "enzywizard-pocket"
+            ],
+            "usage_categories": [
+              "request_routing",
+              "history_query",
+              "workflow_planning",
+              "parameter_extraction",
+              "scientific_analysis"
+            ],
+            "score": 1.0,
+            "matched_field": "term",
+            "match_reason": "exact_phrase"
+          },
+          {
+            "term": "mutant",
+            "uri": "https://www.genome.gov/11511688/teaching-guide-for-life-in-the-lab",
+            "description": "A mutant is an organism with a permanent structural alteration in its DNA.",
+            "source_documents": [
+              "enzywizard-mut-batch",
+              "enzywizard-mut-clean",
+              "enzywizard-mut-integrate"
+            ],
+            "related_tools": [
+              "enzywizard-mut-batch",
+              "enzywizard-mut-clean",
+              "enzywizard-mut-integrate"
+            ],
+            "usage_categories": [
+              "request_routing",
+              "history_query",
+              "workflow_planning",
+              "parameter_extraction",
+              "scientific_analysis"
+            ],
+            "score": 1.0,
+            "matched_field": "term",
+            "match_reason": "exact_phrase"
+          },
+          {
+            "term": "root mean square fluctuation",
+            "uri": "https://manual.gromacs.org/current/onlinehelp/gmx-rmsf.html",
+            "description": "gmx rmsf computes the root mean square fluctuation (RMSF, i.e. standard deviation) of atomic positions in the trajectory (supplied with -f ) after (optionally) fitting to a reference frame (supplied with -s ).",
+            "source_documents": [
+              "enzywizard-batch",
+              "enzywizard-flexibility",
+              "enzywizard-integrate",
+              "enzywizard-mut-batch",
+              "enzywizard-mut-integrate"
+            ],
+            "related_tools": [
+              "enzywizard-batch",
+              "enzywizard-flexibility",
+              "enzywizard-integrate",
+              "enzywizard-mut-batch",
+              "enzywizard-mut-integrate"
+            ],
+            "usage_categories": [
+              "workflow_planning",
+              "scientific_analysis"
+            ],
+            "score": 1.0,
+            "matched_field": "term",
+            "match_reason": "exact_phrase"
+          },
+          {
+            "term": "amino acid substitution",
+            "uri": "http://purl.obolibrary.org/obo/SO_0001606",
+            "description": "A sequence variant of a codon resulting in the substitution of one amino acid for another in the resulting polypeptide.",
+            "source_documents": [
+              "enzywizard-mut-batch",
+              "enzywizard-mut-clean",
+              "enzywizard-mut-integrate"
+            ],
+            "related_tools": [
+              "enzywizard-mut-batch",
+              "enzywizard-mut-clean",
+              "enzywizard-mut-integrate"
+            ],
+            "usage_categories": [
+              "request_routing",
+              "history_query",
+              "workflow_planning",
+              "parameter_extraction",
+              "scientific_analysis"
+            ],
+            "score": 1.0,
+            "matched_field": "term",
+            "match_reason": "exact_phrase"
+          },
+          {
+            "term": "protein flexibility",
+            "uri": "http://edamontology.org/operation_0244",
+            "description": "Analyse flexibility and motion in protein structure.",
+            "source_documents": [
+              "enzywizard-flexibility"
+            ],
+            "related_tools": [
+              "enzywizard-flexibility"
+            ],
+            "usage_categories": [
+              "request_routing",
+              "history_query",
+              "workflow_planning",
+              "parameter_extraction",
+              "scientific_analysis"
+            ],
+            "score": 1.0,
+            "matched_field": "term",
+            "match_reason": "exact_phrase"
+          }
+        ],
+        "injected_term_count": 6,
+        "injected_character_count": 1137,
+        "estimated_input_tokens": 285,
+        "retrieval_duration_ms": 83.222,
+        "no_match_reason": null
+      }
+    ]
+  },
+  "versions": {
+    "tools": {
+      "enzywizard-aaprops": "1.0.3",
+      "enzywizard-batch": "1.0.4",
+      "enzywizard-clean": "1.0.3",
+      "enzywizard-conservation": "1.0.3",
+      "enzywizard-disorder": "1.0.3",
+      "enzywizard-dock": "1.0.3",
+      "enzywizard-embedding": "1.0.3",
+      "enzywizard-energy": "1.0.3",
+      "enzywizard-flexibility": "1.0.3",
+      "enzywizard-hydrocluster": "1.0.3",
+      "enzywizard-integrate": "1.0.3",
+      "enzywizard-interaction": "1.0.3",
+      "enzywizard-mut-batch": "1.0.4",
+      "enzywizard-mut-clean": "1.0.4",
+      "enzywizard-mut-integrate": "1.0.3",
+      "enzywizard-pocket": "1.0.3",
+      "enzywizard-substrate": "1.0.4"
+    },
+    "prompt_fingerprint": "d00190b6fb497e0bb0f90f77a35364d5a7acbcd5d959946b0052b2ad66e08bae",
+    "schema_fingerprint": "822b771e67559f0fa015f0f76661db5b9940eddffdb58baf74eec51a47047c41",
+    "fair_terms_sha256": "a1d83733a6447dc6f7347fd71ada1b4e20a34fe5b15509ee594ed8d19e30dd1f"
+  },
+  "inputs": {
+    "structure_file": {
+      "path": "wt_structure.cif",
+      "exists": true,
+      "size_bytes": 651340,
+      "sha256": "18bf78080f8fb0edc927fa9921caf39e0790ed0448ff98588c2c015316670b29"
+    },
+    "msa_file": null,
+    "mut_structure_file": {
+      "path": "mutant_structure.cif",
+      "exists": true,
+      "size_bytes": 651718,
+      "sha256": "e0a72154aa003a930f82f5a7bf4226e09b4fa4859186de267d59df2d5eaeb298"
+    },
+    "mut_msa_file": null,
+    "substrate_name": null,
+    "amino_acid_substitution": {
+      "provided": true,
+      "length": 4,
+      "sha256": "01edbfe51c816d51cb1a6a766f033785d807b7bc64c47da7b6ebf81fd83d0e69"
+    }
+  },
+  "tool_plans": [
+    {
+      "turn_id": 1,
+      "plan_id": 1,
+      "purpose_type": "wildtype_mutant_comparison",
+      "validation": {
+        "passed": true,
+        "checks": [
+          "registered_tools_and_commands",
+          "required_arguments",
+          "upstream_artifact_references",
+          "report_staging_dependencies",
+          "program_managed_paths"
+        ],
+        "warnings": [],
+        "error_messages": []
+      },
+      "repairs": [],
+      "calls": [
+        {
+          "step_index": 1,
+          "tool_name": "enzywizard-mut-clean",
+          "side": "shared",
+          "arguments": {
+            "add_H": true,
+            "pH": 7.0,
+            "wt_input_path": "wt_structure.cif",
+            "mut_input_path": "mutant_structure.cif",
+            "mutation": "S72N",
+            "output_dir": "turn_001/plan_001/01_mut_clean"
+          }
+        },
+        {
+          "step_index": 2,
+          "tool_name": "enzywizard-flexibility",
+          "side": "wt",
+          "arguments": {
+            "method": "ANM",
+            "cutoff": 15.0,
+            "n_modes": 20,
+            "input_path": {
+              "source_step_index": 1,
+              "artifact_type": "wt_cleaned_structure_cif",
+              "expected_path_pattern": "turn_001/plan_001/01_mut_clean/cleaned_wt_structure.cif",
+              "json_field": null,
+              "json_path": null,
+              "path_selector": "path"
+            },
+            "output_dir": "turn_001/plan_001/02_flexibility_wt"
+          }
+        },
+        {
+          "step_index": 3,
+          "tool_name": "enzywizard-flexibility",
+          "side": "mut",
+          "arguments": {
+            "method": "ANM",
+            "cutoff": 15.0,
+            "n_modes": 20,
+            "input_path": {
+              "source_step_index": 1,
+              "artifact_type": "mut_cleaned_structure_cif",
+              "expected_path_pattern": "turn_001/plan_001/01_mut_clean/cleaned_mutant_structure.cif",
+              "json_field": null,
+              "json_path": null,
+              "path_selector": "path"
+            },
+            "output_dir": "turn_001/plan_001/03_flexibility_mut"
+          }
+        },
+        {
+          "step_index": 4,
+          "tool_name": "enzywizard-mut-integrate",
+          "side": "shared",
+          "arguments": {
+            "strict": false,
+            "mut_clean_report_path": {
+              "source_step_index": 1,
+              "artifact_type": "mut_clean_report_json",
+              "expected_path_pattern": "turn_001/plan_001/01_mut_clean/mut_clean_report_wt_structure_to_mutant_structure.json",
+              "json_field": null,
+              "json_path": null,
+              "path_selector": "path"
+            },
+            "wt_input_dir": "turn_001/plan_001/04_mut_integrate/wt_input_reports",
+            "mut_input_dir": "turn_001/plan_001/04_mut_integrate/mut_input_reports",
+            "wt_output_dir": "turn_001/plan_001/04_mut_integrate/wt",
+            "mut_output_dir": "turn_001/plan_001/04_mut_integrate/mut"
+          }
+        }
+      ]
+    }
+  ],
+  "history_queries": [],
+  "tool_executions": [
+    {
+      "turn_id": 1,
+      "plan_id": 1,
+      "execution_status": "succeeded",
+      "failed_step_index": null,
+      "summary": "Executed all 4 tool calls successfully.",
+      "calls": [
+        {
+          "step_index": 1,
+          "attempt_index": 1,
+          "tool_name": "enzywizard-mut-clean",
+          "side": "shared",
+          "execution_status": "succeeded",
+          "exit_code": 0,
+          "duration_seconds": 51.861564,
+          "stdout_file": "turn_001/plan_001/01_mut_clean/stdout.txt",
+          "stderr_file": "turn_001/plan_001/01_mut_clean/stderr.txt",
+          "failure_diagnosis": null,
+          "artifacts": [
+            {
+              "artifact_type": "wt_cleaned_structure_cif",
+              "path": "turn_001/plan_001/01_mut_clean/cleaned_wt_structure.cif",
+              "side": "wt"
+            },
+            {
+              "artifact_type": "wt_cleaned_structure_pdb",
+              "path": "turn_001/plan_001/01_mut_clean/cleaned_wt_structure.pdb",
+              "side": "wt"
+            },
+            {
+              "artifact_type": "wt_cleaned_sequence_fasta",
+              "path": "turn_001/plan_001/01_mut_clean/cleaned_wt_structure.fasta",
+              "side": "wt"
+            },
+            {
+              "artifact_type": "mut_cleaned_structure_cif",
+              "path": "turn_001/plan_001/01_mut_clean/cleaned_mutant_structure.cif",
+              "side": "mut"
+            },
+            {
+              "artifact_type": "mut_cleaned_structure_pdb",
+              "path": "turn_001/plan_001/01_mut_clean/cleaned_mutant_structure.pdb",
+              "side": "mut"
+            },
+            {
+              "artifact_type": "mut_cleaned_sequence_fasta",
+              "path": "turn_001/plan_001/01_mut_clean/cleaned_mutant_structure.fasta",
+              "side": "mut"
+            },
+            {
+              "artifact_type": "mut_clean_report_json",
+              "path": "turn_001/plan_001/01_mut_clean/mut_clean_report_wt_structure_to_mutant_structure.json",
+              "side": "shared"
+            },
+            {
+              "artifact_type": "log_file",
+              "path": "turn_001/plan_001/01_mut_clean/log.txt",
+              "side": "shared"
+            },
+            {
+              "artifact_type": "agent_stdout_log",
+              "path": "turn_001/plan_001/01_mut_clean/stdout.txt",
+              "side": "shared"
+            },
+            {
+              "artifact_type": "agent_stderr_log",
+              "path": "turn_001/plan_001/01_mut_clean/stderr.txt",
+              "side": "shared"
+            }
+          ]
+        },
+        {
+          "step_index": 2,
+          "attempt_index": 1,
+          "tool_name": "enzywizard-flexibility",
+          "side": "wt",
+          "execution_status": "succeeded",
+          "exit_code": 0,
+          "duration_seconds": 7.025442,
+          "stdout_file": "turn_001/plan_001/02_flexibility_wt/stdout.txt",
+          "stderr_file": "turn_001/plan_001/02_flexibility_wt/stderr.txt",
+          "failure_diagnosis": null,
+          "artifacts": [
+            {
+              "artifact_type": "flexibility_report_json",
+              "path": "turn_001/plan_001/02_flexibility_wt/flexibility_report_cleaned_wt_structure.json",
+              "side": "wt"
+            },
+            {
+              "artifact_type": "log_file",
+              "path": "turn_001/plan_001/02_flexibility_wt/log.txt",
+              "side": "wt"
+            },
+            {
+              "artifact_type": "agent_stdout_log",
+              "path": "turn_001/plan_001/02_flexibility_wt/stdout.txt",
+              "side": "wt"
+            },
+            {
+              "artifact_type": "agent_stderr_log",
+              "path": "turn_001/plan_001/02_flexibility_wt/stderr.txt",
+              "side": "wt"
+            }
+          ]
+        },
+        {
+          "step_index": 3,
+          "attempt_index": 1,
+          "tool_name": "enzywizard-flexibility",
+          "side": "mut",
+          "execution_status": "succeeded",
+          "exit_code": 0,
+          "duration_seconds": 30.806654,
+          "stdout_file": "turn_001/plan_001/03_flexibility_mut/stdout.txt",
+          "stderr_file": "turn_001/plan_001/03_flexibility_mut/stderr.txt",
+          "failure_diagnosis": null,
+          "artifacts": [
+            {
+              "artifact_type": "flexibility_report_json",
+              "path": "turn_001/plan_001/03_flexibility_mut/flexibility_report_cleaned_mutant_structure.json",
+              "side": "mut"
+            },
+            {
+              "artifact_type": "log_file",
+              "path": "turn_001/plan_001/03_flexibility_mut/log.txt",
+              "side": "mut"
+            },
+            {
+              "artifact_type": "agent_stdout_log",
+              "path": "turn_001/plan_001/03_flexibility_mut/stdout.txt",
+              "side": "mut"
+            },
+            {
+              "artifact_type": "agent_stderr_log",
+              "path": "turn_001/plan_001/03_flexibility_mut/stderr.txt",
+              "side": "mut"
+            }
+          ]
+        },
+        {
+          "step_index": 4,
+          "attempt_index": 1,
+          "tool_name": "enzywizard-mut-integrate",
+          "side": "shared",
+          "execution_status": "succeeded",
+          "exit_code": 0,
+          "duration_seconds": 0.58967,
+          "stdout_file": "turn_001/plan_001/04_mut_integrate/stdout.txt",
+          "stderr_file": "turn_001/plan_001/04_mut_integrate/stderr.txt",
+          "failure_diagnosis": null,
+          "artifacts": [
+            {
+              "artifact_type": "mut_integrate_report_json",
+              "path": "turn_001/plan_001/04_mut_integrate/mut/mut_integrate_report_wt_structure_to_mutant_structure.json",
+              "side": "shared"
+            },
+            {
+              "artifact_type": "mut_integrate_report_json",
+              "path": "turn_001/plan_001/04_mut_integrate/wt/mut_integrate_report_wt_structure_to_mutant_structure.json",
+              "side": "shared"
+            },
+            {
+              "artifact_type": "wt_integrate_nodes_json",
+              "path": "turn_001/plan_001/04_mut_integrate/wt/wt_integrate_nodes_wt_structure.json",
+              "side": "wt"
+            },
+            {
+              "artifact_type": "wt_integrate_edges_json",
+              "path": "turn_001/plan_001/04_mut_integrate/wt/wt_integrate_edges_wt_structure.json",
+              "side": "wt"
+            },
+            {
+              "artifact_type": "mut_integrate_nodes_json",
+              "path": "turn_001/plan_001/04_mut_integrate/mut/mut_integrate_nodes_mutant_structure.json",
+              "side": "mut"
+            },
+            {
+              "artifact_type": "mut_integrate_edges_json",
+              "path": "turn_001/plan_001/04_mut_integrate/mut/mut_integrate_edges_mutant_structure.json",
+              "side": "mut"
+            },
+            {
+              "artifact_type": "log_file",
+              "path": "turn_001/plan_001/04_mut_integrate/mut/log.txt",
+              "side": "shared"
+            },
+            {
+              "artifact_type": "log_file",
+              "path": "turn_001/plan_001/04_mut_integrate/wt/log.txt",
+              "side": "shared"
+            },
+            {
+              "artifact_type": "agent_stdout_log",
+              "path": "turn_001/plan_001/04_mut_integrate/stdout.txt",
+              "side": "shared"
+            },
+            {
+              "artifact_type": "agent_stderr_log",
+              "path": "turn_001/plan_001/04_mut_integrate/stderr.txt",
+              "side": "shared"
+            }
+          ]
+        }
+      ],
+      "recovery_attempts": [],
+      "workflow_decisions": [
+        {
+          "event_id": "turn-1-plan-1-step-1-completed",
+          "event_type": "call_succeeded",
+          "step_index": 1,
+          "attempt_index": 1,
+          "decision": "continue",
+          "selected_action": null,
+          "reason": "The call completed and all required outputs passed deterministic validation.",
+          "allowed_actions": [
+            "stop"
+          ],
+          "requires_user_confirmation": false,
+          "decision_source": "deterministic_policy"
+        },
+        {
+          "event_id": "turn-1-plan-1-step-2-completed",
+          "event_type": "call_succeeded",
+          "step_index": 2,
+          "attempt_index": 1,
+          "decision": "continue",
+          "selected_action": null,
+          "reason": "The call completed and all required outputs passed deterministic validation.",
+          "allowed_actions": [
+            "stop"
+          ],
+          "requires_user_confirmation": false,
+          "decision_source": "deterministic_policy"
+        },
+        {
+          "event_id": "turn-1-plan-1-step-3-completed",
+          "event_type": "call_succeeded",
+          "step_index": 3,
+          "attempt_index": 1,
+          "decision": "continue",
+          "selected_action": null,
+          "reason": "The call completed and all required outputs passed deterministic validation.",
+          "allowed_actions": [
+            "stop"
+          ],
+          "requires_user_confirmation": false,
+          "decision_source": "deterministic_policy"
+        },
+        {
+          "event_id": "turn-1-plan-1-step-4-completed",
+          "event_type": "call_succeeded",
+          "step_index": 4,
+          "attempt_index": 1,
+          "decision": "continue",
+          "selected_action": null,
+          "reason": "The call completed and all required outputs passed deterministic validation.",
+          "allowed_actions": [
+            "stop"
+          ],
+          "requires_user_confirmation": false,
+          "decision_source": "deterministic_policy"
+        }
+      ],
+      "ai_failure_assessments": []
+    }
+  ],
+  "analyses": [
+    {
+      "turn_id": 1,
+      "response_mode": "scientific_result",
+      "analysis_status": "succeeded",
+      "analysis_route": "exit_requested",
+      "termination_reason": "max_turns",
+      "used_language_model": true,
+      "error_guidance": null,
+      "findings": [
+        {
+          "title": "enzywizard-mut-clean (shared)",
+          "finding_kind": "result",
+          "inference_level": "direct",
+          "evidence_ids": [
+            "report-1-metric-1",
+            "report-1-metric-2",
+            "report-1-metric-3",
+            "report-1-metric-4",
+            "report-1-metric-5",
+            "report-1-metric-6",
+            "report-1-metric-7",
+            "report-1-metric-8"
+          ],
+          "statement_sha256": "770892d8a52bc6adcecde481da852497e7980efa870a8fe067a6cba734ee193f"
+        },
+        {
+          "title": "enzywizard-flexibility (wt)",
+          "finding_kind": "result",
+          "inference_level": "direct",
+          "evidence_ids": [
+            "report-2-metric-1",
+            "report-2-metric-2",
+            "report-2-metric-3",
+            "report-2-metric-4"
+          ],
+          "statement_sha256": "46f07cdef3647661f7433801023e210cb66105c99eb905f032492cf8968f2f3c"
+        },
+        {
+          "title": "enzywizard-flexibility (mut)",
+          "finding_kind": "result",
+          "inference_level": "direct",
+          "evidence_ids": [
+            "report-3-metric-1",
+            "report-3-metric-2",
+            "report-3-metric-3",
+            "report-3-metric-4"
+          ],
+          "statement_sha256": "c3dd4a9c0774fc66777cae0a4ccc12cd113af551eb7b386314b1a344b0622be3"
+        },
+        {
+          "title": "enzywizard-mut-integrate (shared)",
+          "finding_kind": "result",
+          "inference_level": "direct",
+          "evidence_ids": [
+            "report-4-metric-1",
+            "report-4-metric-2",
+            "report-4-metric-3",
+            "report-4-metric-4",
+            "report-4-metric-5",
+            "report-4-metric-6",
+            "report-4-metric-7",
+            "report-4-metric-8"
+          ],
+          "statement_sha256": "aadbd388eddaa4a19d7f4a3997ba42cfdb0b9a49268ac41eab79d329d1c8778e"
+        },
+        {
+          "title": "WT/MUT comparison: residue_root_mean_square_fluctuation_mean",
+          "finding_kind": "comparison",
+          "inference_level": "calculated",
+          "evidence_ids": [
+            "comparison-1"
+          ],
+          "statement_sha256": "5da4ae3d3002179ce14bb5fec17dc422c230180910ec0c0e910c799eed766f4b"
+        },
+        {
+          "title": "WT/MUT comparison: residue_root_mean_square_fluctuation_max",
+          "finding_kind": "comparison",
+          "inference_level": "calculated",
+          "evidence_ids": [
+            "comparison-2"
+          ],
+          "statement_sha256": "2d0325dcc2d02cdced815016c5443359b89cfaede123c2899521cd1936796473"
+        },
+        {
+          "title": "WT/MUT comparison: protein_flexibility_count",
+          "finding_kind": "comparison",
+          "inference_level": "calculated",
+          "evidence_ids": [
+            "comparison-3"
+          ],
+          "statement_sha256": "cdab36adfa12747d7650ec0052c4bb561260a4c11290534268d31b07aa6941fb"
+        },
+        {
+          "title": "WT/MUT comparison: residue_root_mean_square_fluctuation_min",
+          "finding_kind": "comparison",
+          "inference_level": "calculated",
+          "evidence_ids": [
+            "comparison-4"
+          ],
+          "statement_sha256": "d52cff9b06a3ebb15ec506e9e6fdff0f3136388deb7046aae0b2c042a322e644"
+        }
+      ],
+      "evidence": [
+        {
+          "evidence_id": "report-1",
+          "source_kind": "report",
+          "inference_level": "direct",
+          "turn_id": 1,
+          "plan_id": 1,
+          "artifact_type": "mut_clean_report_json",
+          "source_tool": "enzywizard-mut-clean",
+          "side": "shared",
+          "path": "turn_001/plan_001/01_mut_clean/mut_clean_report_wt_structure_to_mutant_structure.json",
+          "field_path": "$",
+          "source_uri": null,
+          "source_label": null,
+          "source_version": null,
+          "metadata": {}
+        },
+        {
+          "evidence_id": "report-1-metric-1",
+          "source_kind": "report",
+          "inference_level": "calculated",
+          "turn_id": 1,
+          "plan_id": 1,
+          "artifact_type": "mut_clean_report_json",
+          "source_tool": "enzywizard-mut-clean",
+          "side": "shared",
+          "path": "turn_001/plan_001/01_mut_clean/mut_clean_report_wt_structure_to_mutant_structure.json",
+          "field_path": "$.wild_type_residue_mapping_old_to_new",
+          "source_uri": null,
+          "source_label": null,
+          "source_version": null,
+          "metadata": {
+            "role": "report_metric",
+            "metric_name": "wild_type_residue_mapping_old_to_new_count"
+          }
+        },
+        {
+          "evidence_id": "report-1-metric-2",
+          "source_kind": "report",
+          "inference_level": "direct",
+          "turn_id": 1,
+          "plan_id": 1,
+          "artifact_type": "mut_clean_report_json",
+          "source_tool": "enzywizard-mut-clean",
+          "side": "shared",
+          "path": "turn_001/plan_001/01_mut_clean/mut_clean_report_wt_structure_to_mutant_structure.json",
+          "field_path": "$.wild_type_clean_statistics.removed_heterogen_count",
+          "source_uri": null,
+          "source_label": null,
+          "source_version": null,
+          "metadata": {
+            "role": "report_metric",
+            "metric_name": "removed_heterogen_count"
+          }
+        },
+        {
+          "evidence_id": "report-1-metric-3",
+          "source_kind": "report",
+          "inference_level": "direct",
+          "turn_id": 1,
+          "plan_id": 1,
+          "artifact_type": "mut_clean_report_json",
+          "source_tool": "enzywizard-mut-clean",
+          "side": "shared",
+          "path": "turn_001/plan_001/01_mut_clean/mut_clean_report_wt_structure_to_mutant_structure.json",
+          "field_path": "$.wild_type_clean_statistics.standardized_residue_name_count",
+          "source_uri": null,
+          "source_label": null,
+          "source_version": null,
+          "metadata": {
+            "role": "report_metric",
+            "metric_name": "standardized_residue_name_count"
+          }
+        },
+        {
+          "evidence_id": "report-1-metric-4",
+          "source_kind": "report",
+          "inference_level": "direct",
+          "turn_id": 1,
+          "plan_id": 1,
+          "artifact_type": "mut_clean_report_json",
+          "source_tool": "enzywizard-mut-clean",
+          "side": "shared",
+          "path": "turn_001/plan_001/01_mut_clean/mut_clean_report_wt_structure_to_mutant_structure.json",
+          "field_path": "$.wild_type_clean_statistics.repaired_residue_count",
+          "source_uri": null,
+          "source_label": null,
+          "source_version": null,
+          "metadata": {
+            "role": "report_metric",
+            "metric_name": "repaired_residue_count"
+          }
+        },
+        {
+          "evidence_id": "report-1-metric-5",
+          "source_kind": "report",
+          "inference_level": "direct",
+          "turn_id": 1,
+          "plan_id": 1,
+          "artifact_type": "mut_clean_report_json",
+          "source_tool": "enzywizard-mut-clean",
+          "side": "shared",
+          "path": "turn_001/plan_001/01_mut_clean/mut_clean_report_wt_structure_to_mutant_structure.json",
+          "field_path": "$.wild_type_clean_statistics.added_heavy_atom_count",
+          "source_uri": null,
+          "source_label": null,
+          "source_version": null,
+          "metadata": {
+            "role": "report_metric",
+            "metric_name": "added_heavy_atom_count"
+          }
+        },
+        {
+          "evidence_id": "report-1-metric-6",
+          "source_kind": "report",
+          "inference_level": "direct",
+          "turn_id": 1,
+          "plan_id": 1,
+          "artifact_type": "mut_clean_report_json",
+          "source_tool": "enzywizard-mut-clean",
+          "side": "shared",
+          "path": "turn_001/plan_001/01_mut_clean/mut_clean_report_wt_structure_to_mutant_structure.json",
+          "field_path": "$.wild_type_clean_statistics.added_hydrogen_atom_count",
+          "source_uri": null,
+          "source_label": null,
+          "source_version": null,
+          "metadata": {
+            "role": "report_metric",
+            "metric_name": "added_hydrogen_atom_count"
+          }
+        },
+        {
+          "evidence_id": "report-1-metric-7",
+          "source_kind": "report",
+          "inference_level": "direct",
+          "turn_id": 1,
+          "plan_id": 1,
+          "artifact_type": "mut_clean_report_json",
+          "source_tool": "enzywizard-mut-clean",
+          "side": "shared",
+          "path": "turn_001/plan_001/01_mut_clean/mut_clean_report_wt_structure_to_mutant_structure.json",
+          "field_path": "$.wild_type_clean_statistics.retained_residue_count",
+          "source_uri": null,
+          "source_label": null,
+          "source_version": null,
+          "metadata": {
+            "role": "report_metric",
+            "metric_name": "retained_residue_count"
+          }
+        },
+        {
+          "evidence_id": "report-1-metric-8",
+          "source_kind": "report",
+          "inference_level": "calculated",
+          "turn_id": 1,
+          "plan_id": 1,
+          "artifact_type": "mut_clean_report_json",
+          "source_tool": "enzywizard-mut-clean",
+          "side": "shared",
+          "path": "turn_001/plan_001/01_mut_clean/mut_clean_report_wt_structure_to_mutant_structure.json",
+          "field_path": "$.mutant_residue_mapping_old_to_new",
+          "source_uri": null,
+          "source_label": null,
+          "source_version": null,
+          "metadata": {
+            "role": "report_metric",
+            "metric_name": "mutant_residue_mapping_old_to_new_count"
+          }
+        },
+        {
+          "evidence_id": "report-2",
+          "source_kind": "report",
+          "inference_level": "direct",
+          "turn_id": 1,
+          "plan_id": 1,
+          "artifact_type": "flexibility_report_json",
+          "source_tool": "enzywizard-flexibility",
+          "side": "wt",
+          "path": "turn_001/plan_001/02_flexibility_wt/flexibility_report_cleaned_wt_structure.json",
+          "field_path": "$",
+          "source_uri": null,
+          "source_label": null,
+          "source_version": null,
+          "metadata": {}
+        },
+        {
+          "evidence_id": "report-2-metric-1",
+          "source_kind": "report",
+          "inference_level": "calculated",
+          "turn_id": 1,
+          "plan_id": 1,
+          "artifact_type": "flexibility_report_json",
+          "source_tool": "enzywizard-flexibility",
+          "side": "wt",
+          "path": "turn_001/plan_001/02_flexibility_wt/flexibility_report_cleaned_wt_structure.json",
+          "field_path": "$.protein_flexibility[*].residue_root_mean_square_fluctuation",
+          "source_uri": null,
+          "source_label": null,
+          "source_version": null,
+          "metadata": {
+            "role": "report_metric",
+            "metric_name": "residue_root_mean_square_fluctuation_mean"
+          }
+        },
+        {
+          "evidence_id": "report-2-metric-2",
+          "source_kind": "report",
+          "inference_level": "calculated",
+          "turn_id": 1,
+          "plan_id": 1,
+          "artifact_type": "flexibility_report_json",
+          "source_tool": "enzywizard-flexibility",
+          "side": "wt",
+          "path": "turn_001/plan_001/02_flexibility_wt/flexibility_report_cleaned_wt_structure.json",
+          "field_path": "$.protein_flexibility[*].residue_root_mean_square_fluctuation",
+          "source_uri": null,
+          "source_label": null,
+          "source_version": null,
+          "metadata": {
+            "role": "report_metric",
+            "metric_name": "residue_root_mean_square_fluctuation_max"
+          }
+        },
+        {
+          "evidence_id": "report-2-metric-3",
+          "source_kind": "report",
+          "inference_level": "calculated",
+          "turn_id": 1,
+          "plan_id": 1,
+          "artifact_type": "flexibility_report_json",
+          "source_tool": "enzywizard-flexibility",
+          "side": "wt",
+          "path": "turn_001/plan_001/02_flexibility_wt/flexibility_report_cleaned_wt_structure.json",
+          "field_path": "$.protein_flexibility",
+          "source_uri": null,
+          "source_label": null,
+          "source_version": null,
+          "metadata": {
+            "role": "report_metric",
+            "metric_name": "protein_flexibility_count"
+          }
+        },
+        {
+          "evidence_id": "report-2-metric-4",
+          "source_kind": "report",
+          "inference_level": "calculated",
+          "turn_id": 1,
+          "plan_id": 1,
+          "artifact_type": "flexibility_report_json",
+          "source_tool": "enzywizard-flexibility",
+          "side": "wt",
+          "path": "turn_001/plan_001/02_flexibility_wt/flexibility_report_cleaned_wt_structure.json",
+          "field_path": "$.protein_flexibility[*].residue_root_mean_square_fluctuation",
+          "source_uri": null,
+          "source_label": null,
+          "source_version": null,
+          "metadata": {
+            "role": "report_metric",
+            "metric_name": "residue_root_mean_square_fluctuation_min"
+          }
+        },
+        {
+          "evidence_id": "report-3",
+          "source_kind": "report",
+          "inference_level": "direct",
+          "turn_id": 1,
+          "plan_id": 1,
+          "artifact_type": "flexibility_report_json",
+          "source_tool": "enzywizard-flexibility",
+          "side": "mut",
+          "path": "turn_001/plan_001/03_flexibility_mut/flexibility_report_cleaned_mutant_structure.json",
+          "field_path": "$",
+          "source_uri": null,
+          "source_label": null,
+          "source_version": null,
+          "metadata": {}
+        },
+        {
+          "evidence_id": "report-3-metric-1",
+          "source_kind": "report",
+          "inference_level": "calculated",
+          "turn_id": 1,
+          "plan_id": 1,
+          "artifact_type": "flexibility_report_json",
+          "source_tool": "enzywizard-flexibility",
+          "side": "mut",
+          "path": "turn_001/plan_001/03_flexibility_mut/flexibility_report_cleaned_mutant_structure.json",
+          "field_path": "$.protein_flexibility[*].residue_root_mean_square_fluctuation",
+          "source_uri": null,
+          "source_label": null,
+          "source_version": null,
+          "metadata": {
+            "role": "report_metric",
+            "metric_name": "residue_root_mean_square_fluctuation_mean"
+          }
+        },
+        {
+          "evidence_id": "report-3-metric-2",
+          "source_kind": "report",
+          "inference_level": "calculated",
+          "turn_id": 1,
+          "plan_id": 1,
+          "artifact_type": "flexibility_report_json",
+          "source_tool": "enzywizard-flexibility",
+          "side": "mut",
+          "path": "turn_001/plan_001/03_flexibility_mut/flexibility_report_cleaned_mutant_structure.json",
+          "field_path": "$.protein_flexibility[*].residue_root_mean_square_fluctuation",
+          "source_uri": null,
+          "source_label": null,
+          "source_version": null,
+          "metadata": {
+            "role": "report_metric",
+            "metric_name": "residue_root_mean_square_fluctuation_max"
+          }
+        },
+        {
+          "evidence_id": "report-3-metric-3",
+          "source_kind": "report",
+          "inference_level": "calculated",
+          "turn_id": 1,
+          "plan_id": 1,
+          "artifact_type": "flexibility_report_json",
+          "source_tool": "enzywizard-flexibility",
+          "side": "mut",
+          "path": "turn_001/plan_001/03_flexibility_mut/flexibility_report_cleaned_mutant_structure.json",
+          "field_path": "$.protein_flexibility",
+          "source_uri": null,
+          "source_label": null,
+          "source_version": null,
+          "metadata": {
+            "role": "report_metric",
+            "metric_name": "protein_flexibility_count"
+          }
+        },
+        {
+          "evidence_id": "report-3-metric-4",
+          "source_kind": "report",
+          "inference_level": "calculated",
+          "turn_id": 1,
+          "plan_id": 1,
+          "artifact_type": "flexibility_report_json",
+          "source_tool": "enzywizard-flexibility",
+          "side": "mut",
+          "path": "turn_001/plan_001/03_flexibility_mut/flexibility_report_cleaned_mutant_structure.json",
+          "field_path": "$.protein_flexibility[*].residue_root_mean_square_fluctuation",
+          "source_uri": null,
+          "source_label": null,
+          "source_version": null,
+          "metadata": {
+            "role": "report_metric",
+            "metric_name": "residue_root_mean_square_fluctuation_min"
+          }
+        },
+        {
+          "evidence_id": "report-4",
+          "source_kind": "report",
+          "inference_level": "direct",
+          "turn_id": 1,
+          "plan_id": 1,
+          "artifact_type": "mut_integrate_report_json",
+          "source_tool": "enzywizard-mut-integrate",
+          "side": "shared",
+          "path": "turn_001/plan_001/04_mut_integrate/mut/mut_integrate_report_wt_structure_to_mutant_structure.json",
+          "field_path": "$",
+          "source_uri": null,
+          "source_label": null,
+          "source_version": null,
+          "metadata": {}
+        },
+        {
+          "evidence_id": "report-4-metric-1",
+          "source_kind": "report",
+          "inference_level": "direct",
+          "turn_id": 1,
+          "plan_id": 1,
+          "artifact_type": "mut_integrate_report_json",
+          "source_tool": "enzywizard-mut-integrate",
+          "side": "shared",
+          "path": "turn_001/plan_001/04_mut_integrate/mut/mut_integrate_report_wt_structure_to_mutant_structure.json",
+          "field_path": "$.amino_acid_substitution_properties.difference_residue_root_mean_square_fluctuation",
+          "source_uri": null,
+          "source_label": null,
+          "source_version": null,
+          "metadata": {
+            "role": "report_metric",
+            "metric_name": "difference_residue_root_mean_square_fluctuation"
+          }
+        },
+        {
+          "evidence_id": "report-4-metric-2",
+          "source_kind": "report",
+          "inference_level": "direct",
+          "turn_id": 1,
+          "plan_id": 1,
+          "artifact_type": "mut_integrate_report_json",
+          "source_tool": "enzywizard-mut-integrate",
+          "side": "shared",
+          "path": "turn_001/plan_001/04_mut_integrate/mut/mut_integrate_report_wt_structure_to_mutant_structure.json",
+          "field_path": "$.amino_acid_substitution_properties.wild_type_residue_name",
+          "source_uri": null,
+          "source_label": null,
+          "source_version": null,
+          "metadata": {
+            "role": "report_metric",
+            "metric_name": "wild_type_residue_name"
+          }
+        },
+        {
+          "evidence_id": "report-4-metric-3",
+          "source_kind": "report",
+          "inference_level": "direct",
+          "turn_id": 1,
+          "plan_id": 1,
+          "artifact_type": "mut_integrate_report_json",
+          "source_tool": "enzywizard-mut-integrate",
+          "side": "shared",
+          "path": "turn_001/plan_001/04_mut_integrate/mut/mut_integrate_report_wt_structure_to_mutant_structure.json",
+          "field_path": "$.amino_acid_substitution_properties.mutant_residue_name",
+          "source_uri": null,
+          "source_label": null,
+          "source_version": null,
+          "metadata": {
+            "role": "report_metric",
+            "metric_name": "mutant_residue_name"
+          }
+        },
+        {
+          "evidence_id": "report-4-metric-4",
+          "source_kind": "report",
+          "inference_level": "direct",
+          "turn_id": 1,
+          "plan_id": 1,
+          "artifact_type": "mut_integrate_report_json",
+          "source_tool": "enzywizard-mut-integrate",
+          "side": "shared",
+          "path": "turn_001/plan_001/04_mut_integrate/mut/mut_integrate_report_wt_structure_to_mutant_structure.json",
+          "field_path": "$.amino_acid_substitution_properties.wild_type_residue_root_mean_square_fluctuation",
+          "source_uri": null,
+          "source_label": null,
+          "source_version": null,
+          "metadata": {
+            "role": "report_metric",
+            "metric_name": "wild_type_residue_root_mean_square_fluctuation"
+          }
+        },
+        {
+          "evidence_id": "report-4-metric-5",
+          "source_kind": "report",
+          "inference_level": "direct",
+          "turn_id": 1,
+          "plan_id": 1,
+          "artifact_type": "mut_integrate_report_json",
+          "source_tool": "enzywizard-mut-integrate",
+          "side": "shared",
+          "path": "turn_001/plan_001/04_mut_integrate/mut/mut_integrate_report_wt_structure_to_mutant_structure.json",
+          "field_path": "$.amino_acid_substitution_properties.mutant_residue_root_mean_square_fluctuation",
+          "source_uri": null,
+          "source_label": null,
+          "source_version": null,
+          "metadata": {
+            "role": "report_metric",
+            "metric_name": "mutant_residue_root_mean_square_fluctuation"
+          }
+        },
+        {
+          "evidence_id": "report-4-metric-6",
+          "source_kind": "report",
+          "inference_level": "calculated",
+          "turn_id": 1,
+          "plan_id": 1,
+          "artifact_type": "mut_integrate_report_json",
+          "source_tool": "enzywizard-mut-integrate",
+          "side": "shared",
+          "path": "turn_001/plan_001/04_mut_integrate/mut/mut_integrate_report_wt_structure_to_mutant_structure.json",
+          "field_path": "$.wild_type_integrated_graph",
+          "source_uri": null,
+          "source_label": null,
+          "source_version": null,
+          "metadata": {
+            "role": "report_metric",
+            "metric_name": "wild_type_integrated_graph_count"
+          }
+        },
+        {
+          "evidence_id": "report-4-metric-7",
+          "source_kind": "report",
+          "inference_level": "calculated",
+          "turn_id": 1,
+          "plan_id": 1,
+          "artifact_type": "mut_integrate_report_json",
+          "source_tool": "enzywizard-mut-integrate",
+          "side": "shared",
+          "path": "turn_001/plan_001/04_mut_integrate/mut/mut_integrate_report_wt_structure_to_mutant_structure.json",
+          "field_path": "$.mutant_integrated_graph",
+          "source_uri": null,
+          "source_label": null,
+          "source_version": null,
+          "metadata": {
+            "role": "report_metric",
+            "metric_name": "mutant_integrated_graph_count"
+          }
+        },
+        {
+          "evidence_id": "report-4-metric-8",
+          "source_kind": "report",
+          "inference_level": "calculated",
+          "turn_id": 1,
+          "plan_id": 1,
+          "artifact_type": "mut_integrate_report_json",
+          "source_tool": "enzywizard-mut-integrate",
+          "side": "shared",
+          "path": "turn_001/plan_001/04_mut_integrate/mut/mut_integrate_report_wt_structure_to_mutant_structure.json",
+          "field_path": "$.wild_type_integrated_graph",
+          "source_uri": null,
+          "source_label": null,
+          "source_version": null,
+          "metadata": {
+            "role": "report_metric",
+            "metric_name": "wild_type_integrated_graph_node_count"
+          }
+        },
+        {
+          "evidence_id": "comparison-1",
+          "source_kind": "report",
+          "inference_level": "calculated",
+          "turn_id": 1,
+          "plan_id": 1,
+          "artifact_type": "flexibility_report_json",
+          "source_tool": "enzywizard-flexibility",
+          "side": "shared",
+          "path": null,
+          "field_path": "residue_root_mean_square_fluctuation_mean",
+          "source_uri": null,
+          "source_label": null,
+          "source_version": null,
+          "metadata": {
+            "source_metric_evidence_ids": [
+              "report-2-metric-1",
+              "report-3-metric-1"
+            ],
+            "source_field_paths": [
+              "$.protein_flexibility[*].residue_root_mean_square_fluctuation",
+              "$.protein_flexibility[*].residue_root_mean_square_fluctuation"
+            ]
+          }
+        },
+        {
+          "evidence_id": "comparison-2",
+          "source_kind": "report",
+          "inference_level": "calculated",
+          "turn_id": 1,
+          "plan_id": 1,
+          "artifact_type": "flexibility_report_json",
+          "source_tool": "enzywizard-flexibility",
+          "side": "shared",
+          "path": null,
+          "field_path": "residue_root_mean_square_fluctuation_max",
+          "source_uri": null,
+          "source_label": null,
+          "source_version": null,
+          "metadata": {
+            "source_metric_evidence_ids": [
+              "report-2-metric-2",
+              "report-3-metric-2"
+            ],
+            "source_field_paths": [
+              "$.protein_flexibility[*].residue_root_mean_square_fluctuation",
+              "$.protein_flexibility[*].residue_root_mean_square_fluctuation"
+            ]
+          }
+        },
+        {
+          "evidence_id": "comparison-3",
+          "source_kind": "report",
+          "inference_level": "calculated",
+          "turn_id": 1,
+          "plan_id": 1,
+          "artifact_type": "flexibility_report_json",
+          "source_tool": "enzywizard-flexibility",
+          "side": "shared",
+          "path": null,
+          "field_path": "protein_flexibility_count",
+          "source_uri": null,
+          "source_label": null,
+          "source_version": null,
+          "metadata": {
+            "source_metric_evidence_ids": [
+              "report-2-metric-3",
+              "report-3-metric-3"
+            ],
+            "source_field_paths": [
+              "$.protein_flexibility",
+              "$.protein_flexibility"
+            ]
+          }
+        },
+        {
+          "evidence_id": "comparison-4",
+          "source_kind": "report",
+          "inference_level": "calculated",
+          "turn_id": 1,
+          "plan_id": 1,
+          "artifact_type": "flexibility_report_json",
+          "source_tool": "enzywizard-flexibility",
+          "side": "shared",
+          "path": null,
+          "field_path": "residue_root_mean_square_fluctuation_min",
+          "source_uri": null,
+          "source_label": null,
+          "source_version": null,
+          "metadata": {
+            "source_metric_evidence_ids": [
+              "report-2-metric-4",
+              "report-3-metric-4"
+            ],
+            "source_field_paths": [
+              "$.protein_flexibility[*].residue_root_mean_square_fluctuation",
+              "$.protein_flexibility[*].residue_root_mean_square_fluctuation"
+            ]
+          }
+        },
+        {
+          "evidence_id": "fair-term-1",
+          "source_kind": "knowledge_base",
+          "inference_level": "direct",
+          "turn_id": 1,
+          "plan_id": 1,
+          "artifact_type": null,
+          "source_tool": null,
+          "side": null,
+          "path": null,
+          "field_path": "description",
+          "source_uri": "https://goldbook.iupac.org/terms/view/A00279",
+          "source_label": "residue",
+          "source_version": "a1d83733a6447dc6f7347fd71ada1b4e20a34fe5b15509ee594ed8d19e30dd1f",
+          "metadata": {
+            "role": "terminology_definition",
+            "stage": "analysis.scientific_narrative",
+            "source_documents": [
+              "enzywizard-aaprops",
+              "enzywizard-batch",
+              "enzywizard-clean",
+              "enzywizard-conservation",
+              "enzywizard-disorder",
+              "enzywizard-embedding",
+              "enzywizard-flexibility",
+              "enzywizard-hydrocluster",
+              "enzywizard-integrate",
+              "enzywizard-interaction",
+              "enzywizard-mut-batch",
+              "enzywizard-mut-clean",
+              "enzywizard-mut-integrate",
+              "enzywizard-pocket"
+            ],
+            "related_tools": [
+              "enzywizard-aaprops",
+              "enzywizard-batch",
+              "enzywizard-clean",
+              "enzywizard-conservation",
+              "enzywizard-disorder",
+              "enzywizard-embedding",
+              "enzywizard-flexibility",
+              "enzywizard-hydrocluster",
+              "enzywizard-integrate",
+              "enzywizard-interaction",
+              "enzywizard-mut-batch",
+              "enzywizard-mut-clean",
+              "enzywizard-mut-integrate",
+              "enzywizard-pocket"
+            ]
+          }
+        },
+        {
+          "evidence_id": "fair-term-2",
+          "source_kind": "knowledge_base",
+          "inference_level": "direct",
+          "turn_id": 1,
+          "plan_id": 1,
+          "artifact_type": null,
+          "source_tool": null,
+          "side": null,
+          "path": null,
+          "field_path": "description",
+          "source_uri": "https://manual.gromacs.org/current/onlinehelp/gmx-rmsf.html",
+          "source_label": "root mean square fluctuation",
+          "source_version": "a1d83733a6447dc6f7347fd71ada1b4e20a34fe5b15509ee594ed8d19e30dd1f",
+          "metadata": {
+            "role": "terminology_definition",
+            "stage": "analysis.scientific_narrative",
+            "source_documents": [
+              "enzywizard-batch",
+              "enzywizard-flexibility",
+              "enzywizard-integrate",
+              "enzywizard-mut-batch",
+              "enzywizard-mut-integrate"
+            ],
+            "related_tools": [
+              "enzywizard-batch",
+              "enzywizard-flexibility",
+              "enzywizard-integrate",
+              "enzywizard-mut-batch",
+              "enzywizard-mut-integrate"
+            ]
+          }
+        },
+        {
+          "evidence_id": "fair-term-3",
+          "source_kind": "knowledge_base",
+          "inference_level": "direct",
+          "turn_id": 1,
+          "plan_id": 1,
+          "artifact_type": null,
+          "source_tool": null,
+          "side": null,
+          "path": null,
+          "field_path": "description",
+          "source_uri": "https://www.genome.gov/11511688/teaching-guide-for-life-in-the-lab",
+          "source_label": "wild-type",
+          "source_version": "a1d83733a6447dc6f7347fd71ada1b4e20a34fe5b15509ee594ed8d19e30dd1f",
+          "metadata": {
+            "role": "terminology_definition",
+            "stage": "analysis.scientific_narrative",
+            "source_documents": [
+              "enzywizard-mut-batch",
+              "enzywizard-mut-clean",
+              "enzywizard-mut-integrate"
+            ],
+            "related_tools": [
+              "enzywizard-mut-batch",
+              "enzywizard-mut-clean",
+              "enzywizard-mut-integrate"
+            ]
+          }
+        },
+        {
+          "evidence_id": "fair-term-4",
+          "source_kind": "knowledge_base",
+          "inference_level": "direct",
+          "turn_id": 1,
+          "plan_id": 1,
+          "artifact_type": null,
+          "source_tool": null,
+          "side": null,
+          "path": null,
+          "field_path": "description",
+          "source_uri": "http://purl.obolibrary.org/obo/CHEBI_17822",
+          "source_label": "serine",
+          "source_version": "a1d83733a6447dc6f7347fd71ada1b4e20a34fe5b15509ee594ed8d19e30dd1f",
+          "metadata": {
+            "role": "terminology_definition",
+            "stage": "analysis.scientific_narrative",
+            "source_documents": [
+              "enzywizard-aaprops",
+              "enzywizard-batch",
+              "enzywizard-integrate",
+              "enzywizard-mut-batch",
+              "enzywizard-mut-integrate"
+            ],
+            "related_tools": [
+              "enzywizard-aaprops",
+              "enzywizard-batch",
+              "enzywizard-integrate",
+              "enzywizard-mut-batch",
+              "enzywizard-mut-integrate"
+            ]
+          }
+        },
+        {
+          "evidence_id": "fair-term-5",
+          "source_kind": "knowledge_base",
+          "inference_level": "direct",
+          "turn_id": 1,
+          "plan_id": 1,
+          "artifact_type": null,
+          "source_tool": null,
+          "side": null,
+          "path": null,
+          "field_path": "description",
+          "source_uri": "https://www.genome.gov/11511688/teaching-guide-for-life-in-the-lab",
+          "source_label": "mutant",
+          "source_version": "a1d83733a6447dc6f7347fd71ada1b4e20a34fe5b15509ee594ed8d19e30dd1f",
+          "metadata": {
+            "role": "terminology_definition",
+            "stage": "analysis.scientific_narrative",
+            "source_documents": [
+              "enzywizard-mut-batch",
+              "enzywizard-mut-clean",
+              "enzywizard-mut-integrate"
+            ],
+            "related_tools": [
+              "enzywizard-mut-batch",
+              "enzywizard-mut-clean",
+              "enzywizard-mut-integrate"
+            ]
+          }
+        },
+        {
+          "evidence_id": "fair-term-6",
+          "source_kind": "knowledge_base",
+          "inference_level": "direct",
+          "turn_id": 1,
+          "plan_id": 1,
+          "artifact_type": null,
+          "source_tool": null,
+          "side": null,
+          "path": null,
+          "field_path": "description",
+          "source_uri": "http://purl.obolibrary.org/obo/CHEBI_22653",
+          "source_label": "asparagine",
+          "source_version": "a1d83733a6447dc6f7347fd71ada1b4e20a34fe5b15509ee594ed8d19e30dd1f",
+          "metadata": {
+            "role": "terminology_definition",
+            "stage": "analysis.scientific_narrative",
+            "source_documents": [
+              "enzywizard-aaprops",
+              "enzywizard-batch",
+              "enzywizard-integrate",
+              "enzywizard-mut-batch",
+              "enzywizard-mut-integrate"
+            ],
+            "related_tools": [
+              "enzywizard-aaprops",
+              "enzywizard-batch",
+              "enzywizard-integrate",
+              "enzywizard-mut-batch",
+              "enzywizard-mut-integrate"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "turn_001/plan_001/01_mut_clean/cleaned_wt_structure.cif",
+      "exists": true,
+      "size_bytes": 651340,
+      "sha256": "62669449b9e99ed0bf46fe7868e098fbc4d0aa1f0b15506aaebf2332d81f8835",
+      "turn_id": 1,
+      "plan_id": 1,
+      "artifact_type": "wt_cleaned_structure_cif",
+      "source_tool": "enzywizard-mut-clean",
+      "side": "wt"
+    },
+    {
+      "path": "turn_001/plan_001/01_mut_clean/cleaned_wt_structure.pdb",
+      "exists": true,
+      "size_bytes": 418362,
+      "sha256": "8426b5a3fb1ad7b8bec7efc59ddf01bfcd0602dc11f69bd2872e7e393c40617a",
+      "turn_id": 1,
+      "plan_id": 1,
+      "artifact_type": "wt_cleaned_structure_pdb",
+      "source_tool": "enzywizard-mut-clean",
+      "side": "wt"
+    },
+    {
+      "path": "turn_001/plan_001/01_mut_clean/cleaned_wt_structure.fasta",
+      "exists": true,
+      "size_bytes": 346,
+      "sha256": "028db8595999321ef54568541041832b69c5950a6da6f50d5f08f5fc0e688185",
+      "turn_id": 1,
+      "plan_id": 1,
+      "artifact_type": "wt_cleaned_sequence_fasta",
+      "source_tool": "enzywizard-mut-clean",
+      "side": "wt"
+    },
+    {
+      "path": "turn_001/plan_001/01_mut_clean/cleaned_mutant_structure.cif",
+      "exists": true,
+      "size_bytes": 651718,
+      "sha256": "c3112e8cb4edab31abf8b5845ad013ad2d998d75889000b4976bfd24f53f5284",
+      "turn_id": 1,
+      "plan_id": 1,
+      "artifact_type": "mut_cleaned_structure_cif",
+      "source_tool": "enzywizard-mut-clean",
+      "side": "mut"
+    },
+    {
+      "path": "turn_001/plan_001/01_mut_clean/cleaned_mutant_structure.pdb",
+      "exists": true,
+      "size_bytes": 418605,
+      "sha256": "e808934bcb429636ed24ee9795a6047f6edb4c18d9b5a5e0dc3f830cf28fcd5f",
+      "turn_id": 1,
+      "plan_id": 1,
+      "artifact_type": "mut_cleaned_structure_pdb",
+      "source_tool": "enzywizard-mut-clean",
+      "side": "mut"
+    },
+    {
+      "path": "turn_001/plan_001/01_mut_clean/cleaned_mutant_structure.fasta",
+      "exists": true,
+      "size_bytes": 350,
+      "sha256": "41cc53b6dc070f9f47b990b0e0ae4dcab7bbeba4d3aafe8eafa25187349b690d",
+      "turn_id": 1,
+      "plan_id": 1,
+      "artifact_type": "mut_cleaned_sequence_fasta",
+      "source_tool": "enzywizard-mut-clean",
+      "side": "mut"
+    },
+    {
+      "path": "turn_001/plan_001/01_mut_clean/mut_clean_report_wt_structure_to_mutant_structure.json",
+      "exists": true,
+      "size_bytes": 172701,
+      "sha256": "498c6ca312b1667faf46e8de5077e7756dd6019a662f48e0e7e7a4bfbec2ee60",
+      "turn_id": 1,
+      "plan_id": 1,
+      "artifact_type": "mut_clean_report_json",
+      "source_tool": "enzywizard-mut-clean",
+      "side": "shared"
+    },
+    {
+      "path": "turn_001/plan_001/01_mut_clean/log.txt",
+      "exists": true,
+      "size_bytes": 2447,
+      "sha256": "f393689b6195fc485102c58829201a2b137b7034c736e535866d4dbcae59c4cd",
+      "turn_id": 1,
+      "plan_id": 1,
+      "artifact_type": "log_file",
+      "source_tool": "enzywizard-mut-clean",
+      "side": "shared"
+    },
+    {
+      "path": "turn_001/plan_001/01_mut_clean/stdout.txt",
+      "exists": true,
+      "size_bytes": 2411,
+      "sha256": "70edbd334685d8fabc1087756afc5af6c3382f5538e6b80b87bd5a42dd8cb07a",
+      "turn_id": 1,
+      "plan_id": 1,
+      "artifact_type": "agent_stdout_log",
+      "source_tool": "enzywizard-mut-clean",
+      "side": "shared"
+    },
+    {
+      "path": "turn_001/plan_001/01_mut_clean/stderr.txt",
+      "exists": true,
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "turn_id": 1,
+      "plan_id": 1,
+      "artifact_type": "agent_stderr_log",
+      "source_tool": "enzywizard-mut-clean",
+      "side": "shared"
+    },
+    {
+      "path": "turn_001/plan_001/02_flexibility_wt/flexibility_report_cleaned_wt_structure.json",
+      "exists": true,
+      "size_bytes": 44222,
+      "sha256": "524d4f94de25aa44018ece419dedf812c9c6f28c659ce5c1b673c5c378e944cd",
+      "turn_id": 1,
+      "plan_id": 1,
+      "artifact_type": "flexibility_report_json",
+      "source_tool": "enzywizard-flexibility",
+      "side": "wt"
+    },
+    {
+      "path": "turn_001/plan_001/02_flexibility_wt/log.txt",
+      "exists": true,
+      "size_bytes": 776,
+      "sha256": "63bc9c662baad06ab1fd1041e052234a48d9b20bf5ac77d687abfc8418f851bc",
+      "turn_id": 1,
+      "plan_id": 1,
+      "artifact_type": "log_file",
+      "source_tool": "enzywizard-flexibility",
+      "side": "wt"
+    },
+    {
+      "path": "turn_001/plan_001/02_flexibility_wt/stdout.txt",
+      "exists": true,
+      "size_bytes": 768,
+      "sha256": "12e8b4e33c9b352115980e4d73a02537483f31afc85e16950839c78b6cb62fca",
+      "turn_id": 1,
+      "plan_id": 1,
+      "artifact_type": "agent_stdout_log",
+      "source_tool": "enzywizard-flexibility",
+      "side": "wt"
+    },
+    {
+      "path": "turn_001/plan_001/02_flexibility_wt/stderr.txt",
+      "exists": true,
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "turn_id": 1,
+      "plan_id": 1,
+      "artifact_type": "agent_stderr_log",
+      "source_tool": "enzywizard-flexibility",
+      "side": "wt"
+    },
+    {
+      "path": "turn_001/plan_001/03_flexibility_mut/flexibility_report_cleaned_mutant_structure.json",
+      "exists": true,
+      "size_bytes": 44209,
+      "sha256": "727958bc68915706f06d5b3f7f4e4e3724e81a5b38b53d1ef0d5f39853c91142",
+      "turn_id": 1,
+      "plan_id": 1,
+      "artifact_type": "flexibility_report_json",
+      "source_tool": "enzywizard-flexibility",
+      "side": "mut"
+    },
+    {
+      "path": "turn_001/plan_001/03_flexibility_mut/log.txt",
+      "exists": true,
+      "size_bytes": 789,
+      "sha256": "1b61fea901a1184fb1fd2a6f05f9fc5f57fd2d80ce352d3b4dad277b17b09b6c",
+      "turn_id": 1,
+      "plan_id": 1,
+      "artifact_type": "log_file",
+      "source_tool": "enzywizard-flexibility",
+      "side": "mut"
+    },
+    {
+      "path": "turn_001/plan_001/03_flexibility_mut/stdout.txt",
+      "exists": true,
+      "size_bytes": 781,
+      "sha256": "66ccf5e00e383a754f4a6ad35fd2e0de2de91778d6a24747692bf96b3edf1da4",
+      "turn_id": 1,
+      "plan_id": 1,
+      "artifact_type": "agent_stdout_log",
+      "source_tool": "enzywizard-flexibility",
+      "side": "mut"
+    },
+    {
+      "path": "turn_001/plan_001/03_flexibility_mut/stderr.txt",
+      "exists": true,
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "turn_id": 1,
+      "plan_id": 1,
+      "artifact_type": "agent_stderr_log",
+      "source_tool": "enzywizard-flexibility",
+      "side": "mut"
+    },
+    {
+      "path": "turn_001/plan_001/04_mut_integrate/mut/mut_integrate_report_wt_structure_to_mutant_structure.json",
+      "exists": true,
+      "size_bytes": 528,
+      "sha256": "3e8b0a3c575dbee1f8ad265f900174f7cd7866781a6acaff8654f43f1b937d4c",
+      "turn_id": 1,
+      "plan_id": 1,
+      "artifact_type": "mut_integrate_report_json",
+      "source_tool": "enzywizard-mut-integrate",
+      "side": "shared"
+    },
+    {
+      "path": "turn_001/plan_001/04_mut_integrate/wt/mut_integrate_report_wt_structure_to_mutant_structure.json",
+      "exists": true,
+      "size_bytes": 528,
+      "sha256": "3e8b0a3c575dbee1f8ad265f900174f7cd7866781a6acaff8654f43f1b937d4c",
+      "turn_id": 1,
+      "plan_id": 1,
+      "artifact_type": "mut_integrate_report_json",
+      "source_tool": "enzywizard-mut-integrate",
+      "side": "shared"
+    },
+    {
+      "path": "turn_001/plan_001/04_mut_integrate/wt/wt_integrate_nodes_wt_structure.json",
+      "exists": true,
+      "size_bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "turn_id": 1,
+      "plan_id": 1,
+      "artifact_type": "wt_integrate_nodes_json",
+      "source_tool": "enzywizard-mut-integrate",
+      "side": "wt"
+    },
+    {
+      "path": "turn_001/plan_001/04_mut_integrate/wt/wt_integrate_edges_wt_structure.json",
+      "exists": true,
+      "size_bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "turn_id": 1,
+      "plan_id": 1,
+      "artifact_type": "wt_integrate_edges_json",
+      "source_tool": "enzywizard-mut-integrate",
+      "side": "wt"
+    },
+    {
+      "path": "turn_001/plan_001/04_mut_integrate/mut/mut_integrate_nodes_mutant_structure.json",
+      "exists": true,
+      "size_bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "turn_id": 1,
+      "plan_id": 1,
+      "artifact_type": "mut_integrate_nodes_json",
+      "source_tool": "enzywizard-mut-integrate",
+      "side": "mut"
+    },
+    {
+      "path": "turn_001/plan_001/04_mut_integrate/mut/mut_integrate_edges_mutant_structure.json",
+      "exists": true,
+      "size_bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "turn_id": 1,
+      "plan_id": 1,
+      "artifact_type": "mut_integrate_edges_json",
+      "source_tool": "enzywizard-mut-integrate",
+      "side": "mut"
+    },
+    {
+      "path": "turn_001/plan_001/04_mut_integrate/mut/log.txt",
+      "exists": true,
+      "size_bytes": 2846,
+      "sha256": "a73a035c7f2d6588b63f3a9ab449bd9a308c61666dbbe4d9f37db83c41055102",
+      "turn_id": 1,
+      "plan_id": 1,
+      "artifact_type": "log_file",
+      "source_tool": "enzywizard-mut-integrate",
+      "side": "shared"
+    },
+    {
+      "path": "turn_001/plan_001/04_mut_integrate/wt/log.txt",
+      "exists": true,
+      "size_bytes": 2846,
+      "sha256": "a73a035c7f2d6588b63f3a9ab449bd9a308c61666dbbe4d9f37db83c41055102",
+      "turn_id": 1,
+      "plan_id": 1,
+      "artifact_type": "log_file",
+      "source_tool": "enzywizard-mut-integrate",
+      "side": "shared"
+    },
+    {
+      "path": "turn_001/plan_001/04_mut_integrate/stdout.txt",
+      "exists": true,
+      "size_bytes": 2802,
+      "sha256": "3c6dc98846a099302107989649facf47b48aa84a42b83ea1c9ef4bf06901b6a4",
+      "turn_id": 1,
+      "plan_id": 1,
+      "artifact_type": "agent_stdout_log",
+      "source_tool": "enzywizard-mut-integrate",
+      "side": "shared"
+    },
+    {
+      "path": "turn_001/plan_001/04_mut_integrate/stderr.txt",
+      "exists": true,
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "turn_id": 1,
+      "plan_id": 1,
+      "artifact_type": "agent_stderr_log",
+      "source_tool": "enzywizard-mut-integrate",
+      "side": "shared"
+    }
+  ]
+}

@@ -66,7 +66,7 @@ def add_agent_parser(parser: ArgumentParser) -> None:
     parser.add_argument("--mut_msa_file", default=None, help="Optional mutant MSA file. Requires --structure_file.")
     parser.add_argument("--substrate_name", default=None, help="Optional single substrate name or SMILES string. Requires --structure_file.")
     parser.add_argument("--amino_acid_substitution", default=None, help="Optional single amino acid substitution such as A123V. Requires --structure_file and --mut_structure_file.")
-    parser.add_argument("--max_turns", type=int, default=3, help="Maximum agent turns (default: 3).")
+    parser.add_argument("--max_turns", type=int, default=24, help="Maximum agent turns (default: %(default)s).")
 
     # 标准模型参数默认为 None，因此不会向不支持它们的服务端发送。
     parser.add_argument("--temperature", type=float, default=None, help="Optional sampling temperature. Omitted by default.")
@@ -105,9 +105,9 @@ def add_agent_parser(parser: ArgumentParser) -> None:
     )
 
     # 这些上限约束整个会话；传入 0 表示禁用对应预算上限。
-    parser.add_argument("--max_llm_calls", type=int, default=64, help="Maximum LLM calls per session; 0 disables the limit (default: 64).")
-    parser.add_argument("--max_input_tokens", type=int, default=500000, help="Maximum cumulative input tokens; 0 disables the limit.")
-    parser.add_argument("--max_output_tokens", type=int, default=128000, help="Maximum cumulative output tokens; 0 disables the limit.")
+    parser.add_argument("--max_llm_calls", type=int, default=256, help="Maximum LLM calls per session; 0 disables the limit (default: %(default)s).")
+    parser.add_argument("--max_input_tokens", type=int, default=1_500_000, help="Maximum cumulative input tokens; 0 disables the limit (default: %(default)s).")
+    parser.add_argument("--max_output_tokens", type=int, default=256_000, help="Maximum cumulative output tokens; 0 disables the limit (default: %(default)s).")
     parser.add_argument("--session_timeout_seconds", type=float, default=21600.0, help="Whole-session runtime limit; 0 disables the limit (default: 21600).")
     parser.add_argument("--tool_timeout_seconds", type=float, default=3600.0, help="Timeout for each tool subprocess; 0 disables the limit (default: 3600).")
 

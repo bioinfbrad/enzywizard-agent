@@ -1,0 +1,10 @@
+[2026-12-01 19:36:44] [INFO] Clean processing started: $HOME/Python_Pro/enzywizard_tools/enzywizard-agent/examples/input/1MXT/structure.cif
+[2026-12-01 19:36:44] [INFO] Protein name resolved: structure
+[2026-12-01 19:36:45] [INFO] PDBFixer loaded
+[2026-12-01 19:36:45] [INFO] Cleaning started
+[2026-12-01 19:37:12] [INFO] Cleaned CIF saved: $HOME/Python_Pro/enzywizard_tools/enzywizard-agent/examples/output/1MXT/session_996fa25fe2b3435ab6b79a35317d9048/turn_001/plan_001/01_clean/cleaned_structure.cif
+[2026-12-01 19:37:13] [INFO] Cleaned PDB saved: $HOME/Python_Pro/enzywizard_tools/enzywizard-agent/examples/output/1MXT/session_996fa25fe2b3435ab6b79a35317d9048/turn_001/plan_001/01_clean/cleaned_structure.pdb
+[2026-12-01 19:37:14] [INFO] Structure checked
+[2026-12-01 19:37:14] [INFO] Cleaned FASTA saved: $HOME/Python_Pro/enzywizard_tools/enzywizard-agent/examples/output/1MXT/session_996fa25fe2b3435ab6b79a35317d9048/turn_001/plan_001/01_clean/cleaned_structure.fasta
+[2026-12-01 19:37:14] [INFO] Report JSON saved: $HOME/Python_Pro/enzywizard_tools/enzywizard-agent/examples/output/1MXT/session_996fa25fe2b3435ab6b79a35317d9048/turn_001/plan_001/01_clean/clean_report_structure.json
+[2026-12-01 19:37:14] [INFO] Clean processing finished

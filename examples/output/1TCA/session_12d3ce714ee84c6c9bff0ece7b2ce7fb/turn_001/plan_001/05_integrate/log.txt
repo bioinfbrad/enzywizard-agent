@@ -1,0 +1,18 @@
+[2026-12-01 19:42:21] [INFO] Integrate processing started: input_dir=/home/wmk/Python_Pro/enzywizard_tools/enzywizard-agent/examples/output/1TCA/session_12d3ce714ee84c6c9bff0ece7b2ce7fb/turn_001/plan_001/05_integrate/input_reports
+[2026-12-01 19:42:21] [INFO] Loaded report: dock_report_cleaned_structure_4-nitrophenyl_butyrate.json (enzywizard_dock)
+[2026-12-01 19:42:21] [INFO] Loaded report: interaction_report_cleaned_structure_docked_4-nitrophenyl_butyrate.json (enzywizard_interaction)
+[2026-12-01 19:42:21] [INFO] Loaded report: substrate_report_4-nitrophenyl_butyrate.json (enzywizard_substrate)
+[2026-12-01 19:42:22] [WARNING] Failed to match substrate node by substrate_name: docked_4-nitrophenyl_butyrate
+[2026-12-01 19:42:22] [WARNING] Interaction node2 cannot be resolved. Edge skipped.
+[2026-12-01 19:42:22] [WARNING] Failed to match substrate node by substrate_name: docked_4-nitrophenyl_butyrate
+[2026-12-01 19:42:22] [WARNING] Interaction node2 cannot be resolved. Edge skipped.
+[2026-12-01 19:42:22] [WARNING] Failed to match substrate node by substrate_name: docked_4-nitrophenyl_butyrate
+[2026-12-01 19:42:22] [WARNING] Interaction node2 cannot be resolved. Edge skipped.
+[2026-12-01 19:42:22] [WARNING] Failed to match substrate node by substrate_name: docked_4-nitrophenyl_butyrate
+[2026-12-01 19:42:22] [WARNING] Interaction node2 cannot be resolved. Edge skipped.
+[2026-12-01 19:42:22] [WARNING] Failed to match substrate node by substrate_name: docked_4-nitrophenyl_butyrate
+[2026-12-01 19:42:22] [WARNING] Interaction node2 cannot be resolved. Edge skipped.
+[2026-12-01 19:42:22] [INFO] Report JSON saved: /home/wmk/Python_Pro/enzywizard_tools/enzywizard-agent/examples/output/1TCA/session_12d3ce714ee84c6c9bff0ece7b2ce7fb/turn_001/plan_001/05_integrate/integrate_report_structure.json
+[2026-12-01 19:42:22] [INFO] Node list JSON saved: /home/wmk/Python_Pro/enzywizard_tools/enzywizard-agent/examples/output/1TCA/session_12d3ce714ee84c6c9bff0ece7b2ce7fb/turn_001/plan_001/05_integrate/integrate_nodes_structure.json
+[2026-12-01 19:42:22] [INFO] Edge list JSON saved: /home/wmk/Python_Pro/enzywizard_tools/enzywizard-agent/examples/output/1TCA/session_12d3ce714ee84c6c9bff0ece7b2ce7fb/turn_001/plan_001/05_integrate/integrate_edges_structure.json
+[2026-12-01 19:42:22] [INFO] Integrate processing finished

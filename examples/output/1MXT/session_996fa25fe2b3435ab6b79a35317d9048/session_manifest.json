@@ -1,0 +1,2214 @@
+{
+  "manifest_schema_version": "2",
+  "agent_version": "0.1.0",
+  "session_id": "996fa25fe2b3435ab6b79a35317d9048",
+  "status": "completed",
+  "stop_reason": "graph_completed",
+  "started_at": "2026-12-01T19:36:11.470378+00:00",
+  "updated_at": "2026-12-01T19:38:20.729287+00:00",
+  "elapsed_seconds": 129.258905,
+  "current_turn_id": 2,
+  "current_plan_id": 1,
+  "model": {
+    "base_url": "https://api.openai.com/v1",
+    "model": "gpt-6-luna",
+    "temperature": null,
+    "max_completion_tokens": null,
+    "reasoning_effort": null,
+    "extra_body": null,
+    "timeout_seconds": 60.0,
+    "max_retries": 2,
+    "capability_check_enabled": true,
+    "ontology_mode": "retrieve",
+    "tool_recovery_mode": "safe",
+    "max_tool_recovery_attempts": 1,
+    "failure_diagnosis_mode": "hybrid"
+  },
+  "budgets": {
+    "max_turns": 2,
+    "max_llm_calls": 64,
+    "max_input_tokens": 500000,
+    "max_output_tokens": 128000,
+    "session_timeout_seconds": 21600.0,
+    "tool_timeout_seconds": 3600.0
+  },
+  "usage": {
+    "llm_call_count": 18,
+    "input_tokens": 28199,
+    "output_tokens": 2214,
+    "calls": [
+      {
+        "stage": "model_capability_check.routing",
+        "started_at": "2026-12-01T19:36:14.963259+00:00",
+        "duration_seconds": 9.113848872999824,
+        "status": "succeeded",
+        "input_tokens": 175,
+        "output_tokens": 42,
+        "total_tokens": 217,
+        "reasoning_tokens": 9,
+        "usage_quality": "exact",
+        "error_category": null
+      },
+      {
+        "stage": "model_capability_check.history_selection",
+        "started_at": "2026-12-01T19:36:24.079967+00:00",
+        "duration_seconds": 1.1422306800000115,
+        "status": "succeeded",
+        "input_tokens": 150,
+        "output_tokens": 38,
+        "total_tokens": 188,
+        "reasoning_tokens": 6,
+        "usage_quality": "exact",
+        "error_category": null
+      },
+      {
+        "stage": "model_capability_check.planning_structure",
+        "started_at": "2026-12-01T19:36:25.224289+00:00",
+        "duration_seconds": 0.972507219000363,
+        "status": "succeeded",
+        "input_tokens": 267,
+        "output_tokens": 54,
+        "total_tokens": 321,
+        "reasoning_tokens": 0,
+        "usage_quality": "exact",
+        "error_category": null
+      },
+      {
+        "stage": "routing.request",
+        "started_at": "2026-12-01T19:36:26.989241+00:00",
+        "duration_seconds": 1.460045548999915,
+        "status": "succeeded",
+        "input_tokens": 1310,
+        "output_tokens": 49,
+        "total_tokens": 1359,
+        "reasoning_tokens": 16,
+        "usage_quality": "exact",
+        "error_category": null
+      },
+      {
+        "stage": "routing.request_review",
+        "started_at": "2026-12-01T19:36:28.456307+00:00",
+        "duration_seconds": 0.9500635200001852,
+        "status": "succeeded",
+        "input_tokens": 836,
+        "output_tokens": 44,
+        "total_tokens": 880,
+        "reasoning_tokens": 11,
+        "usage_quality": "exact",
+        "error_category": null
+      },
+      {
+        "stage": "planning.intent_classification",
+        "started_at": "2026-12-01T19:36:29.472753+00:00",
+        "duration_seconds": 1.9324208689999978,
+        "status": "succeeded",
+        "input_tokens": 1220,
+        "output_tokens": 48,
+        "total_tokens": 1268,
+        "reasoning_tokens": 11,
+        "usage_quality": "exact",
+        "error_category": null
+      },
+      {
+        "stage": "planning.workflow_requirements",
+        "started_at": "2026-12-01T19:36:32.192136+00:00",
+        "duration_seconds": 1.258241377000104,
+        "status": "succeeded",
+        "input_tokens": 1713,
+        "output_tokens": 82,
+        "total_tokens": 1795,
+        "reasoning_tokens": 21,
+        "usage_quality": "exact",
+        "error_category": null
+      },
+      {
+        "stage": "planning.workflow_requirements_review",
+        "started_at": "2026-12-01T19:36:33.457787+00:00",
+        "duration_seconds": 1.5763109469999108,
+        "status": "succeeded",
+        "input_tokens": 1383,
+        "output_tokens": 98,
+        "total_tokens": 1481,
+        "reasoning_tokens": 22,
+        "usage_quality": "exact",
+        "error_category": null
+      },
+      {
+        "stage": "planning.parameter_extraction",
+        "started_at": "2026-12-01T19:36:36.871522+00:00",
+        "duration_seconds": 1.6032393410000623,
+        "status": "succeeded",
+        "input_tokens": 2514,
+        "output_tokens": 89,
+        "total_tokens": 2603,
+        "reasoning_tokens": 30,
+        "usage_quality": "exact",
+        "error_category": null
+      },
+      {
+        "stage": "analysis.scientific_narrative",
+        "started_at": "2026-12-01T19:37:15.557401+00:00",
+        "duration_seconds": 3.4640272119995643,
+        "status": "succeeded",
+        "input_tokens": 3061,
+        "output_tokens": 390,
+        "total_tokens": 3451,
+        "reasoning_tokens": 153,
+        "usage_quality": "exact",
+        "error_category": null
+      },
+      {
+        "stage": "routing.request",
+        "started_at": "2026-12-01T19:37:19.120545+00:00",
+        "duration_seconds": 1.422793669999919,
+        "status": "succeeded",
+        "input_tokens": 1501,
+        "output_tokens": 75,
+        "total_tokens": 1576,
+        "reasoning_tokens": 33,
+        "usage_quality": "exact",
+        "error_category": null
+      },
+      {
+        "stage": "routing.request_review",
+        "started_at": "2026-12-01T19:37:20.551678+00:00",
+        "duration_seconds": 2.7863738619998912,
+        "status": "succeeded",
+        "input_tokens": 1036,
+        "output_tokens": 148,
+        "total_tokens": 1184,
+        "reasoning_tokens": 106,
+        "usage_quality": "exact",
+        "error_category": null
+      },
+      {
+        "stage": "routing.history.artifact_selection.0",
+        "started_at": "2026-12-01T19:37:23.947862+00:00",
+        "duration_seconds": 1.2067991079998137,
+        "status": "succeeded",
+        "input_tokens": 591,
+        "output_tokens": 38,
+        "total_tokens": 629,
+        "reasoning_tokens": 8,
+        "usage_quality": "exact",
+        "error_category": null
+      },
+      {
+        "stage": "planning.intent_classification",
+        "started_at": "2026-12-01T19:37:25.181502+00:00",
+        "duration_seconds": 1.366773650000141,
+        "status": "succeeded",
+        "input_tokens": 1689,
+        "output_tokens": 68,
+        "total_tokens": 1757,
+        "reasoning_tokens": 21,
+        "usage_quality": "exact",
+        "error_category": null
+      },
+      {
+        "stage": "planning.workflow_requirements",
+        "started_at": "2026-12-01T19:37:27.142117+00:00",
+        "duration_seconds": 2.06532180899967,
+        "status": "succeeded",
+        "input_tokens": 1946,
+        "output_tokens": 89,
+        "total_tokens": 2035,
+        "reasoning_tokens": 25,
+        "usage_quality": "exact",
+        "error_category": null
+      },
+      {
+        "stage": "planning.workflow_requirements_review",
+        "started_at": "2026-12-01T19:37:29.222758+00:00",
+        "duration_seconds": 1.99300780700014,
+        "status": "succeeded",
+        "input_tokens": 1623,
+        "output_tokens": 128,
+        "total_tokens": 1751,
+        "reasoning_tokens": 58,
+        "usage_quality": "exact",
+        "error_category": null
+      },
+      {
+        "stage": "planning.parameter_extraction",
+        "started_at": "2026-12-01T19:37:33.914543+00:00",
+        "duration_seconds": 1.7276132019997021,
+        "status": "succeeded",
+        "input_tokens": 3270,
+        "output_tokens": 112,
+        "total_tokens": 3382,
+        "reasoning_tokens": 48,
+        "usage_quality": "exact",
+        "error_category": null
+      },
+      {
+        "stage": "analysis.scientific_narrative",
+        "started_at": "2026-12-01T19:38:15.670270+00:00",
+        "duration_seconds": 5.031584827000188,
+        "status": "succeeded",
+        "input_tokens": 3914,
+        "output_tokens": 622,
+        "total_tokens": 4536,
+        "reasoning_tokens": 378,
+        "usage_quality": "exact",
+        "error_category": null
+      }
+    ]
+  },
+  "model_capability": {
+    "status": "passed",
+    "chat_completions": true,
+    "system_messages": true,
+    "strict_structured_output": true,
+    "token_usage_available": true,
+    "checked_at": "2026-12-01T19:36:26.197056+00:00",
+    "detail": "OpenAI-compatible Chat Completions and routing, history-selection, and planning-structure strict JSON Schema probes passed.",
+    "cached": false
+  },
+  "errors": [],
+  "runtime_metadata": {
+    "knowledge_retrieval": [
+      {
+        "timestamp": "2026-12-01T19:36:26.988236+00:00",
+        "stage": "routing.request",
+        "mode": "retrieve",
+        "knowledge_base_sha256": "a1d83733a6447dc6f7347fd71ada1b4e20a34fe5b15509ee594ed8d19e30dd1f",
+        "related_match_count": 0,
+        "query_character_count": 31,
+        "query_sources": [
+          "current_user_message"
+        ],
+        "matched_terms": [],
+        "injected_term_count": 0,
+        "injected_character_count": 0,
+        "estimated_input_tokens": 0,
+        "retrieval_duration_ms": 707.896,
+        "no_match_reason": "below_threshold"
+      },
+      {
+        "timestamp": "2026-12-01T19:36:28.456073+00:00",
+        "stage": "routing.request_review",
+        "mode": "retrieve",
+        "knowledge_base_sha256": "a1d83733a6447dc6f7347fd71ada1b4e20a34fe5b15509ee594ed8d19e30dd1f",
+        "related_match_count": 0,
+        "query_character_count": 31,
+        "query_sources": [
+          "current_user_message"
+        ],
+        "matched_terms": [],
+        "injected_term_count": 0,
+        "injected_character_count": 0,
+        "estimated_input_tokens": 0,
+        "retrieval_duration_ms": 3.927,
+        "no_match_reason": "below_threshold"
+      },
+      {
+        "timestamp": "2026-12-01T19:36:29.472582+00:00",
+        "stage": "planning.intent_classification",
+        "mode": "retrieve",
+        "knowledge_base_sha256": "a1d83733a6447dc6f7347fd71ada1b4e20a34fe5b15509ee594ed8d19e30dd1f",
+        "related_match_count": 0,
+        "query_character_count": 31,
+        "query_sources": [
+          "current_user_message"
+        ],
+        "matched_terms": [],
+        "injected_term_count": 0,
+        "injected_character_count": 0,
+        "estimated_input_tokens": 0,
+        "retrieval_duration_ms": 59.453,
+        "no_match_reason": "below_threshold"
+      },
+      {
+        "timestamp": "2026-12-01T19:36:32.191926+00:00",
+        "stage": "planning.workflow_requirements",
+        "mode": "retrieve",
+        "knowledge_base_sha256": "a1d83733a6447dc6f7347fd71ada1b4e20a34fe5b15509ee594ed8d19e30dd1f",
+        "related_match_count": 0,
+        "query_character_count": 31,
+        "query_sources": [
+          "current_user_message"
+        ],
+        "matched_terms": [],
+        "injected_term_count": 0,
+        "injected_character_count": 0,
+        "estimated_input_tokens": 0,
+        "retrieval_duration_ms": 4.235,
+        "no_match_reason": "below_threshold"
+      },
+      {
+        "timestamp": "2026-12-01T19:36:33.457573+00:00",
+        "stage": "planning.workflow_requirements_review",
+        "mode": "retrieve",
+        "knowledge_base_sha256": "a1d83733a6447dc6f7347fd71ada1b4e20a34fe5b15509ee594ed8d19e30dd1f",
+        "related_match_count": 0,
+        "query_character_count": 31,
+        "query_sources": [
+          "current_user_message"
+        ],
+        "matched_terms": [],
+        "injected_term_count": 0,
+        "injected_character_count": 0,
+        "estimated_input_tokens": 0,
+        "retrieval_duration_ms": 4.562,
+        "no_match_reason": "below_threshold"
+      },
+      {
+        "timestamp": "2026-12-01T19:36:36.871354+00:00",
+        "stage": "planning.parameter_extraction",
+        "mode": "retrieve",
+        "knowledge_base_sha256": "a1d83733a6447dc6f7347fd71ada1b4e20a34fe5b15509ee594ed8d19e30dd1f",
+        "related_match_count": 0,
+        "query_character_count": 31,
+        "query_sources": [
+          "current_user_message"
+        ],
+        "matched_terms": [],
+        "injected_term_count": 0,
+        "injected_character_count": 0,
+        "estimated_input_tokens": 0,
+        "retrieval_duration_ms": 25.049,
+        "no_match_reason": "below_threshold"
+      },
+      {
+        "timestamp": "2026-12-01T19:37:15.556959+00:00",
+        "stage": "analysis.scientific_narrative",
+        "mode": "retrieve",
+        "knowledge_base_sha256": "a1d83733a6447dc6f7347fd71ada1b4e20a34fe5b15509ee594ed8d19e30dd1f",
+        "related_match_count": 1,
+        "query_character_count": 51,
+        "query_sources": [
+          "current_user_message",
+          "stage_focus"
+        ],
+        "matched_terms": [
+          {
+            "term": "amino acid residue",
+            "uri": "https://goldbook.iupac.org/terms/view/A00279",
+            "description": "An amino-acid residue is the portion of an amino acid remaining after loss of the elements of water when amino acids combine to form a peptide.",
+            "source_documents": [
+              "enzywizard-aaprops",
+              "enzywizard-conservation"
+            ],
+            "related_tools": [
+              "enzywizard-aaprops",
+              "enzywizard-conservation"
+            ],
+            "usage_categories": [
+              "request_routing",
+              "history_query",
+              "workflow_planning",
+              "parameter_extraction",
+              "scientific_analysis"
+            ],
+            "score": 1.0,
+            "matched_field": "term",
+            "match_reason": "exact_value"
+          }
+        ],
+        "injected_term_count": 1,
+        "injected_character_count": 425,
+        "estimated_input_tokens": 107,
+        "retrieval_duration_ms": 80.678,
+        "no_match_reason": null
+      },
+      {
+        "timestamp": "2026-12-01T19:37:19.120295+00:00",
+        "stage": "routing.request",
+        "mode": "retrieve",
+        "knowledge_base_sha256": "a1d83733a6447dc6f7347fd71ada1b4e20a34fe5b15509ee594ed8d19e30dd1f",
+        "related_match_count": 1,
+        "query_character_count": 69,
+        "query_sources": [
+          "current_user_message"
+        ],
+        "matched_terms": [
+          {
+            "term": "residue",
+            "uri": "https://goldbook.iupac.org/terms/view/A00279",
+            "description": "An amino-acid residue is the portion of an amino acid remaining after loss of the elements of water during peptide formation.",
+            "source_documents": [
+              "enzywizard-aaprops",
+              "enzywizard-batch",
+              "enzywizard-clean",
+              "enzywizard-conservation",
+              "enzywizard-disorder",
+              "enzywizard-embedding",
+              "enzywizard-flexibility",
+              "enzywizard-hydrocluster",
+              "enzywizard-integrate",
+              "enzywizard-interaction",
+              "enzywizard-mut-batch",
+              "enzywizard-mut-clean",
+              "enzywizard-mut-integrate",
+              "enzywizard-pocket"
+            ],
+            "related_tools": [
+              "enzywizard-aaprops",
+              "enzywizard-batch",
+              "enzywizard-clean",
+              "enzywizard-conservation",
+              "enzywizard-disorder",
+              "enzywizard-embedding",
+              "enzywizard-flexibility",
+              "enzywizard-hydrocluster",
+              "enzywizard-integrate",
+              "enzywizard-interaction",
+              "enzywizard-mut-batch",
+              "enzywizard-mut-clean",
+              "enzywizard-mut-integrate",
+              "enzywizard-pocket"
+            ],
+            "usage_categories": [
+              "request_routing",
+              "history_query",
+              "workflow_planning",
+              "parameter_extraction",
+              "scientific_analysis"
+            ],
+            "score": 1.0,
+            "matched_field": "term",
+            "match_reason": "exact_phrase"
+          }
+        ],
+        "injected_term_count": 1,
+        "injected_character_count": 396,
+        "estimated_input_tokens": 99,
+        "retrieval_duration_ms": 3.876,
+        "no_match_reason": null
+      },
+      {
+        "timestamp": "2026-12-01T19:37:20.551405+00:00",
+        "stage": "routing.request_review",
+        "mode": "retrieve",
+        "knowledge_base_sha256": "a1d83733a6447dc6f7347fd71ada1b4e20a34fe5b15509ee594ed8d19e30dd1f",
+        "related_match_count": 1,
+        "query_character_count": 69,
+        "query_sources": [
+          "current_user_message"
+        ],
+        "matched_terms": [
+          {
+            "term": "residue",
+            "uri": "https://goldbook.iupac.org/terms/view/A00279",
+            "description": "An amino-acid residue is the portion of an amino acid remaining after loss of the elements of water during peptide formation.",
+            "source_documents": [
+              "enzywizard-aaprops",
+              "enzywizard-batch",
+              "enzywizard-clean",
+              "enzywizard-conservation",
+              "enzywizard-disorder",
+              "enzywizard-embedding",
+              "enzywizard-flexibility",
+              "enzywizard-hydrocluster",
+              "enzywizard-integrate",
+              "enzywizard-interaction",
+              "enzywizard-mut-batch",
+              "enzywizard-mut-clean",
+              "enzywizard-mut-integrate",
+              "enzywizard-pocket"
+            ],
+            "related_tools": [
+              "enzywizard-aaprops",
+              "enzywizard-batch",
+              "enzywizard-clean",
+              "enzywizard-conservation",
+              "enzywizard-disorder",
+              "enzywizard-embedding",
+              "enzywizard-flexibility",
+              "enzywizard-hydrocluster",
+              "enzywizard-integrate",
+              "enzywizard-interaction",
+              "enzywizard-mut-batch",
+              "enzywizard-mut-clean",
+              "enzywizard-mut-integrate",
+              "enzywizard-pocket"
+            ],
+            "usage_categories": [
+              "request_routing",
+              "history_query",
+              "workflow_planning",
+              "parameter_extraction",
+              "scientific_analysis"
+            ],
+            "score": 1.0,
+            "matched_field": "term",
+            "match_reason": "exact_phrase"
+          }
+        ],
+        "injected_term_count": 1,
+        "injected_character_count": 396,
+        "estimated_input_tokens": 99,
+        "retrieval_duration_ms": 4.792,
+        "no_match_reason": null
+      },
+      {
+        "timestamp": "2026-12-01T19:37:23.947577+00:00",
+        "stage": "routing.history.artifact_selection.0",
+        "mode": "retrieve",
+        "knowledge_base_sha256": "a1d83733a6447dc6f7347fd71ada1b4e20a34fe5b15509ee594ed8d19e30dd1f",
+        "related_match_count": 1,
+        "query_character_count": 144,
+        "query_sources": [
+          "current_user_message",
+          "stage_focus"
+        ],
+        "matched_terms": [
+          {
+            "term": "residue",
+            "uri": "https://goldbook.iupac.org/terms/view/A00279",
+            "description": "An amino-acid residue is the portion of an amino acid remaining after loss of the elements of water during peptide formation.",
+            "source_documents": [
+              "enzywizard-aaprops",
+              "enzywizard-batch",
+              "enzywizard-clean",
+              "enzywizard-conservation",
+              "enzywizard-disorder",
+              "enzywizard-embedding",
+              "enzywizard-flexibility",
+              "enzywizard-hydrocluster",
+              "enzywizard-integrate",
+              "enzywizard-interaction",
+              "enzywizard-mut-batch",
+              "enzywizard-mut-clean",
+              "enzywizard-mut-integrate",
+              "enzywizard-pocket"
+            ],
+            "related_tools": [
+              "enzywizard-aaprops",
+              "enzywizard-batch",
+              "enzywizard-clean",
+              "enzywizard-conservation",
+              "enzywizard-disorder",
+              "enzywizard-embedding",
+              "enzywizard-flexibility",
+              "enzywizard-hydrocluster",
+              "enzywizard-integrate",
+              "enzywizard-interaction",
+              "enzywizard-mut-batch",
+              "enzywizard-mut-clean",
+              "enzywizard-mut-integrate",
+              "enzywizard-pocket"
+            ],
+            "usage_categories": [
+              "request_routing",
+              "history_query",
+              "workflow_planning",
+              "parameter_extraction",
+              "scientific_analysis"
+            ],
+            "score": 1.0,
+            "matched_field": "term",
+            "match_reason": "exact_phrase"
+          }
+        ],
+        "injected_term_count": 1,
+        "injected_character_count": 396,
+        "estimated_input_tokens": 99,
+        "retrieval_duration_ms": 7.251,
+        "no_match_reason": null
+      },
+      {
+        "timestamp": "2026-12-01T19:37:25.181267+00:00",
+        "stage": "planning.intent_classification",
+        "mode": "retrieve",
+        "knowledge_base_sha256": "a1d83733a6447dc6f7347fd71ada1b4e20a34fe5b15509ee594ed8d19e30dd1f",
+        "related_match_count": 2,
+        "query_character_count": 424,
+        "query_sources": [
+          "current_user_message",
+          "stage_focus",
+          "referenced_history"
+        ],
+        "matched_terms": [
+          {
+            "term": "residue",
+            "uri": "https://goldbook.iupac.org/terms/view/A00279",
+            "description": "An amino-acid residue is the portion of an amino acid remaining after loss of the elements of water during peptide formation.",
+            "source_documents": [
+              "enzywizard-aaprops",
+              "enzywizard-batch",
+              "enzywizard-clean",
+              "enzywizard-conservation",
+              "enzywizard-disorder",
+              "enzywizard-embedding",
+              "enzywizard-flexibility",
+              "enzywizard-hydrocluster",
+              "enzywizard-integrate",
+              "enzywizard-interaction",
+              "enzywizard-mut-batch",
+              "enzywizard-mut-clean",
+              "enzywizard-mut-integrate",
+              "enzywizard-pocket"
+            ],
+            "related_tools": [
+              "enzywizard-aaprops",
+              "enzywizard-batch",
+              "enzywizard-clean",
+              "enzywizard-conservation",
+              "enzywizard-disorder",
+              "enzywizard-embedding",
+              "enzywizard-flexibility",
+              "enzywizard-hydrocluster",
+              "enzywizard-integrate",
+              "enzywizard-interaction",
+              "enzywizard-mut-batch",
+              "enzywizard-mut-clean",
+              "enzywizard-mut-integrate",
+              "enzywizard-pocket"
+            ],
+            "usage_categories": [
+              "request_routing",
+              "history_query",
+              "workflow_planning",
+              "parameter_extraction",
+              "scientific_analysis"
+            ],
+            "score": 1.0,
+            "matched_field": "term",
+            "match_reason": "exact_phrase"
+          },
+          {
+            "term": "hydrogen",
+            "uri": "http://purl.obolibrary.org/obo/CHEBI_18276",
+            "description": "Hydrogen is the chemical element with atomic number 1 and chemical symbol H.",
+            "source_documents": [
+              "enzywizard-clean",
+              "enzywizard-mut-clean"
+            ],
+            "related_tools": [
+              "enzywizard-clean",
+              "enzywizard-mut-clean"
+            ],
+            "usage_categories": [
+              "request_routing",
+              "history_query",
+              "workflow_planning",
+              "parameter_extraction",
+              "scientific_analysis"
+            ],
+            "score": 1.0,
+            "matched_field": "term",
+            "match_reason": "exact_phrase"
+          }
+        ],
+        "injected_term_count": 2,
+        "injected_character_count": 485,
+        "estimated_input_tokens": 122,
+        "retrieval_duration_ms": 19.823,
+        "no_match_reason": null
+      },
+      {
+        "timestamp": "2026-12-01T19:37:27.141830+00:00",
+        "stage": "planning.workflow_requirements",
+        "mode": "retrieve",
+        "knowledge_base_sha256": "a1d83733a6447dc6f7347fd71ada1b4e20a34fe5b15509ee594ed8d19e30dd1f",
+        "related_match_count": 2,
+        "query_character_count": 424,
+        "query_sources": [
+          "current_user_message",
+          "stage_focus",
+          "referenced_history"
+        ],
+        "matched_terms": [
+          {
+            "term": "residue",
+            "uri": "https://goldbook.iupac.org/terms/view/A00279",
+            "description": "An amino-acid residue is the portion of an amino acid remaining after loss of the elements of water during peptide formation.",
+            "source_documents": [
+              "enzywizard-aaprops",
+              "enzywizard-batch",
+              "enzywizard-clean",
+              "enzywizard-conservation",
+              "enzywizard-disorder",
+              "enzywizard-embedding",
+              "enzywizard-flexibility",
+              "enzywizard-hydrocluster",
+              "enzywizard-integrate",
+              "enzywizard-interaction",
+              "enzywizard-mut-batch",
+              "enzywizard-mut-clean",
+              "enzywizard-mut-integrate",
+              "enzywizard-pocket"
+            ],
+            "related_tools": [
+              "enzywizard-aaprops",
+              "enzywizard-batch",
+              "enzywizard-clean",
+              "enzywizard-conservation",
+              "enzywizard-disorder",
+              "enzywizard-embedding",
+              "enzywizard-flexibility",
+              "enzywizard-hydrocluster",
+              "enzywizard-integrate",
+              "enzywizard-interaction",
+              "enzywizard-mut-batch",
+              "enzywizard-mut-clean",
+              "enzywizard-mut-integrate",
+              "enzywizard-pocket"
+            ],
+            "usage_categories": [
+              "request_routing",
+              "history_query",
+              "workflow_planning",
+              "parameter_extraction",
+              "scientific_analysis"
+            ],
+            "score": 1.0,
+            "matched_field": "term",
+            "match_reason": "exact_phrase"
+          },
+          {
+            "term": "hydrogen",
+            "uri": "http://purl.obolibrary.org/obo/CHEBI_18276",
+            "description": "Hydrogen is the chemical element with atomic number 1 and chemical symbol H.",
+            "source_documents": [
+              "enzywizard-clean",
+              "enzywizard-mut-clean"
+            ],
+            "related_tools": [
+              "enzywizard-clean",
+              "enzywizard-mut-clean"
+            ],
+            "usage_categories": [
+              "request_routing",
+              "history_query",
+              "workflow_planning",
+              "parameter_extraction",
+              "scientific_analysis"
+            ],
+            "score": 1.0,
+            "matched_field": "term",
+            "match_reason": "exact_phrase"
+          }
+        ],
+        "injected_term_count": 2,
+        "injected_character_count": 485,
+        "estimated_input_tokens": 122,
+        "retrieval_duration_ms": 13.936,
+        "no_match_reason": null
+      },
+      {
+        "timestamp": "2026-12-01T19:37:29.222499+00:00",
+        "stage": "planning.workflow_requirements_review",
+        "mode": "retrieve",
+        "knowledge_base_sha256": "a1d83733a6447dc6f7347fd71ada1b4e20a34fe5b15509ee594ed8d19e30dd1f",
+        "related_match_count": 2,
+        "query_character_count": 424,
+        "query_sources": [
+          "current_user_message",
+          "stage_focus",
+          "referenced_history"
+        ],
+        "matched_terms": [
+          {
+            "term": "residue",
+            "uri": "https://goldbook.iupac.org/terms/view/A00279",
+            "description": "An amino-acid residue is the portion of an amino acid remaining after loss of the elements of water during peptide formation.",
+            "source_documents": [
+              "enzywizard-aaprops",
+              "enzywizard-batch",
+              "enzywizard-clean",
+              "enzywizard-conservation",
+              "enzywizard-disorder",
+              "enzywizard-embedding",
+              "enzywizard-flexibility",
+              "enzywizard-hydrocluster",
+              "enzywizard-integrate",
+              "enzywizard-interaction",
+              "enzywizard-mut-batch",
+              "enzywizard-mut-clean",
+              "enzywizard-mut-integrate",
+              "enzywizard-pocket"
+            ],
+            "related_tools": [
+              "enzywizard-aaprops",
+              "enzywizard-batch",
+              "enzywizard-clean",
+              "enzywizard-conservation",
+              "enzywizard-disorder",
+              "enzywizard-embedding",
+              "enzywizard-flexibility",
+              "enzywizard-hydrocluster",
+              "enzywizard-integrate",
+              "enzywizard-interaction",
+              "enzywizard-mut-batch",
+              "enzywizard-mut-clean",
+              "enzywizard-mut-integrate",
+              "enzywizard-pocket"
+            ],
+            "usage_categories": [
+              "request_routing",
+              "history_query",
+              "workflow_planning",
+              "parameter_extraction",
+              "scientific_analysis"
+            ],
+            "score": 1.0,
+            "matched_field": "term",
+            "match_reason": "exact_phrase"
+          },
+          {
+            "term": "hydrogen",
+            "uri": "http://purl.obolibrary.org/obo/CHEBI_18276",
+            "description": "Hydrogen is the chemical element with atomic number 1 and chemical symbol H.",
+            "source_documents": [
+              "enzywizard-clean",
+              "enzywizard-mut-clean"
+            ],
+            "related_tools": [
+              "enzywizard-clean",
+              "enzywizard-mut-clean"
+            ],
+            "usage_categories": [
+              "request_routing",
+              "history_query",
+              "workflow_planning",
+              "parameter_extraction",
+              "scientific_analysis"
+            ],
+            "score": 1.0,
+            "matched_field": "term",
+            "match_reason": "exact_phrase"
+          }
+        ],
+        "injected_term_count": 2,
+        "injected_character_count": 485,
+        "estimated_input_tokens": 122,
+        "retrieval_duration_ms": 13.059,
+        "no_match_reason": null
+      },
+      {
+        "timestamp": "2026-12-01T19:37:33.914279+00:00",
+        "stage": "planning.parameter_extraction",
+        "mode": "retrieve",
+        "knowledge_base_sha256": "a1d83733a6447dc6f7347fd71ada1b4e20a34fe5b15509ee594ed8d19e30dd1f",
+        "related_match_count": 2,
+        "query_character_count": 424,
+        "query_sources": [
+          "current_user_message",
+          "stage_focus",
+          "referenced_history"
+        ],
+        "matched_terms": [
+          {
+            "term": "residue",
+            "uri": "https://goldbook.iupac.org/terms/view/A00279",
+            "description": "An amino-acid residue is the portion of an amino acid remaining after loss of the elements of water during peptide formation.",
+            "source_documents": [
+              "enzywizard-aaprops",
+              "enzywizard-batch",
+              "enzywizard-clean",
+              "enzywizard-conservation",
+              "enzywizard-disorder",
+              "enzywizard-embedding",
+              "enzywizard-flexibility",
+              "enzywizard-hydrocluster",
+              "enzywizard-integrate",
+              "enzywizard-interaction",
+              "enzywizard-mut-batch",
+              "enzywizard-mut-clean",
+              "enzywizard-mut-integrate",
+              "enzywizard-pocket"
+            ],
+            "related_tools": [
+              "enzywizard-aaprops",
+              "enzywizard-batch",
+              "enzywizard-clean",
+              "enzywizard-conservation",
+              "enzywizard-disorder",
+              "enzywizard-embedding",
+              "enzywizard-flexibility",
+              "enzywizard-hydrocluster",
+              "enzywizard-integrate",
+              "enzywizard-interaction",
+              "enzywizard-mut-batch",
+              "enzywizard-mut-clean",
+              "enzywizard-mut-integrate",
+              "enzywizard-pocket"
+            ],
+            "usage_categories": [
+              "request_routing",
+              "history_query",
+              "workflow_planning",
+              "parameter_extraction",
+              "scientific_analysis"
+            ],
+            "score": 1.0,
+            "matched_field": "term",
+            "match_reason": "exact_phrase"
+          },
+          {
+            "term": "hydrogen",
+            "uri": "http://purl.obolibrary.org/obo/CHEBI_18276",
+            "description": "Hydrogen is the chemical element with atomic number 1 and chemical symbol H.",
+            "source_documents": [
+              "enzywizard-clean",
+              "enzywizard-mut-clean"
+            ],
+            "related_tools": [
+              "enzywizard-clean",
+              "enzywizard-mut-clean"
+            ],
+            "usage_categories": [
+              "request_routing",
+              "history_query",
+              "workflow_planning",
+              "parameter_extraction",
+              "scientific_analysis"
+            ],
+            "score": 1.0,
+            "matched_field": "term",
+            "match_reason": "exact_phrase"
+          }
+        ],
+        "injected_term_count": 2,
+        "injected_character_count": 485,
+        "estimated_input_tokens": 122,
+        "retrieval_duration_ms": 16.216,
+        "no_match_reason": null
+      },
+      {
+        "timestamp": "2026-12-01T19:38:15.669944+00:00",
+        "stage": "analysis.scientific_narrative",
+        "mode": "retrieve",
+        "knowledge_base_sha256": "a1d83733a6447dc6f7347fd71ada1b4e20a34fe5b15509ee594ed8d19e30dd1f",
+        "related_match_count": 5,
+        "query_character_count": 345,
+        "query_sources": [
+          "current_user_message",
+          "stage_focus",
+          "referenced_history"
+        ],
+        "matched_terms": [
+          {
+            "term": "residue",
+            "uri": "https://goldbook.iupac.org/terms/view/A00279",
+            "description": "An amino-acid residue is the portion of an amino acid remaining after loss of the elements of water during peptide formation.",
+            "source_documents": [
+              "enzywizard-aaprops",
+              "enzywizard-batch",
+              "enzywizard-clean",
+              "enzywizard-conservation",
+              "enzywizard-disorder",
+              "enzywizard-embedding",
+              "enzywizard-flexibility",
+              "enzywizard-hydrocluster",
+              "enzywizard-integrate",
+              "enzywizard-interaction",
+              "enzywizard-mut-batch",
+              "enzywizard-mut-clean",
+              "enzywizard-mut-integrate",
+              "enzywizard-pocket"
+            ],
+            "related_tools": [
+              "enzywizard-aaprops",
+              "enzywizard-batch",
+              "enzywizard-clean",
+              "enzywizard-conservation",
+              "enzywizard-disorder",
+              "enzywizard-embedding",
+              "enzywizard-flexibility",
+              "enzywizard-hydrocluster",
+              "enzywizard-integrate",
+              "enzywizard-interaction",
+              "enzywizard-mut-batch",
+              "enzywizard-mut-clean",
+              "enzywizard-mut-integrate",
+              "enzywizard-pocket"
+            ],
+            "usage_categories": [
+              "request_routing",
+              "history_query",
+              "workflow_planning",
+              "parameter_extraction",
+              "scientific_analysis"
+            ],
+            "score": 1.0,
+            "matched_field": "term",
+            "match_reason": "exact_phrase"
+          },
+          {
+            "term": "root mean square fluctuation",
+            "uri": "https://manual.gromacs.org/current/onlinehelp/gmx-rmsf.html",
+            "description": "gmx rmsf computes the root mean square fluctuation (RMSF, i.e. standard deviation) of atomic positions in the trajectory (supplied with -f ) after (optionally) fitting to a reference frame (supplied with -s ).",
+            "source_documents": [
+              "enzywizard-batch",
+              "enzywizard-flexibility",
+              "enzywizard-integrate",
+              "enzywizard-mut-batch",
+              "enzywizard-mut-integrate"
+            ],
+            "related_tools": [
+              "enzywizard-batch",
+              "enzywizard-flexibility",
+              "enzywizard-integrate",
+              "enzywizard-mut-batch",
+              "enzywizard-mut-integrate"
+            ],
+            "usage_categories": [
+              "workflow_planning",
+              "scientific_analysis"
+            ],
+            "score": 1.0,
+            "matched_field": "term",
+            "match_reason": "exact_phrase"
+          },
+          {
+            "term": "protein flexibility",
+            "uri": "http://edamontology.org/operation_0244",
+            "description": "Analyse flexibility and motion in protein structure.",
+            "source_documents": [
+              "enzywizard-flexibility"
+            ],
+            "related_tools": [
+              "enzywizard-flexibility"
+            ],
+            "usage_categories": [
+              "request_routing",
+              "history_query",
+              "workflow_planning",
+              "parameter_extraction",
+              "scientific_analysis"
+            ],
+            "score": 1.0,
+            "matched_field": "term",
+            "match_reason": "exact_phrase"
+          },
+          {
+            "term": "amino acid residue",
+            "uri": "https://goldbook.iupac.org/terms/view/A00279",
+            "description": "An amino-acid residue is the portion of an amino acid remaining after loss of the elements of water when amino acids combine to form a peptide.",
+            "source_documents": [
+              "enzywizard-aaprops",
+              "enzywizard-conservation"
+            ],
+            "related_tools": [
+              "enzywizard-aaprops",
+              "enzywizard-conservation"
+            ],
+            "usage_categories": [
+              "request_routing",
+              "history_query",
+              "workflow_planning",
+              "parameter_extraction",
+              "scientific_analysis"
+            ],
+            "score": 1.0,
+            "matched_field": "term",
+            "match_reason": "exact_phrase"
+          },
+          {
+            "term": "hydrogen",
+            "uri": "http://purl.obolibrary.org/obo/CHEBI_18276",
+            "description": "Hydrogen is the chemical element with atomic number 1 and chemical symbol H.",
+            "source_documents": [
+              "enzywizard-clean",
+              "enzywizard-mut-clean"
+            ],
+            "related_tools": [
+              "enzywizard-clean",
+              "enzywizard-mut-clean"
+            ],
+            "usage_categories": [
+              "request_routing",
+              "history_query",
+              "workflow_planning",
+              "parameter_extraction",
+              "scientific_analysis"
+            ],
+            "score": 1.0,
+            "matched_field": "term",
+            "match_reason": "exact_phrase"
+          }
+        ],
+        "injected_term_count": 5,
+        "injected_character_count": 969,
+        "estimated_input_tokens": 243,
+        "retrieval_duration_ms": 21.906,
+        "no_match_reason": null
+      }
+    ]
+  },
+  "versions": {
+    "tools": {
+      "enzywizard-aaprops": "1.0.3",
+      "enzywizard-batch": "1.0.4",
+      "enzywizard-clean": "1.0.3",
+      "enzywizard-conservation": "1.0.3",
+      "enzywizard-disorder": "1.0.3",
+      "enzywizard-dock": "1.0.3",
+      "enzywizard-embedding": "1.0.3",
+      "enzywizard-energy": "1.0.3",
+      "enzywizard-flexibility": "1.0.3",
+      "enzywizard-hydrocluster": "1.0.3",
+      "enzywizard-integrate": "1.0.3",
+      "enzywizard-interaction": "1.0.3",
+      "enzywizard-mut-batch": "1.0.4",
+      "enzywizard-mut-clean": "1.0.4",
+      "enzywizard-mut-integrate": "1.0.3",
+      "enzywizard-pocket": "1.0.3",
+      "enzywizard-substrate": "1.0.4"
+    },
+    "prompt_fingerprint": "d00190b6fb497e0bb0f90f77a35364d5a7acbcd5d959946b0052b2ad66e08bae",
+    "schema_fingerprint": "822b771e67559f0fa015f0f76661db5b9940eddffdb58baf74eec51a47047c41",
+    "fair_terms_sha256": "a1d83733a6447dc6f7347fd71ada1b4e20a34fe5b15509ee594ed8d19e30dd1f"
+  },
+  "inputs": {
+    "structure_file": {
+      "path": "structure.cif",
+      "exists": true,
+      "size_bytes": 958780,
+      "sha256": "e84f1c0aa773ffc9527d1455db35184ea5071ce4d66703e64774ff8065a20b3a"
+    },
+    "msa_file": null,
+    "mut_structure_file": null,
+    "mut_msa_file": null,
+    "substrate_name": null,
+    "amino_acid_substitution": null
+  },
+  "tool_plans": [
+    {
+      "turn_id": 1,
+      "plan_id": 1,
+      "purpose_type": "single_protein_analysis",
+      "validation": {
+        "passed": true,
+        "checks": [
+          "registered_tools_and_commands",
+          "required_arguments",
+          "upstream_artifact_references",
+          "report_staging_dependencies",
+          "program_managed_paths"
+        ],
+        "warnings": [],
+        "error_messages": []
+      },
+      "repairs": [],
+      "calls": [
+        {
+          "step_index": 1,
+          "tool_name": "enzywizard-clean",
+          "side": "single",
+          "arguments": {
+            "add_H": true,
+            "pH": 7.0,
+            "input_path": "structure.cif",
+            "output_dir": "turn_001/plan_001/01_clean"
+          }
+        }
+      ]
+    },
+    {
+      "turn_id": 2,
+      "plan_id": 1,
+      "purpose_type": "single_protein_analysis",
+      "validation": {
+        "passed": true,
+        "checks": [
+          "registered_tools_and_commands",
+          "required_arguments",
+          "upstream_artifact_references",
+          "report_staging_dependencies",
+          "program_managed_paths"
+        ],
+        "warnings": [],
+        "error_messages": []
+      },
+      "repairs": [],
+      "calls": [
+        {
+          "step_index": 1,
+          "tool_name": "enzywizard-flexibility",
+          "side": "single",
+          "arguments": {
+            "method": "ANM",
+            "cutoff": 15.0,
+            "n_modes": 20,
+            "input_path": "turn_001/plan_001/01_clean/cleaned_structure.cif",
+            "output_dir": "turn_002/plan_001/01_flexibility"
+          }
+        },
+        {
+          "step_index": 2,
+          "tool_name": "enzywizard-integrate",
+          "side": "single",
+          "arguments": {
+            "strict": false,
+            "input_dir": "turn_002/plan_001/02_integrate/input_reports",
+            "output_dir": "turn_002/plan_001/02_integrate"
+          }
+        }
+      ]
+    }
+  ],
+  "history_queries": [
+    {
+      "turn_id": 2,
+      "query_status": "succeeded",
+      "query": {
+        "turn_scope": "specific",
+        "referenced_turn_ids": [
+          1
+        ],
+        "artifact_categories": [
+          "clean",
+          "structure"
+        ],
+        "artifact_types": [
+          "cleaned_structure_cif"
+        ],
+        "report_types": [],
+        "sides": [
+          "single"
+        ],
+        "operations": [
+          "reuse_as_input"
+        ],
+        "query_reason": "Compiled routed history actions from validated turn and artifact catalog selections.",
+        "clarification_question": null
+      },
+      "resolved_turn_ids": [
+        1
+      ],
+      "selected_artifacts": [
+        {
+          "turn_id": 1,
+          "plan_id": 1,
+          "artifact_type": "cleaned_structure_cif",
+          "source_tool": "enzywizard-clean",
+          "side": "single",
+          "path": "turn_001/plan_001/01_clean/cleaned_structure.cif"
+        }
+      ]
+    }
+  ],
+  "tool_executions": [
+    {
+      "turn_id": 1,
+      "plan_id": 1,
+      "execution_status": "succeeded",
+      "failed_step_index": null,
+      "summary": "Executed all 1 tool calls successfully.",
+      "calls": [
+        {
+          "step_index": 1,
+          "attempt_index": 1,
+          "tool_name": "enzywizard-clean",
+          "side": "single",
+          "execution_status": "succeeded",
+          "exit_code": 0,
+          "duration_seconds": 33.282843,
+          "stdout_file": "turn_001/plan_001/01_clean/stdout.txt",
+          "stderr_file": "turn_001/plan_001/01_clean/stderr.txt",
+          "failure_diagnosis": null,
+          "artifacts": [
+            {
+              "artifact_type": "cleaned_structure_cif",
+              "path": "turn_001/plan_001/01_clean/cleaned_structure.cif",
+              "side": "single"
+            },
+            {
+              "artifact_type": "cleaned_structure_pdb",
+              "path": "turn_001/plan_001/01_clean/cleaned_structure.pdb",
+              "side": "single"
+            },
+            {
+              "artifact_type": "cleaned_sequence_fasta",
+              "path": "turn_001/plan_001/01_clean/cleaned_structure.fasta",
+              "side": "single"
+            },
+            {
+              "artifact_type": "clean_report_json",
+              "path": "turn_001/plan_001/01_clean/clean_report_structure.json",
+              "side": "single"
+            },
+            {
+              "artifact_type": "log_file",
+              "path": "turn_001/plan_001/01_clean/log.txt",
+              "side": "single"
+            },
+            {
+              "artifact_type": "agent_stdout_log",
+              "path": "turn_001/plan_001/01_clean/stdout.txt",
+              "side": "single"
+            },
+            {
+              "artifact_type": "agent_stderr_log",
+              "path": "turn_001/plan_001/01_clean/stderr.txt",
+              "side": "single"
+            }
+          ]
+        }
+      ],
+      "recovery_attempts": [],
+      "workflow_decisions": [
+        {
+          "event_id": "turn-1-plan-1-step-1-completed",
+          "event_type": "call_succeeded",
+          "step_index": 1,
+          "attempt_index": 1,
+          "decision": "continue",
+          "selected_action": null,
+          "reason": "The call completed and all required outputs passed deterministic validation.",
+          "allowed_actions": [
+            "stop"
+          ],
+          "requires_user_confirmation": false,
+          "decision_source": "deterministic_policy"
+        }
+      ],
+      "ai_failure_assessments": []
+    },
+    {
+      "turn_id": 2,
+      "plan_id": 1,
+      "execution_status": "succeeded",
+      "failed_step_index": null,
+      "summary": "Executed all 2 tool calls successfully.",
+      "calls": [
+        {
+          "step_index": 1,
+          "attempt_index": 1,
+          "tool_name": "enzywizard-flexibility",
+          "side": "single",
+          "execution_status": "succeeded",
+          "exit_code": 0,
+          "duration_seconds": 35.872237,
+          "stdout_file": "turn_002/plan_001/01_flexibility/stdout.txt",
+          "stderr_file": "turn_002/plan_001/01_flexibility/stderr.txt",
+          "failure_diagnosis": null,
+          "artifacts": [
+            {
+              "artifact_type": "flexibility_report_json",
+              "path": "turn_002/plan_001/01_flexibility/flexibility_report_cleaned_structure.json",
+              "side": "single"
+            },
+            {
+              "artifact_type": "log_file",
+              "path": "turn_002/plan_001/01_flexibility/log.txt",
+              "side": "single"
+            },
+            {
+              "artifact_type": "agent_stdout_log",
+              "path": "turn_002/plan_001/01_flexibility/stdout.txt",
+              "side": "single"
+            },
+            {
+              "artifact_type": "agent_stderr_log",
+              "path": "turn_002/plan_001/01_flexibility/stderr.txt",
+              "side": "single"
+            }
+          ]
+        },
+        {
+          "step_index": 2,
+          "attempt_index": 1,
+          "tool_name": "enzywizard-integrate",
+          "side": "single",
+          "execution_status": "succeeded",
+          "exit_code": 0,
+          "duration_seconds": 0.550173,
+          "stdout_file": "turn_002/plan_001/02_integrate/stdout.txt",
+          "stderr_file": "turn_002/plan_001/02_integrate/stderr.txt",
+          "failure_diagnosis": null,
+          "artifacts": [
+            {
+              "artifact_type": "integrate_report_json",
+              "path": "turn_002/plan_001/02_integrate/integrate_report_structure.json",
+              "side": "single"
+            },
+            {
+              "artifact_type": "integrate_nodes_json",
+              "path": "turn_002/plan_001/02_integrate/integrate_nodes_structure.json",
+              "side": "single"
+            },
+            {
+              "artifact_type": "integrate_edges_json",
+              "path": "turn_002/plan_001/02_integrate/integrate_edges_structure.json",
+              "side": "single"
+            },
+            {
+              "artifact_type": "log_file",
+              "path": "turn_002/plan_001/02_integrate/log.txt",
+              "side": "single"
+            },
+            {
+              "artifact_type": "agent_stdout_log",
+              "path": "turn_002/plan_001/02_integrate/stdout.txt",
+              "side": "single"
+            },
+            {
+              "artifact_type": "agent_stderr_log",
+              "path": "turn_002/plan_001/02_integrate/stderr.txt",
+              "side": "single"
+            }
+          ]
+        }
+      ],
+      "recovery_attempts": [],
+      "workflow_decisions": [
+        {
+          "event_id": "turn-2-plan-1-step-1-completed",
+          "event_type": "call_succeeded",
+          "step_index": 1,
+          "attempt_index": 1,
+          "decision": "continue",
+          "selected_action": null,
+          "reason": "The call completed and all required outputs passed deterministic validation.",
+          "allowed_actions": [
+            "stop"
+          ],
+          "requires_user_confirmation": false,
+          "decision_source": "deterministic_policy"
+        },
+        {
+          "event_id": "turn-2-plan-1-step-2-completed",
+          "event_type": "call_succeeded",
+          "step_index": 2,
+          "attempt_index": 1,
+          "decision": "continue",
+          "selected_action": null,
+          "reason": "The call completed and all required outputs passed deterministic validation.",
+          "allowed_actions": [
+            "stop"
+          ],
+          "requires_user_confirmation": false,
+          "decision_source": "deterministic_policy"
+        }
+      ],
+      "ai_failure_assessments": []
+    }
+  ],
+  "analyses": [
+    {
+      "turn_id": 1,
+      "response_mode": "scientific_result",
+      "analysis_status": "succeeded",
+      "analysis_route": "answer_generated",
+      "termination_reason": null,
+      "used_language_model": true,
+      "error_guidance": null,
+      "findings": [
+        {
+          "title": "enzywizard-clean (single)",
+          "finding_kind": "result",
+          "inference_level": "direct",
+          "evidence_ids": [
+            "report-1-metric-1",
+            "report-1-metric-2",
+            "report-1-metric-3",
+            "report-1-metric-4",
+            "report-1-metric-5",
+            "report-1-metric-6",
+            "report-1-metric-7"
+          ],
+          "statement_sha256": "400430dbd7ac65dffb7175fc2d9aee577e6310fe5d76595179d979549fb8957e"
+        }
+      ],
+      "evidence": [
+        {
+          "evidence_id": "report-1",
+          "source_kind": "report",
+          "inference_level": "direct",
+          "turn_id": 1,
+          "plan_id": 1,
+          "artifact_type": "clean_report_json",
+          "source_tool": "enzywizard-clean",
+          "side": "single",
+          "path": "turn_001/plan_001/01_clean/clean_report_structure.json",
+          "field_path": "$",
+          "source_uri": null,
+          "source_label": null,
+          "source_version": null,
+          "metadata": {}
+        },
+        {
+          "evidence_id": "report-1-metric-1",
+          "source_kind": "report",
+          "inference_level": "calculated",
+          "turn_id": 1,
+          "plan_id": 1,
+          "artifact_type": "clean_report_json",
+          "source_tool": "enzywizard-clean",
+          "side": "single",
+          "path": "turn_001/plan_001/01_clean/clean_report_structure.json",
+          "field_path": "$.residue_mapping_old_to_new",
+          "source_uri": null,
+          "source_label": null,
+          "source_version": null,
+          "metadata": {
+            "role": "report_metric",
+            "metric_name": "residue_mapping_old_to_new_count"
+          }
+        },
+        {
+          "evidence_id": "report-1-metric-2",
+          "source_kind": "report",
+          "inference_level": "direct",
+          "turn_id": 1,
+          "plan_id": 1,
+          "artifact_type": "clean_report_json",
+          "source_tool": "enzywizard-clean",
+          "side": "single",
+          "path": "turn_001/plan_001/01_clean/clean_report_structure.json",
+          "field_path": "$.clean_statistics.removed_heterogen_count",
+          "source_uri": null,
+          "source_label": null,
+          "source_version": null,
+          "metadata": {
+            "role": "report_metric",
+            "metric_name": "removed_heterogen_count"
+          }
+        },
+        {
+          "evidence_id": "report-1-metric-3",
+          "source_kind": "report",
+          "inference_level": "direct",
+          "turn_id": 1,
+          "plan_id": 1,
+          "artifact_type": "clean_report_json",
+          "source_tool": "enzywizard-clean",
+          "side": "single",
+          "path": "turn_001/plan_001/01_clean/clean_report_structure.json",
+          "field_path": "$.clean_statistics.standardized_residue_name_count",
+          "source_uri": null,
+          "source_label": null,
+          "source_version": null,
+          "metadata": {
+            "role": "report_metric",
+            "metric_name": "standardized_residue_name_count"
+          }
+        },
+        {
+          "evidence_id": "report-1-metric-4",
+          "source_kind": "report",
+          "inference_level": "direct",
+          "turn_id": 1,
+          "plan_id": 1,
+          "artifact_type": "clean_report_json",
+          "source_tool": "enzywizard-clean",
+          "side": "single",
+          "path": "turn_001/plan_001/01_clean/clean_report_structure.json",
+          "field_path": "$.clean_statistics.repaired_residue_count",
+          "source_uri": null,
+          "source_label": null,
+          "source_version": null,
+          "metadata": {
+            "role": "report_metric",
+            "metric_name": "repaired_residue_count"
+          }
+        },
+        {
+          "evidence_id": "report-1-metric-5",
+          "source_kind": "report",
+          "inference_level": "direct",
+          "turn_id": 1,
+          "plan_id": 1,
+          "artifact_type": "clean_report_json",
+          "source_tool": "enzywizard-clean",
+          "side": "single",
+          "path": "turn_001/plan_001/01_clean/clean_report_structure.json",
+          "field_path": "$.clean_statistics.added_heavy_atom_count",
+          "source_uri": null,
+          "source_label": null,
+          "source_version": null,
+          "metadata": {
+            "role": "report_metric",
+            "metric_name": "added_heavy_atom_count"
+          }
+        },
+        {
+          "evidence_id": "report-1-metric-6",
+          "source_kind": "report",
+          "inference_level": "direct",
+          "turn_id": 1,
+          "plan_id": 1,
+          "artifact_type": "clean_report_json",
+          "source_tool": "enzywizard-clean",
+          "side": "single",
+          "path": "turn_001/plan_001/01_clean/clean_report_structure.json",
+          "field_path": "$.clean_statistics.added_hydrogen_atom_count",
+          "source_uri": null,
+          "source_label": null,
+          "source_version": null,
+          "metadata": {
+            "role": "report_metric",
+            "metric_name": "added_hydrogen_atom_count"
+          }
+        },
+        {
+          "evidence_id": "report-1-metric-7",
+          "source_kind": "report",
+          "inference_level": "direct",
+          "turn_id": 1,
+          "plan_id": 1,
+          "artifact_type": "clean_report_json",
+          "source_tool": "enzywizard-clean",
+          "side": "single",
+          "path": "turn_001/plan_001/01_clean/clean_report_structure.json",
+          "field_path": "$.clean_statistics.retained_residue_count",
+          "source_uri": null,
+          "source_label": null,
+          "source_version": null,
+          "metadata": {
+            "role": "report_metric",
+            "metric_name": "retained_residue_count"
+          }
+        },
+        {
+          "evidence_id": "fair-term-1",
+          "source_kind": "knowledge_base",
+          "inference_level": "direct",
+          "turn_id": 1,
+          "plan_id": 1,
+          "artifact_type": null,
+          "source_tool": null,
+          "side": null,
+          "path": null,
+          "field_path": "description",
+          "source_uri": "https://goldbook.iupac.org/terms/view/A00279",
+          "source_label": "residue",
+          "source_version": "a1d83733a6447dc6f7347fd71ada1b4e20a34fe5b15509ee594ed8d19e30dd1f",
+          "metadata": {
+            "role": "terminology_definition",
+            "stage": "analysis.scientific_narrative",
+            "source_documents": [
+              "enzywizard-aaprops",
+              "enzywizard-batch",
+              "enzywizard-clean",
+              "enzywizard-conservation",
+              "enzywizard-disorder",
+              "enzywizard-embedding",
+              "enzywizard-flexibility",
+              "enzywizard-hydrocluster",
+              "enzywizard-integrate",
+              "enzywizard-interaction",
+              "enzywizard-mut-batch",
+              "enzywizard-mut-clean",
+              "enzywizard-mut-integrate",
+              "enzywizard-pocket"
+            ],
+            "related_tools": [
+              "enzywizard-aaprops",
+              "enzywizard-batch",
+              "enzywizard-clean",
+              "enzywizard-conservation",
+              "enzywizard-disorder",
+              "enzywizard-embedding",
+              "enzywizard-flexibility",
+              "enzywizard-hydrocluster",
+              "enzywizard-integrate",
+              "enzywizard-interaction",
+              "enzywizard-mut-batch",
+              "enzywizard-mut-clean",
+              "enzywizard-mut-integrate",
+              "enzywizard-pocket"
+            ]
+          }
+        },
+        {
+          "evidence_id": "fair-term-2",
+          "source_kind": "knowledge_base",
+          "inference_level": "direct",
+          "turn_id": 1,
+          "plan_id": 1,
+          "artifact_type": null,
+          "source_tool": null,
+          "side": null,
+          "path": null,
+          "field_path": "description",
+          "source_uri": "http://purl.obolibrary.org/obo/CHEBI_18276",
+          "source_label": "hydrogen",
+          "source_version": "a1d83733a6447dc6f7347fd71ada1b4e20a34fe5b15509ee594ed8d19e30dd1f",
+          "metadata": {
+            "role": "terminology_definition",
+            "stage": "analysis.scientific_narrative",
+            "source_documents": [
+              "enzywizard-clean",
+              "enzywizard-mut-clean"
+            ],
+            "related_tools": [
+              "enzywizard-clean",
+              "enzywizard-mut-clean"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "turn_id": 2,
+      "response_mode": "scientific_result",
+      "analysis_status": "succeeded",
+      "analysis_route": "exit_requested",
+      "termination_reason": "max_turns",
+      "used_language_model": true,
+      "error_guidance": null,
+      "findings": [
+        {
+          "title": "enzywizard-flexibility (single)",
+          "finding_kind": "result",
+          "inference_level": "direct",
+          "evidence_ids": [
+            "report-1-metric-1",
+            "report-1-metric-2",
+            "report-1-metric-3",
+            "report-1-metric-4"
+          ],
+          "statement_sha256": "f5548419ca5ff1dc8c31e2df358ecdc4099215ea634e5fa3bdabb0b07413f5b3"
+        },
+        {
+          "title": "enzywizard-integrate (single)",
+          "finding_kind": "result",
+          "inference_level": "direct",
+          "evidence_ids": [
+            "report-2-metric-1",
+            "report-2-metric-2",
+            "report-2-metric-3"
+          ],
+          "statement_sha256": "9a2efb79efec681b9d3894362467a8b35514987ca1d964c03b6db8cdedde1236"
+        }
+      ],
+      "evidence": [
+        {
+          "evidence_id": "report-1",
+          "source_kind": "report",
+          "inference_level": "direct",
+          "turn_id": 2,
+          "plan_id": 1,
+          "artifact_type": "flexibility_report_json",
+          "source_tool": "enzywizard-flexibility",
+          "side": "single",
+          "path": "turn_002/plan_001/01_flexibility/flexibility_report_cleaned_structure.json",
+          "field_path": "$",
+          "source_uri": null,
+          "source_label": null,
+          "source_version": null,
+          "metadata": {}
+        },
+        {
+          "evidence_id": "report-1-metric-1",
+          "source_kind": "report",
+          "inference_level": "calculated",
+          "turn_id": 2,
+          "plan_id": 1,
+          "artifact_type": "flexibility_report_json",
+          "source_tool": "enzywizard-flexibility",
+          "side": "single",
+          "path": "turn_002/plan_001/01_flexibility/flexibility_report_cleaned_structure.json",
+          "field_path": "$.protein_flexibility[*].residue_root_mean_square_fluctuation",
+          "source_uri": null,
+          "source_label": null,
+          "source_version": null,
+          "metadata": {
+            "role": "report_metric",
+            "metric_name": "residue_root_mean_square_fluctuation_mean"
+          }
+        },
+        {
+          "evidence_id": "report-1-metric-2",
+          "source_kind": "report",
+          "inference_level": "calculated",
+          "turn_id": 2,
+          "plan_id": 1,
+          "artifact_type": "flexibility_report_json",
+          "source_tool": "enzywizard-flexibility",
+          "side": "single",
+          "path": "turn_002/plan_001/01_flexibility/flexibility_report_cleaned_structure.json",
+          "field_path": "$.protein_flexibility[*].residue_root_mean_square_fluctuation",
+          "source_uri": null,
+          "source_label": null,
+          "source_version": null,
+          "metadata": {
+            "role": "report_metric",
+            "metric_name": "residue_root_mean_square_fluctuation_max"
+          }
+        },
+        {
+          "evidence_id": "report-1-metric-3",
+          "source_kind": "report",
+          "inference_level": "calculated",
+          "turn_id": 2,
+          "plan_id": 1,
+          "artifact_type": "flexibility_report_json",
+          "source_tool": "enzywizard-flexibility",
+          "side": "single",
+          "path": "turn_002/plan_001/01_flexibility/flexibility_report_cleaned_structure.json",
+          "field_path": "$.protein_flexibility",
+          "source_uri": null,
+          "source_label": null,
+          "source_version": null,
+          "metadata": {
+            "role": "report_metric",
+            "metric_name": "protein_flexibility_count"
+          }
+        },
+        {
+          "evidence_id": "report-1-metric-4",
+          "source_kind": "report",
+          "inference_level": "calculated",
+          "turn_id": 2,
+          "plan_id": 1,
+          "artifact_type": "flexibility_report_json",
+          "source_tool": "enzywizard-flexibility",
+          "side": "single",
+          "path": "turn_002/plan_001/01_flexibility/flexibility_report_cleaned_structure.json",
+          "field_path": "$.protein_flexibility[*].residue_root_mean_square_fluctuation",
+          "source_uri": null,
+          "source_label": null,
+          "source_version": null,
+          "metadata": {
+            "role": "report_metric",
+            "metric_name": "residue_root_mean_square_fluctuation_min"
+          }
+        },
+        {
+          "evidence_id": "report-2",
+          "source_kind": "report",
+          "inference_level": "direct",
+          "turn_id": 2,
+          "plan_id": 1,
+          "artifact_type": "integrate_report_json",
+          "source_tool": "enzywizard-integrate",
+          "side": "single",
+          "path": "turn_002/plan_001/02_integrate/integrate_report_structure.json",
+          "field_path": "$",
+          "source_uri": null,
+          "source_label": null,
+          "source_version": null,
+          "metadata": {}
+        },
+        {
+          "evidence_id": "report-2-metric-1",
+          "source_kind": "report",
+          "inference_level": "direct",
+          "turn_id": 2,
+          "plan_id": 1,
+          "artifact_type": "integrate_report_json",
+          "source_tool": "enzywizard-integrate",
+          "side": "single",
+          "path": "turn_002/plan_001/02_integrate/integrate_report_structure.json",
+          "field_path": "$.overall_statistics.sequence_length",
+          "source_uri": null,
+          "source_label": null,
+          "source_version": null,
+          "metadata": {
+            "role": "report_metric",
+            "metric_name": "sequence_length"
+          }
+        },
+        {
+          "evidence_id": "report-2-metric-2",
+          "source_kind": "report",
+          "inference_level": "calculated",
+          "turn_id": 2,
+          "plan_id": 1,
+          "artifact_type": "integrate_report_json",
+          "source_tool": "enzywizard-integrate",
+          "side": "single",
+          "path": "turn_002/plan_001/02_integrate/integrate_report_structure.json",
+          "field_path": "$.integrated_graph",
+          "source_uri": null,
+          "source_label": null,
+          "source_version": null,
+          "metadata": {
+            "role": "report_metric",
+            "metric_name": "integrated_graph_count"
+          }
+        },
+        {
+          "evidence_id": "report-2-metric-3",
+          "source_kind": "report",
+          "inference_level": "calculated",
+          "turn_id": 2,
+          "plan_id": 1,
+          "artifact_type": "integrate_report_json",
+          "source_tool": "enzywizard-integrate",
+          "side": "single",
+          "path": "turn_002/plan_001/02_integrate/integrate_report_structure.json",
+          "field_path": "$.integrated_graph",
+          "source_uri": null,
+          "source_label": null,
+          "source_version": null,
+          "metadata": {
+            "role": "report_metric",
+            "metric_name": "integrated_graph_node_count"
+          }
+        },
+        {
+          "evidence_id": "fair-term-1",
+          "source_kind": "knowledge_base",
+          "inference_level": "direct",
+          "turn_id": 2,
+          "plan_id": 1,
+          "artifact_type": null,
+          "source_tool": null,
+          "side": null,
+          "path": null,
+          "field_path": "description",
+          "source_uri": "https://manual.gromacs.org/current/onlinehelp/gmx-rmsf.html",
+          "source_label": "root mean square fluctuation",
+          "source_version": "a1d83733a6447dc6f7347fd71ada1b4e20a34fe5b15509ee594ed8d19e30dd1f",
+          "metadata": {
+            "role": "terminology_definition",
+            "stage": "analysis.scientific_narrative",
+            "source_documents": [
+              "enzywizard-batch",
+              "enzywizard-flexibility",
+              "enzywizard-integrate",
+              "enzywizard-mut-batch",
+              "enzywizard-mut-integrate"
+            ],
+            "related_tools": [
+              "enzywizard-batch",
+              "enzywizard-flexibility",
+              "enzywizard-integrate",
+              "enzywizard-mut-batch",
+              "enzywizard-mut-integrate"
+            ]
+          }
+        },
+        {
+          "evidence_id": "fair-term-2",
+          "source_kind": "knowledge_base",
+          "inference_level": "direct",
+          "turn_id": 2,
+          "plan_id": 1,
+          "artifact_type": null,
+          "source_tool": null,
+          "side": null,
+          "path": null,
+          "field_path": "description",
+          "source_uri": "https://goldbook.iupac.org/terms/view/A00279",
+          "source_label": "residue",
+          "source_version": "a1d83733a6447dc6f7347fd71ada1b4e20a34fe5b15509ee594ed8d19e30dd1f",
+          "metadata": {
+            "role": "terminology_definition",
+            "stage": "analysis.scientific_narrative",
+            "source_documents": [
+              "enzywizard-aaprops",
+              "enzywizard-batch",
+              "enzywizard-clean",
+              "enzywizard-conservation",
+              "enzywizard-disorder",
+              "enzywizard-embedding",
+              "enzywizard-flexibility",
+              "enzywizard-hydrocluster",
+              "enzywizard-integrate",
+              "enzywizard-interaction",
+              "enzywizard-mut-batch",
+              "enzywizard-mut-clean",
+              "enzywizard-mut-integrate",
+              "enzywizard-pocket"
+            ],
+            "related_tools": [
+              "enzywizard-aaprops",
+              "enzywizard-batch",
+              "enzywizard-clean",
+              "enzywizard-conservation",
+              "enzywizard-disorder",
+              "enzywizard-embedding",
+              "enzywizard-flexibility",
+              "enzywizard-hydrocluster",
+              "enzywizard-integrate",
+              "enzywizard-interaction",
+              "enzywizard-mut-batch",
+              "enzywizard-mut-clean",
+              "enzywizard-mut-integrate",
+              "enzywizard-pocket"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "turn_001/plan_001/01_clean/cleaned_structure.cif",
+      "exists": true,
+      "size_bytes": 958780,
+      "sha256": "35ff50398a830dc0975618a3ba9f3c42e58cc4c89820b4bf4de25d3d9288f1e2",
+      "turn_id": 1,
+      "plan_id": 1,
+      "artifact_type": "cleaned_structure_cif",
+      "source_tool": "enzywizard-clean",
+      "side": "single"
+    },
+    {
+      "path": "turn_001/plan_001/01_clean/cleaned_structure.pdb",
+      "exists": true,
+      "size_bytes": 616002,
+      "sha256": "888dd1c03a66c909929f2d26df98c0b347198b429a1fe86f3cc2407924748d26",
+      "turn_id": 1,
+      "plan_id": 1,
+      "artifact_type": "cleaned_structure_pdb",
+      "source_tool": "enzywizard-clean",
+      "side": "single"
+    },
+    {
+      "path": "turn_001/plan_001/01_clean/cleaned_structure.fasta",
+      "exists": true,
+      "size_bytes": 511,
+      "sha256": "cc6a0b6724faba90afe4587672795141756734eadfd435fa370f9c937b57a5ae",
+      "turn_id": 1,
+      "plan_id": 1,
+      "artifact_type": "cleaned_sequence_fasta",
+      "source_tool": "enzywizard-clean",
+      "side": "single"
+    },
+    {
+      "path": "turn_001/plan_001/01_clean/clean_report_structure.json",
+      "exists": true,
+      "size_bytes": 130086,
+      "sha256": "05892a0f6a589d1c070e2659c4db742f725d37c4614264fea85bf82c2899b67a",
+      "turn_id": 1,
+      "plan_id": 1,
+      "artifact_type": "clean_report_json",
+      "source_tool": "enzywizard-clean",
+      "side": "single"
+    },
+    {
+      "path": "turn_001/plan_001/01_clean/log.txt",
+      "exists": true,
+      "size_bytes": 1265,
+      "sha256": "733b887384d49cd0f41b6669b4bec137961543da28b07545d06bf2e76b6f359c",
+      "turn_id": 1,
+      "plan_id": 1,
+      "artifact_type": "log_file",
+      "source_tool": "enzywizard-clean",
+      "side": "single"
+    },
+    {
+      "path": "turn_001/plan_001/01_clean/stdout.txt",
+      "exists": true,
+      "size_bytes": 1245,
+      "sha256": "d6d4e9cb2644a8d0147ed2aa66befe0076688d7c2fde3e5e1924348a50360c25",
+      "turn_id": 1,
+      "plan_id": 1,
+      "artifact_type": "agent_stdout_log",
+      "source_tool": "enzywizard-clean",
+      "side": "single"
+    },
+    {
+      "path": "turn_001/plan_001/01_clean/stderr.txt",
+      "exists": true,
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "turn_id": 1,
+      "plan_id": 1,
+      "artifact_type": "agent_stderr_log",
+      "source_tool": "enzywizard-clean",
+      "side": "single"
+    },
+    {
+      "path": "turn_002/plan_001/01_flexibility/flexibility_report_cleaned_structure.json",
+      "exists": true,
+      "size_bytes": 66750,
+      "sha256": "f975bea404f47ec8ebcb018d8cd190b27e6d682a49c3e945bfb4ef3397a9ca53",
+      "turn_id": 2,
+      "plan_id": 1,
+      "artifact_type": "flexibility_report_json",
+      "source_tool": "enzywizard-flexibility",
+      "side": "single"
+    },
+    {
+      "path": "turn_002/plan_001/01_flexibility/log.txt",
+      "exists": true,
+      "size_bytes": 760,
+      "sha256": "cdbc0e6d12a1200405ff094bb4be6a5b99066685de84be1059f702318593cf45",
+      "turn_id": 2,
+      "plan_id": 1,
+      "artifact_type": "log_file",
+      "source_tool": "enzywizard-flexibility",
+      "side": "single"
+    },
+    {
+      "path": "turn_002/plan_001/01_flexibility/stdout.txt",
+      "exists": true,
+      "size_bytes": 752,
+      "sha256": "190eb518057fcc68b069d27f0b9975162ffc7818559c582268dc86265938d954",
+      "turn_id": 2,
+      "plan_id": 1,
+      "artifact_type": "agent_stdout_log",
+      "source_tool": "enzywizard-flexibility",
+      "side": "single"
+    },
+    {
+      "path": "turn_002/plan_001/01_flexibility/stderr.txt",
+      "exists": true,
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "turn_id": 2,
+      "plan_id": 1,
+      "artifact_type": "agent_stderr_log",
+      "source_tool": "enzywizard-flexibility",
+      "side": "single"
+    },
+    {
+      "path": "turn_002/plan_001/02_integrate/integrate_report_structure.json",
+      "exists": true,
+      "size_bytes": 127,
+      "sha256": "4a7e525c6a793811e2517b5dd21dcdfc52faaedca4a73dd44a829b60ebe353f4",
+      "turn_id": 2,
+      "plan_id": 1,
+      "artifact_type": "integrate_report_json",
+      "source_tool": "enzywizard-integrate",
+      "side": "single"
+    },
+    {
+      "path": "turn_002/plan_001/02_integrate/integrate_nodes_structure.json",
+      "exists": true,
+      "size_bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "turn_id": 2,
+      "plan_id": 1,
+      "artifact_type": "integrate_nodes_json",
+      "source_tool": "enzywizard-integrate",
+      "side": "single"
+    },
+    {
+      "path": "turn_002/plan_001/02_integrate/integrate_edges_structure.json",
+      "exists": true,
+      "size_bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "turn_id": 2,
+      "plan_id": 1,
+      "artifact_type": "integrate_edges_json",
+      "source_tool": "enzywizard-integrate",
+      "side": "single"
+    },
+    {
+      "path": "turn_002/plan_001/02_integrate/log.txt",
+      "exists": true,
+      "size_bytes": 1089,
+      "sha256": "79f02961dd9bd4448742a2cdc981982f06f075282bf47a59975e00977b43f10c",
+      "turn_id": 2,
+      "plan_id": 1,
+      "artifact_type": "log_file",
+      "source_tool": "enzywizard-integrate",
+      "side": "single"
+    },
+    {
+      "path": "turn_002/plan_001/02_integrate/stdout.txt",
+      "exists": true,
+      "size_bytes": 1073,
+      "sha256": "eec3160afd3d5752760a2b783fb1f39862063418dfaadb01a87328f103734466",
+      "turn_id": 2,
+      "plan_id": 1,
+      "artifact_type": "agent_stdout_log",
+      "source_tool": "enzywizard-integrate",
+      "side": "single"
+    },
+    {
+      "path": "turn_002/plan_001/02_integrate/stderr.txt",
+      "exists": true,
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "turn_id": 2,
+      "plan_id": 1,
+      "artifact_type": "agent_stderr_log",
+      "source_tool": "enzywizard-integrate",
+      "side": "single"
+    }
+  ]
+}

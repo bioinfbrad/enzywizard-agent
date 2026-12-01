@@ -1,0 +1,7 @@
+[2026-12-01 19:37:41] [INFO] Flexibility processing started: $HOME/Python_Pro/enzywizard_tools/enzywizard-agent/examples/output/1MXT/session_996fa25fe2b3435ab6b79a35317d9048/turn_001/plan_001/01_clean/cleaned_structure.cif
+[2026-12-01 19:37:41] [INFO] Protein name resolved: cleaned_structure
+[2026-12-01 19:37:42] [INFO] Structure loaded
+[2026-12-01 19:37:42] [INFO] Structure checked
+[2026-12-01 19:37:42] [INFO] Protein flexibility calculation started
+[2026-12-01 19:38:14] [INFO] Report JSON saved: $HOME/Python_Pro/enzywizard_tools/enzywizard-agent/examples/output/1MXT/session_996fa25fe2b3435ab6b79a35317d9048/turn_002/plan_001/01_flexibility/flexibility_report_cleaned_structure.json
+[2026-12-01 19:38:14] [INFO] Flexibility processing finished

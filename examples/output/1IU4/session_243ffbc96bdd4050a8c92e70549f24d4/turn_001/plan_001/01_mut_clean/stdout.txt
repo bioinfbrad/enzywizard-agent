@@ -1,0 +1,15 @@
+[2026-12-01 19:36:45] [INFO] Mutclean processing started: $HOME/Python_Pro/enzywizard_tools/enzywizard-agent/examples/input/1IU4/wt_structure.cif $HOME/Python_Pro/enzywizard_tools/enzywizard-agent/examples/input/1IU4/mutant_structure.cif S72N
+[2026-12-01 19:36:45] [INFO] Protein names resolved: wt_structure mutant_structure
+[2026-12-01 19:36:48] [INFO] Structures loaded
+[2026-12-01 19:36:48] [INFO] Cleaning wild-type and mutant structures started
+[2026-12-01 19:37:33] [INFO] Aligning mutant structure to wild-type structure by CA atoms
+[2026-12-01 19:37:33] [INFO] Mutant structure aligned to wild-type structure using 331 CA atoms; CA RMSD: 0.0376 nm
+[2026-12-01 19:37:34] [INFO] Cleaned wild-type CIF saved: $HOME/Python_Pro/enzywizard_tools/enzywizard-agent/examples/output/1IU4/session_243ffbc96bdd4050a8c92e70549f24d4/turn_001/plan_001/01_mut_clean/cleaned_wt_structure.cif
+[2026-12-01 19:37:34] [INFO] Cleaned wild-type PDB saved: $HOME/Python_Pro/enzywizard_tools/enzywizard-agent/examples/output/1IU4/session_243ffbc96bdd4050a8c92e70549f24d4/turn_001/plan_001/01_mut_clean/cleaned_wt_structure.pdb
+[2026-12-01 19:37:34] [INFO] Cleaned mutant CIF saved: $HOME/Python_Pro/enzywizard_tools/enzywizard-agent/examples/output/1IU4/session_243ffbc96bdd4050a8c92e70549f24d4/turn_001/plan_001/01_mut_clean/cleaned_mutant_structure.cif
+[2026-12-01 19:37:34] [INFO] Cleaned mutant PDB saved: $HOME/Python_Pro/enzywizard_tools/enzywizard-agent/examples/output/1IU4/session_243ffbc96bdd4050a8c92e70549f24d4/turn_001/plan_001/01_mut_clean/cleaned_mutant_structure.pdb
+[2026-12-01 19:37:35] [INFO] Cleaned structures loaded from saved CIF files
+[2026-12-01 19:37:35] [INFO] Cleaned wild-type FASTA saved: $HOME/Python_Pro/enzywizard_tools/enzywizard-agent/examples/output/1IU4/session_243ffbc96bdd4050a8c92e70549f24d4/turn_001/plan_001/01_mut_clean/cleaned_wt_structure.fasta
+[2026-12-01 19:37:35] [INFO] Cleaned mutant FASTA saved: $HOME/Python_Pro/enzywizard_tools/enzywizard-agent/examples/output/1IU4/session_243ffbc96bdd4050a8c92e70549f24d4/turn_001/plan_001/01_mut_clean/cleaned_mutant_structure.fasta
+[2026-12-01 19:37:35] [INFO] Report JSON saved: $HOME/Python_Pro/enzywizard_tools/enzywizard-agent/examples/output/1IU4/session_243ffbc96bdd4050a8c92e70549f24d4/turn_001/plan_001/01_mut_clean/mut_clean_report_wt_structure_to_mutant_structure.json
+[2026-12-01 19:37:35] [INFO] Mutclean processing finished

@@ -1,0 +1,14 @@
+{
+  "report_type": "enzywizard_mut_integrate",
+  "cleaned_amino_acid_substitution": "S72N",
+  "overall_statistics": {},
+  "amino_acid_substitution_properties": {
+    "wild_type_residue_name": "S",
+    "mutant_residue_name": "N",
+    "wild_type_residue_root_mean_square_fluctuation": 0.08369921813168112,
+    "mutant_residue_root_mean_square_fluctuation": 0.08265326030298484,
+    "difference_residue_root_mean_square_fluctuation": -0.0010459578286962784
+  },
+  "wild_type_integrated_graph": [],
+  "mutant_integrated_graph": []
+}

@@ -1,0 +1,13 @@
+[2026-12-01 19:42:16] [INFO] Interaction processing started: /home/wmk/Python_Pro/enzywizard_tools/enzywizard-agent/examples/output/1TCA/session_12d3ce714ee84c6c9bff0ece7b2ce7fb/turn_001/plan_001/01_clean/cleaned_structure.cif
+[2026-12-01 19:42:16] [INFO] Protein name resolved: cleaned_structure
+[2026-12-01 19:42:17] [INFO] Structure loaded
+[2026-12-01 19:42:17] [INFO] OpenMM Modeller loaded
+[2026-12-01 19:42:17] [INFO] Structure checked
+[2026-12-01 19:42:17] [INFO] Calculating protein-substrate interactions.
+[2026-12-01 19:42:17] [INFO] Loaded 1 substrate Mol(3D) object(s)
+[2026-12-01 19:42:17] [ERROR] Input Mol(H) does not contain explicit hydrogen atoms.
+[2026-12-01 19:42:17] [WARNING] Substrate 'docked_4-nitrophenyl_butyrate' does not contain valid explicit hydrogen atoms. It is recommended to use 'enzywizard substrate' to generate substrate structures and 'enzywizard dock' to generate docked substrate structures.
+[2026-12-01 19:42:17] [INFO] Valid docked substrate count: 1
+[2026-12-01 19:42:18] [INFO] Interaction calculation started
+[2026-12-01 19:42:21] [INFO] Report JSON saved: /home/wmk/Python_Pro/enzywizard_tools/enzywizard-agent/examples/output/1TCA/session_12d3ce714ee84c6c9bff0ece7b2ce7fb/turn_001/plan_001/04_interaction/interaction_report_cleaned_structure_docked_4-nitrophenyl_butyrate.json
+[2026-12-01 19:42:21] [INFO] Interaction processing finished

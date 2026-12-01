@@ -1,0 +1,2500 @@
+{
+  "report_type": "enzywizard_flexibility",
+  "protein_flexibility": [
+    {
+      "residue_index": 1,
+      "residue_name": "G",
+      "residue_root_mean_square_fluctuation": 0.18722915832292084
+    },
+    {
+      "residue_index": 2,
+      "residue_name": "Y",
+      "residue_root_mean_square_fluctuation": 0.16444402075861278
+    },
+    {
+      "residue_index": 3,
+      "residue_name": "V",
+      "residue_root_mean_square_fluctuation": 0.1375151484125943
+    },
+    {
+      "residue_index": 4,
+      "residue_name": "P",
+      "residue_root_mean_square_fluctuation": 0.12897672542887845
+    },
+    {
+      "residue_index": 5,
+      "residue_name": "A",
+      "residue_root_mean_square_fluctuation": 0.09527151180239977
+    },
+    {
+      "residue_index": 6,
+      "residue_name": "V",
+      "residue_root_mean_square_fluctuation": 0.0782589675830958
+    },
+    {
+      "residue_index": 7,
+      "residue_name": "V",
+      "residue_root_mean_square_fluctuation": 0.05836782420639236
+    },
+    {
+      "residue_index": 8,
+      "residue_name": "I",
+      "residue_root_mean_square_fluctuation": 0.05674217099179308
+    },
+    {
+      "residue_index": 9,
+      "residue_name": "G",
+      "residue_root_mean_square_fluctuation": 0.057263594852548345
+    },
+    {
+      "residue_index": 10,
+      "residue_name": "T",
+      "residue_root_mean_square_fluctuation": 0.06089105221104358
+    },
+    {
+      "residue_index": 11,
+      "residue_name": "G",
+      "residue_root_mean_square_fluctuation": 0.058617737866825295
+    },
+    {
+      "residue_index": 12,
+      "residue_name": "Y",
+      "residue_root_mean_square_fluctuation": 0.05778803122757704
+    },
+    {
+      "residue_index": 13,
+      "residue_name": "G",
+      "residue_root_mean_square_fluctuation": 0.05563238541185169
+    },
+    {
+      "residue_index": 14,
+      "residue_name": "A",
+      "residue_root_mean_square_fluctuation": 0.05352475599938352
+    },
+    {
+      "residue_index": 15,
+      "residue_name": "A",
+      "residue_root_mean_square_fluctuation": 0.06499867203007999
+    },
+    {
+      "residue_index": 16,
+      "residue_name": "V",
+      "residue_root_mean_square_fluctuation": 0.0686475488675588
+    },
+    {
+      "residue_index": 17,
+      "residue_name": "S",
+      "residue_root_mean_square_fluctuation": 0.06747016056532305
+    },
+    {
+      "residue_index": 18,
+      "residue_name": "A",
+      "residue_root_mean_square_fluctuation": 0.07607365536365804
+    },
+    {
+      "residue_index": 19,
+      "residue_name": "L",
+      "residue_root_mean_square_fluctuation": 0.09127737819098256
+    },
+    {
+      "residue_index": 20,
+      "residue_name": "R",
+      "residue_root_mean_square_fluctuation": 0.10109142805155069
+    },
+    {
+      "residue_index": 21,
+      "residue_name": "L",
+      "residue_root_mean_square_fluctuation": 0.10884399696798805
+    },
+    {
+      "residue_index": 22,
+      "residue_name": "G",
+      "residue_root_mean_square_fluctuation": 0.13148945366303813
+    },
+    {
+      "residue_index": 23,
+      "residue_name": "E",
+      "residue_root_mean_square_fluctuation": 0.15257293215563356
+    },
+    {
+      "residue_index": 24,
+      "residue_name": "A",
+      "residue_root_mean_square_fluctuation": 0.16252516877670062
+    },
+    {
+      "residue_index": 25,
+      "residue_name": "G",
+      "residue_root_mean_square_fluctuation": 0.179866726849805
+    },
+    {
+      "residue_index": 26,
+      "residue_name": "V",
+      "residue_root_mean_square_fluctuation": 0.14158770089335734
+    },
+    {
+      "residue_index": 27,
+      "residue_name": "Q",
+      "residue_root_mean_square_fluctuation": 0.1384382333901286
+    },
+    {
+      "residue_index": 28,
+      "residue_name": "T",
+      "residue_root_mean_square_fluctuation": 0.10298668313672667
+    },
+    {
+      "residue_index": 29,
+      "residue_name": "L",
+      "residue_root_mean_square_fluctuation": 0.09364557342369771
+    },
+    {
+      "residue_index": 30,
+      "residue_name": "M",
+      "residue_root_mean_square_fluctuation": 0.07541626431190211
+    },
+    {
+      "residue_index": 31,
+      "residue_name": "L",
+      "residue_root_mean_square_fluctuation": 0.07633943481498792
+    },
+    {
+      "residue_index": 32,
+      "residue_name": "E",
+      "residue_root_mean_square_fluctuation": 0.07106825555360466
+    },
+    {
+      "residue_index": 33,
+      "residue_name": "M",
+      "residue_root_mean_square_fluctuation": 0.08013937523896936
+    },
+    {
+      "residue_index": 34,
+      "residue_name": "G",
+      "residue_root_mean_square_fluctuation": 0.07831539688422626
+    },
+    {
+      "residue_index": 35,
+      "residue_name": "Q",
+      "residue_root_mean_square_fluctuation": 0.09194366564382773
+    },
+    {
+      "residue_index": 36,
+      "residue_name": "L",
+      "residue_root_mean_square_fluctuation": 0.08650319927867932
+    },
+    {
+      "residue_index": 37,
+      "residue_name": "W",
+      "residue_root_mean_square_fluctuation": 0.08620052581533554
+    },
+    {
+      "residue_index": 38,
+      "residue_name": "N",
+      "residue_root_mean_square_fluctuation": 0.11845958666982999
+    },
+    {
+      "residue_index": 39,
+      "residue_name": "Q",
+      "residue_root_mean_square_fluctuation": 0.18339275655995235
+    },
+    {
+      "residue_index": 40,
+      "residue_name": "P",
+      "residue_root_mean_square_fluctuation": 0.2232739896300303
+    },
+    {
+      "residue_index": 41,
+      "residue_name": "G",
+      "residue_root_mean_square_fluctuation": 0.20416162377687436
+    },
+    {
+      "residue_index": 42,
+      "residue_name": "P",
+      "residue_root_mean_square_fluctuation": 0.37920362386840806
+    },
+    {
+      "residue_index": 43,
+      "residue_name": "D",
+      "residue_root_mean_square_fluctuation": 0.23376054648107963
+    },
+    {
+      "residue_index": 44,
+      "residue_name": "G",
+      "residue_root_mean_square_fluctuation": 0.25300633050850296
+    },
+    {
+      "residue_index": 45,
+      "residue_name": "N",
+      "residue_root_mean_square_fluctuation": 0.14489911501184077
+    },
+    {
+      "residue_index": 46,
+      "residue_name": "I",
+      "residue_root_mean_square_fluctuation": 0.10530230734765403
+    },
+    {
+      "residue_index": 47,
+      "residue_name": "F",
+      "residue_root_mean_square_fluctuation": 0.08463623486363757
+    },
+    {
+      "residue_index": 48,
+      "residue_name": "C",
+      "residue_root_mean_square_fluctuation": 0.09782303048683565
+    },
+    {
+      "residue_index": 49,
+      "residue_name": "G",
+      "residue_root_mean_square_fluctuation": 0.0883299955528797
+    },
+    {
+      "residue_index": 50,
+      "residue_name": "M",
+      "residue_root_mean_square_fluctuation": 0.08536164228694126
+    },
+    {
+      "residue_index": 51,
+      "residue_name": "L",
+      "residue_root_mean_square_fluctuation": 0.10315384246268314
+    },
+    {
+      "residue_index": 52,
+      "residue_name": "N",
+      "residue_root_mean_square_fluctuation": 0.12446280160148507
+    },
+    {
+      "residue_index": 53,
+      "residue_name": "P",
+      "residue_root_mean_square_fluctuation": 0.11533150257492966
+    },
+    {
+      "residue_index": 54,
+      "residue_name": "D",
+      "residue_root_mean_square_fluctuation": 0.137507155442121
+    },
+    {
+      "residue_index": 55,
+      "residue_name": "K",
+      "residue_root_mean_square_fluctuation": 0.1321611156321235
+    },
+    {
+      "residue_index": 56,
+      "residue_name": "R",
+      "residue_root_mean_square_fluctuation": 0.10204327540771797
+    },
+    {
+      "residue_index": 57,
+      "residue_name": "S",
+      "residue_root_mean_square_fluctuation": 0.09038509750842705
+    },
+    {
+      "residue_index": 58,
+      "residue_name": "S",
+      "residue_root_mean_square_fluctuation": 0.09902885801095829
+    },
+    {
+      "residue_index": 59,
+      "residue_name": "W",
+      "residue_root_mean_square_fluctuation": 0.10585618817799951
+    },
+    {
+      "residue_index": 60,
+      "residue_name": "F",
+      "residue_root_mean_square_fluctuation": 0.1607962298481003
+    },
+    {
+      "residue_index": 61,
+      "residue_name": "K",
+      "residue_root_mean_square_fluctuation": 0.17643657710199023
+    },
+    {
+      "residue_index": 62,
+      "residue_name": "N",
+      "residue_root_mean_square_fluctuation": 0.23113443977785278
+    },
+    {
+      "residue_index": 63,
+      "residue_name": "R",
+      "residue_root_mean_square_fluctuation": 0.20441343619302288
+    },
+    {
+      "residue_index": 64,
+      "residue_name": "T",
+      "residue_root_mean_square_fluctuation": 0.13100633690123084
+    },
+    {
+      "residue_index": 65,
+      "residue_name": "E",
+      "residue_root_mean_square_fluctuation": 0.11116216518898776
+    },
+    {
+      "residue_index": 66,
+      "residue_name": "A",
+      "residue_root_mean_square_fluctuation": 0.10314595589586496
+    },
+    {
+      "residue_index": 67,
+      "residue_name": "P",
+      "residue_root_mean_square_fluctuation": 0.06918802994881992
+    },
+    {
+      "residue_index": 68,
+      "residue_name": "L",
+      "residue_root_mean_square_fluctuation": 0.06950218936513579
+    },
+    {
+      "residue_index": 69,
+      "residue_name": "G",
+      "residue_root_mean_square_fluctuation": 0.08369176854557578
+    },
+    {
+      "residue_index": 70,
+      "residue_name": "S",
+      "residue_root_mean_square_fluctuation": 0.09895805882385052
+    },
+    {
+      "residue_index": 71,
+      "residue_name": "F",
+      "residue_root_mean_square_fluctuation": 0.1325351496105156
+    },
+    {
+      "residue_index": 72,
+      "residue_name": "L",
+      "residue_root_mean_square_fluctuation": 0.1417432936733183
+    },
+    {
+      "residue_index": 73,
+      "residue_name": "W",
+      "residue_root_mean_square_fluctuation": 0.12808388211366595
+    },
+    {
+      "residue_index": 74,
+      "residue_name": "L",
+      "residue_root_mean_square_fluctuation": 0.12270054968595448
+    },
+    {
+      "residue_index": 75,
+      "residue_name": "D",
+      "residue_root_mean_square_fluctuation": 0.15978246636747637
+    },
+    {
+      "residue_index": 76,
+      "residue_name": "V",
+      "residue_root_mean_square_fluctuation": 0.17838867400392244
+    },
+    {
+      "residue_index": 77,
+      "residue_name": "V",
+      "residue_root_mean_square_fluctuation": 0.1511984208610115
+    },
+    {
+      "residue_index": 78,
+      "residue_name": "N",
+      "residue_root_mean_square_fluctuation": 0.16670602372269502
+    },
+    {
+      "residue_index": 79,
+      "residue_name": "R",
+      "residue_root_mean_square_fluctuation": 0.22856954373153734
+    },
+    {
+      "residue_index": 80,
+      "residue_name": "N",
+      "residue_root_mean_square_fluctuation": 0.43305022969842694
+    },
+    {
+      "residue_index": 81,
+      "residue_name": "I",
+      "residue_root_mean_square_fluctuation": 0.2099902562639176
+    },
+    {
+      "residue_index": 82,
+      "residue_name": "D",
+      "residue_root_mean_square_fluctuation": 0.2521597527874439
+    },
+    {
+      "residue_index": 83,
+      "residue_name": "P",
+      "residue_root_mean_square_fluctuation": 0.21210758642685298
+    },
+    {
+      "residue_index": 84,
+      "residue_name": "Y",
+      "residue_root_mean_square_fluctuation": 0.14741819655022056
+    },
+    {
+      "residue_index": 85,
+      "residue_name": "A",
+      "residue_root_mean_square_fluctuation": 0.11061853677028227
+    },
+    {
+      "residue_index": 86,
+      "residue_name": "G",
+      "residue_root_mean_square_fluctuation": 0.09392553745859508
+    },
+    {
+      "residue_index": 87,
+      "residue_name": "V",
+      "residue_root_mean_square_fluctuation": 0.07377525793319176
+    },
+    {
+      "residue_index": 88,
+      "residue_name": "L",
+      "residue_root_mean_square_fluctuation": 0.0743354310434341
+    },
+    {
+      "residue_index": 89,
+      "residue_name": "D",
+      "residue_root_mean_square_fluctuation": 0.08758469201716082
+    },
+    {
+      "residue_index": 90,
+      "residue_name": "R",
+      "residue_root_mean_square_fluctuation": 0.0842198840848508
+    },
+    {
+      "residue_index": 91,
+      "residue_name": "V",
+      "residue_root_mean_square_fluctuation": 0.08322562307073243
+    },
+    {
+      "residue_index": 92,
+      "residue_name": "N",
+      "residue_root_mean_square_fluctuation": 0.10822366887056452
+    },
+    {
+      "residue_index": 93,
+      "residue_name": "Y",
+      "residue_root_mean_square_fluctuation": 0.12126536316164371
+    },
+    {
+      "residue_index": 94,
+      "residue_name": "D",
+      "residue_root_mean_square_fluctuation": 0.14372573752943224
+    },
+    {
+      "residue_index": 95,
+      "residue_name": "Q",
+      "residue_root_mean_square_fluctuation": 0.11989484448355989
+    },
+    {
+      "residue_index": 96,
+      "residue_name": "M",
+      "residue_root_mean_square_fluctuation": 0.09558124822755398
+    },
+    {
+      "residue_index": 97,
+      "residue_name": "S",
+      "residue_root_mean_square_fluctuation": 0.08198768169950509
+    },
+    {
+      "residue_index": 98,
+      "residue_name": "V",
+      "residue_root_mean_square_fluctuation": 0.07470507453162537
+    },
+    {
+      "residue_index": 99,
+      "residue_name": "Y",
+      "residue_root_mean_square_fluctuation": 0.0672170576849261
+    },
+    {
+      "residue_index": 100,
+      "residue_name": "V",
+      "residue_root_mean_square_fluctuation": 0.06549236086447062
+    },
+    {
+      "residue_index": 101,
+      "residue_name": "G",
+      "residue_root_mean_square_fluctuation": 0.06713020002094891
+    },
+    {
+      "residue_index": 102,
+      "residue_name": "R",
+      "residue_root_mean_square_fluctuation": 0.07026495171077832
+    },
+    {
+      "residue_index": 103,
+      "residue_name": "G",
+      "residue_root_mean_square_fluctuation": 0.07051221685366321
+    },
+    {
+      "residue_index": 104,
+      "residue_name": "V",
+      "residue_root_mean_square_fluctuation": 0.0708438170215551
+    },
+    {
+      "residue_index": 105,
+      "residue_name": "G",
+      "residue_root_mean_square_fluctuation": 0.06631062822839373
+    },
+    {
+      "residue_index": 106,
+      "residue_name": "G",
+      "residue_root_mean_square_fluctuation": 0.06373476059170076
+    },
+    {
+      "residue_index": 107,
+      "residue_name": "G",
+      "residue_root_mean_square_fluctuation": 0.06418079131035123
+    },
+    {
+      "residue_index": 108,
+      "residue_name": "S",
+      "residue_root_mean_square_fluctuation": 0.06468360631865819
+    },
+    {
+      "residue_index": 109,
+      "residue_name": "L",
+      "residue_root_mean_square_fluctuation": 0.06643794096850596
+    },
+    {
+      "residue_index": 110,
+      "residue_name": "V",
+      "residue_root_mean_square_fluctuation": 0.06286251736640881
+    },
+    {
+      "residue_index": 111,
+      "residue_name": "N",
+      "residue_root_mean_square_fluctuation": 0.05943358263969719
+    },
+    {
+      "residue_index": 112,
+      "residue_name": "G",
+      "residue_root_mean_square_fluctuation": 0.05604500383450915
+    },
+    {
+      "residue_index": 113,
+      "residue_name": "G",
+      "residue_root_mean_square_fluctuation": 0.06174239063026975
+    },
+    {
+      "residue_index": 114,
+      "residue_name": "M",
+      "residue_root_mean_square_fluctuation": 0.059742982930712216
+    },
+    {
+      "residue_index": 115,
+      "residue_name": "A",
+      "residue_root_mean_square_fluctuation": 0.06189613608228823
+    },
+    {
+      "residue_index": 116,
+      "residue_name": "V",
+      "residue_root_mean_square_fluctuation": 0.06621698522741984
+    },
+    {
+      "residue_index": 117,
+      "residue_name": "E",
+      "residue_root_mean_square_fluctuation": 0.07129261361344465
+    },
+    {
+      "residue_index": 118,
+      "residue_name": "P",
+      "residue_root_mean_square_fluctuation": 0.0737543158231493
+    },
+    {
+      "residue_index": 119,
+      "residue_name": "K",
+      "residue_root_mean_square_fluctuation": 0.08825942151136199
+    },
+    {
+      "residue_index": 120,
+      "residue_name": "R",
+      "residue_root_mean_square_fluctuation": 0.12268371125962012
+    },
+    {
+      "residue_index": 121,
+      "residue_name": "S",
+      "residue_root_mean_square_fluctuation": 0.13040028480595037
+    },
+    {
+      "residue_index": 122,
+      "residue_name": "Y",
+      "residue_root_mean_square_fluctuation": 0.0966219644013379
+    },
+    {
+      "residue_index": 123,
+      "residue_name": "F",
+      "residue_root_mean_square_fluctuation": 0.0896868725035096
+    },
+    {
+      "residue_index": 124,
+      "residue_name": "E",
+      "residue_root_mean_square_fluctuation": 0.11705489683328381
+    },
+    {
+      "residue_index": 125,
+      "residue_name": "E",
+      "residue_root_mean_square_fluctuation": 0.11003917057205638
+    },
+    {
+      "residue_index": 126,
+      "residue_name": "I",
+      "residue_root_mean_square_fluctuation": 0.08368191315385648
+    },
+    {
+      "residue_index": 127,
+      "residue_name": "L",
+      "residue_root_mean_square_fluctuation": 0.0858360158841445
+    },
+    {
+      "residue_index": 128,
+      "residue_name": "P",
+      "residue_root_mean_square_fluctuation": 0.12668556791074442
+    },
+    {
+      "residue_index": 129,
+      "residue_name": "R",
+      "residue_root_mean_square_fluctuation": 0.12765522206465743
+    },
+    {
+      "residue_index": 130,
+      "residue_name": "V",
+      "residue_root_mean_square_fluctuation": 0.10503618417308257
+    },
+    {
+      "residue_index": 131,
+      "residue_name": "D",
+      "residue_root_mean_square_fluctuation": 0.13467158480227773
+    },
+    {
+      "residue_index": 132,
+      "residue_name": "S",
+      "residue_root_mean_square_fluctuation": 0.12920773684213935
+    },
+    {
+      "residue_index": 133,
+      "residue_name": "S",
+      "residue_root_mean_square_fluctuation": 0.17855829012750893
+    },
+    {
+      "residue_index": 134,
+      "residue_name": "E",
+      "residue_root_mean_square_fluctuation": 0.1404472116950553
+    },
+    {
+      "residue_index": 135,
+      "residue_name": "M",
+      "residue_root_mean_square_fluctuation": 0.10832655514551043
+    },
+    {
+      "residue_index": 136,
+      "residue_name": "Y",
+      "residue_root_mean_square_fluctuation": 0.13876575372499178
+    },
+    {
+      "residue_index": 137,
+      "residue_name": "D",
+      "residue_root_mean_square_fluctuation": 0.18928400718558225
+    },
+    {
+      "residue_index": 138,
+      "residue_name": "R",
+      "residue_root_mean_square_fluctuation": 0.13268128276149638
+    },
+    {
+      "residue_index": 139,
+      "residue_name": "Y",
+      "residue_root_mean_square_fluctuation": 0.09059975921678158
+    },
+    {
+      "residue_index": 140,
+      "residue_name": "F",
+      "residue_root_mean_square_fluctuation": 0.0890505639338672
+    },
+    {
+      "residue_index": 141,
+      "residue_name": "P",
+      "residue_root_mean_square_fluctuation": 0.10607306019332012
+    },
+    {
+      "residue_index": 142,
+      "residue_name": "R",
+      "residue_root_mean_square_fluctuation": 0.09380243655075189
+    },
+    {
+      "residue_index": 143,
+      "residue_name": "A",
+      "residue_root_mean_square_fluctuation": 0.07527031094550421
+    },
+    {
+      "residue_index": 144,
+      "residue_name": "N",
+      "residue_root_mean_square_fluctuation": 0.07576509658821995
+    },
+    {
+      "residue_index": 145,
+      "residue_name": "S",
+      "residue_root_mean_square_fluctuation": 0.08834599235450251
+    },
+    {
+      "residue_index": 146,
+      "residue_name": "M",
+      "residue_root_mean_square_fluctuation": 0.07696435794587986
+    },
+    {
+      "residue_index": 147,
+      "residue_name": "L",
+      "residue_root_mean_square_fluctuation": 0.06997376680221716
+    },
+    {
+      "residue_index": 148,
+      "residue_name": "R",
+      "residue_root_mean_square_fluctuation": 0.07390373773884348
+    },
+    {
+      "residue_index": 149,
+      "residue_name": "V",
+      "residue_root_mean_square_fluctuation": 0.0716233103921478
+    },
+    {
+      "residue_index": 150,
+      "residue_name": "N",
+      "residue_root_mean_square_fluctuation": 0.08225350722914543
+    },
+    {
+      "residue_index": 151,
+      "residue_name": "H",
+      "residue_root_mean_square_fluctuation": 0.09744777278439118
+    },
+    {
+      "residue_index": 152,
+      "residue_name": "I",
+      "residue_root_mean_square_fluctuation": 0.11119738674223563
+    },
+    {
+      "residue_index": 153,
+      "residue_name": "D",
+      "residue_root_mean_square_fluctuation": 0.1623074692789658
+    },
+    {
+      "residue_index": 154,
+      "residue_name": "T",
+      "residue_root_mean_square_fluctuation": 0.16467549770176698
+    },
+    {
+      "residue_index": 155,
+      "residue_name": "K",
+      "residue_root_mean_square_fluctuation": 0.23552167233036464
+    },
+    {
+      "residue_index": 156,
+      "residue_name": "W",
+      "residue_root_mean_square_fluctuation": 0.17178602249873295
+    },
+    {
+      "residue_index": 157,
+      "residue_name": "F",
+      "residue_root_mean_square_fluctuation": 0.125546256436696
+    },
+    {
+      "residue_index": 158,
+      "residue_name": "E",
+      "residue_root_mean_square_fluctuation": 0.15573873538875668
+    },
+    {
+      "residue_index": 159,
+      "residue_name": "D",
+      "residue_root_mean_square_fluctuation": 0.19416100975617526
+    },
+    {
+      "residue_index": 160,
+      "residue_name": "T",
+      "residue_root_mean_square_fluctuation": 0.1569653360212783
+    },
+    {
+      "residue_index": 161,
+      "residue_name": "E",
+      "residue_root_mean_square_fluctuation": 0.13782736428947348
+    },
+    {
+      "residue_index": 162,
+      "residue_name": "W",
+      "residue_root_mean_square_fluctuation": 0.11051023007676775
+    },
+    {
+      "residue_index": 163,
+      "residue_name": "Y",
+      "residue_root_mean_square_fluctuation": 0.09559127243980503
+    },
+    {
+      "residue_index": 164,
+      "residue_name": "K",
+      "residue_root_mean_square_fluctuation": 0.11434369694656539
+    },
+    {
+      "residue_index": 165,
+      "residue_name": "F",
+      "residue_root_mean_square_fluctuation": 0.09274790146786008
+    },
+    {
+      "residue_index": 166,
+      "residue_name": "A",
+      "residue_root_mean_square_fluctuation": 0.08802140514198364
+    },
+    {
+      "residue_index": 167,
+      "residue_name": "R",
+      "residue_root_mean_square_fluctuation": 0.11275111204974998
+    },
+    {
+      "residue_index": 168,
+      "residue_name": "V",
+      "residue_root_mean_square_fluctuation": 0.11679324950818235
+    },
+    {
+      "residue_index": 169,
+      "residue_name": "S",
+      "residue_root_mean_square_fluctuation": 0.09847006258372755
+    },
+    {
+      "residue_index": 170,
+      "residue_name": "R",
+      "residue_root_mean_square_fluctuation": 0.11378765926573542
+    },
+    {
+      "residue_index": 171,
+      "residue_name": "E",
+      "residue_root_mean_square_fluctuation": 0.147315553848232
+    },
+    {
+      "residue_index": 172,
+      "residue_name": "Q",
+      "residue_root_mean_square_fluctuation": 0.1424448421789212
+    },
+    {
+      "residue_index": 173,
+      "residue_name": "A",
+      "residue_root_mean_square_fluctuation": 0.12818015170973135
+    },
+    {
+      "residue_index": 174,
+      "residue_name": "G",
+      "residue_root_mean_square_fluctuation": 0.1758617882212281
+    },
+    {
+      "residue_index": 175,
+      "residue_name": "K",
+      "residue_root_mean_square_fluctuation": 0.20898633778625392
+    },
+    {
+      "residue_index": 176,
+      "residue_name": "A",
+      "residue_root_mean_square_fluctuation": 0.1906170425941284
+    },
+    {
+      "residue_index": 177,
+      "residue_name": "G",
+      "residue_root_mean_square_fluctuation": 0.20369509138799916
+    },
+    {
+      "residue_index": 178,
+      "residue_name": "L",
+      "residue_root_mean_square_fluctuation": 0.14734124340866542
+    },
+    {
+      "residue_index": 179,
+      "residue_name": "G",
+      "residue_root_mean_square_fluctuation": 0.1473706852356153
+    },
+    {
+      "residue_index": 180,
+      "residue_name": "T",
+      "residue_root_mean_square_fluctuation": 0.1072402785187876
+    },
+    {
+      "residue_index": 181,
+      "residue_name": "V",
+      "residue_root_mean_square_fluctuation": 0.09436506255377845
+    },
+    {
+      "residue_index": 182,
+      "residue_name": "F",
+      "residue_root_mean_square_fluctuation": 0.08743552506365984
+    },
+    {
+      "residue_index": 183,
+      "residue_name": "V",
+      "residue_root_mean_square_fluctuation": 0.0678091526650876
+    },
+    {
+      "residue_index": 184,
+      "residue_name": "P",
+      "residue_root_mean_square_fluctuation": 0.06792652089090741
+    },
+    {
+      "residue_index": 185,
+      "residue_name": "N",
+      "residue_root_mean_square_fluctuation": 0.06547460995297905
+    },
+    {
+      "residue_index": 186,
+      "residue_name": "V",
+      "residue_root_mean_square_fluctuation": 0.0671644890096619
+    },
+    {
+      "residue_index": 187,
+      "residue_name": "Y",
+      "residue_root_mean_square_fluctuation": 0.07278176438004622
+    },
+    {
+      "residue_index": 188,
+      "residue_name": "D",
+      "residue_root_mean_square_fluctuation": 0.09375938766283756
+    },
+    {
+      "residue_index": 189,
+      "residue_name": "F",
+      "residue_root_mean_square_fluctuation": 0.11192563593803295
+    },
+    {
+      "residue_index": 190,
+      "residue_name": "G",
+      "residue_root_mean_square_fluctuation": 0.16117330155948947
+    },
+    {
+      "residue_index": 191,
+      "residue_name": "Y",
+      "residue_root_mean_square_fluctuation": 0.14113020983361674
+    },
+    {
+      "residue_index": 192,
+      "residue_name": "M",
+      "residue_root_mean_square_fluctuation": 0.11117942515246317
+    },
+    {
+      "residue_index": 193,
+      "residue_name": "Q",
+      "residue_root_mean_square_fluctuation": 0.15342324686399067
+    },
+    {
+      "residue_index": 194,
+      "residue_name": "R",
+      "residue_root_mean_square_fluctuation": 0.20094992668441733
+    },
+    {
+      "residue_index": 195,
+      "residue_name": "E",
+      "residue_root_mean_square_fluctuation": 0.15730829730581986
+    },
+    {
+      "residue_index": 196,
+      "residue_name": "A",
+      "residue_root_mean_square_fluctuation": 0.1652791651427678
+    },
+    {
+      "residue_index": 197,
+      "residue_name": "A",
+      "residue_root_mean_square_fluctuation": 0.26315155050603267
+    },
+    {
+      "residue_index": 198,
+      "residue_name": "G",
+      "residue_root_mean_square_fluctuation": 0.37747202212536707
+    },
+    {
+      "residue_index": 199,
+      "residue_name": "E",
+      "residue_root_mean_square_fluctuation": 0.5663401408921243
+    },
+    {
+      "residue_index": 200,
+      "residue_name": "V",
+      "residue_root_mean_square_fluctuation": 0.2981933270953085
+    },
+    {
+      "residue_index": 201,
+      "residue_name": "P",
+      "residue_root_mean_square_fluctuation": 0.18981345973419672
+    },
+    {
+      "residue_index": 202,
+      "residue_name": "K",
+      "residue_root_mean_square_fluctuation": 0.11779806036113671
+    },
+    {
+      "residue_index": 203,
+      "residue_name": "S",
+      "residue_root_mean_square_fluctuation": 0.09024395388379601
+    },
+    {
+      "residue_index": 204,
+      "residue_name": "A",
+      "residue_root_mean_square_fluctuation": 0.07456777986732813
+    },
+    {
+      "residue_index": 205,
+      "residue_name": "L",
+      "residue_root_mean_square_fluctuation": 0.09411804460649945
+    },
+    {
+      "residue_index": 206,
+      "residue_name": "A",
+      "residue_root_mean_square_fluctuation": 0.09967989071890601
+    },
+    {
+      "residue_index": 207,
+      "residue_name": "T",
+      "residue_root_mean_square_fluctuation": 0.07882123107883968
+    },
+    {
+      "residue_index": 208,
+      "residue_name": "E",
+      "residue_root_mean_square_fluctuation": 0.07127687710493093
+    },
+    {
+      "residue_index": 209,
+      "residue_name": "V",
+      "residue_root_mean_square_fluctuation": 0.062383192854308156
+    },
+    {
+      "residue_index": 210,
+      "residue_name": "I",
+      "residue_root_mean_square_fluctuation": 0.060770307721894096
+    },
+    {
+      "residue_index": 211,
+      "residue_name": "Y",
+      "residue_root_mean_square_fluctuation": 0.06863932219238535
+    },
+    {
+      "residue_index": 212,
+      "residue_name": "G",
+      "residue_root_mean_square_fluctuation": 0.06501598727914785
+    },
+    {
+      "residue_index": 213,
+      "residue_name": "N",
+      "residue_root_mean_square_fluctuation": 0.06990755513860476
+    },
+    {
+      "residue_index": 214,
+      "residue_name": "N",
+      "residue_root_mean_square_fluctuation": 0.08512900279250785
+    },
+    {
+      "residue_index": 215,
+      "residue_name": "H",
+      "residue_root_mean_square_fluctuation": 0.09964410414825708
+    },
+    {
+      "residue_index": 216,
+      "residue_name": "G",
+      "residue_root_mean_square_fluctuation": 0.0893239471008202
+    },
+    {
+      "residue_index": 217,
+      "residue_name": "K",
+      "residue_root_mean_square_fluctuation": 0.07233673887961416
+    },
+    {
+      "residue_index": 218,
+      "residue_name": "Q",
+      "residue_root_mean_square_fluctuation": 0.0684519936698961
+    },
+    {
+      "residue_index": 219,
+      "residue_name": "S",
+      "residue_root_mean_square_fluctuation": 0.06956448187653329
+    },
+    {
+      "residue_index": 220,
+      "residue_name": "L",
+      "residue_root_mean_square_fluctuation": 0.06850038277270443
+    },
+    {
+      "residue_index": 221,
+      "residue_name": "D",
+      "residue_root_mean_square_fluctuation": 0.07385802866640304
+    },
+    {
+      "residue_index": 222,
+      "residue_name": "K",
+      "residue_root_mean_square_fluctuation": 0.07621269023795307
+    },
+    {
+      "residue_index": 223,
+      "residue_name": "T",
+      "residue_root_mean_square_fluctuation": 0.07689678933703498
+    },
+    {
+      "residue_index": 224,
+      "residue_name": "Y",
+      "residue_root_mean_square_fluctuation": 0.0788422686441127
+    },
+    {
+      "residue_index": 225,
+      "residue_name": "L",
+      "residue_root_mean_square_fluctuation": 0.08060448312574706
+    },
+    {
+      "residue_index": 226,
+      "residue_name": "A",
+      "residue_root_mean_square_fluctuation": 0.10116269991619381
+    },
+    {
+      "residue_index": 227,
+      "residue_name": "A",
+      "residue_root_mean_square_fluctuation": 0.11645357352201428
+    },
+    {
+      "residue_index": 228,
+      "residue_name": "A",
+      "residue_root_mean_square_fluctuation": 0.10497804640484475
+    },
+    {
+      "residue_index": 229,
+      "residue_name": "L",
+      "residue_root_mean_square_fluctuation": 0.12900880130783554
+    },
+    {
+      "residue_index": 230,
+      "residue_name": "G",
+      "residue_root_mean_square_fluctuation": 0.1960531061874925
+    },
+    {
+      "residue_index": 231,
+      "residue_name": "T",
+      "residue_root_mean_square_fluctuation": 0.18304773163848118
+    },
+    {
+      "residue_index": 232,
+      "residue_name": "G",
+      "residue_root_mean_square_fluctuation": 0.20924288906495137
+    },
+    {
+      "residue_index": 233,
+      "residue_name": "K",
+      "residue_root_mean_square_fluctuation": 0.15758607849508802
+    },
+    {
+      "residue_index": 234,
+      "residue_name": "V",
+      "residue_root_mean_square_fluctuation": 0.1149575382125513
+    },
+    {
+      "residue_index": 235,
+      "residue_name": "T",
+      "residue_root_mean_square_fluctuation": 0.11366152299487131
+    },
+    {
+      "residue_index": 236,
+      "residue_name": "I",
+      "residue_root_mean_square_fluctuation": 0.09277996403735475
+    },
+    {
+      "residue_index": 237,
+      "residue_name": "Q",
+      "residue_root_mean_square_fluctuation": 0.10058184558257122
+    },
+    {
+      "residue_index": 238,
+      "residue_name": "T",
+      "residue_root_mean_square_fluctuation": 0.09777490440105613
+    },
+    {
+      "residue_index": 239,
+      "residue_name": "L",
+      "residue_root_mean_square_fluctuation": 0.10555049714264221
+    },
+    {
+      "residue_index": 240,
+      "residue_name": "H",
+      "residue_root_mean_square_fluctuation": 0.09943686165746136
+    },
+    {
+      "residue_index": 241,
+      "residue_name": "Q",
+      "residue_root_mean_square_fluctuation": 0.09507814769998625
+    },
+    {
+      "residue_index": 242,
+      "residue_name": "V",
+      "residue_root_mean_square_fluctuation": 0.09621875125242602
+    },
+    {
+      "residue_index": 243,
+      "residue_name": "K",
+      "residue_root_mean_square_fluctuation": 0.1281114416909721
+    },
+    {
+      "residue_index": 244,
+      "residue_name": "T",
+      "residue_root_mean_square_fluctuation": 0.12229971023179849
+    },
+    {
+      "residue_index": 245,
+      "residue_name": "I",
+      "residue_root_mean_square_fluctuation": 0.1063095710138015
+    },
+    {
+      "residue_index": 246,
+      "residue_name": "R",
+      "residue_root_mean_square_fluctuation": 0.13022571964931423
+    },
+    {
+      "residue_index": 247,
+      "residue_name": "Q",
+      "residue_root_mean_square_fluctuation": 0.13619139249007445
+    },
+    {
+      "residue_index": 248,
+      "residue_name": "T",
+      "residue_root_mean_square_fluctuation": 0.18130923030039667
+    },
+    {
+      "residue_index": 249,
+      "residue_name": "K",
+      "residue_root_mean_square_fluctuation": 0.31715738981180186
+    },
+    {
+      "residue_index": 250,
+      "residue_name": "D",
+      "residue_root_mean_square_fluctuation": 0.3556504718731022
+    },
+    {
+      "residue_index": 251,
+      "residue_name": "G",
+      "residue_root_mean_square_fluctuation": 0.19657420211754698
+    },
+    {
+      "residue_index": 252,
+      "residue_name": "G",
+      "residue_root_mean_square_fluctuation": 0.13692598865932984
+    },
+    {
+      "residue_index": 253,
+      "residue_name": "Y",
+      "residue_root_mean_square_fluctuation": 0.11652770959353355
+    },
+    {
+      "residue_index": 254,
+      "residue_name": "A",
+      "residue_root_mean_square_fluctuation": 0.12706977089788732
+    },
+    {
+      "residue_index": 255,
+      "residue_name": "L",
+      "residue_root_mean_square_fluctuation": 0.11342447260265202
+    },
+    {
+      "residue_index": 256,
+      "residue_name": "T",
+      "residue_root_mean_square_fluctuation": 0.13188611419080398
+    },
+    {
+      "residue_index": 257,
+      "residue_name": "V",
+      "residue_root_mean_square_fluctuation": 0.12536631338630086
+    },
+    {
+      "residue_index": 258,
+      "residue_name": "E",
+      "residue_root_mean_square_fluctuation": 0.15630636962584016
+    },
+    {
+      "residue_index": 259,
+      "residue_name": "Q",
+      "residue_root_mean_square_fluctuation": 0.15787395210904198
+    },
+    {
+      "residue_index": 260,
+      "residue_name": "K",
+      "residue_root_mean_square_fluctuation": 0.2111581816859789
+    },
+    {
+      "residue_index": 261,
+      "residue_name": "D",
+      "residue_root_mean_square_fluctuation": 0.22563242574339815
+    },
+    {
+      "residue_index": 262,
+      "residue_name": "T",
+      "residue_root_mean_square_fluctuation": 0.1614099269397068
+    },
+    {
+      "residue_index": 263,
+      "residue_name": "D",
+      "residue_root_mean_square_fluctuation": 0.34737512028785356
+    },
+    {
+      "residue_index": 264,
+      "residue_name": "G",
+      "residue_root_mean_square_fluctuation": 0.30678269485134246
+    },
+    {
+      "residue_index": 265,
+      "residue_name": "K",
+      "residue_root_mean_square_fluctuation": 0.7637116338839338
+    },
+    {
+      "residue_index": 266,
+      "residue_name": "L",
+      "residue_root_mean_square_fluctuation": 0.5220544081886083
+    },
+    {
+      "residue_index": 267,
+      "residue_name": "L",
+      "residue_root_mean_square_fluctuation": 0.6038243231059996
+    },
+    {
+      "residue_index": 268,
+      "residue_name": "A",
+      "residue_root_mean_square_fluctuation": 0.5916494260951574
+    },
+    {
+      "residue_index": 269,
+      "residue_name": "T",
+      "residue_root_mean_square_fluctuation": 0.31562681885864663
+    },
+    {
+      "residue_index": 270,
+      "residue_name": "K",
+      "residue_root_mean_square_fluctuation": 0.18016834188860845
+    },
+    {
+      "residue_index": 271,
+      "residue_name": "E",
+      "residue_root_mean_square_fluctuation": 0.16076888002796874
+    },
+    {
+      "residue_index": 272,
+      "residue_name": "I",
+      "residue_root_mean_square_fluctuation": 0.1346443857445255
+    },
+    {
+      "residue_index": 273,
+      "residue_name": "S",
+      "residue_root_mean_square_fluctuation": 0.1332104008578985
+    },
+    {
+      "residue_index": 274,
+      "residue_name": "C",
+      "residue_root_mean_square_fluctuation": 0.12051706868928204
+    },
+    {
+      "residue_index": 275,
+      "residue_name": "R",
+      "residue_root_mean_square_fluctuation": 0.12501622924553443
+    },
+    {
+      "residue_index": 276,
+      "residue_name": "Y",
+      "residue_root_mean_square_fluctuation": 0.09472671011488559
+    },
+    {
+      "residue_index": 277,
+      "residue_name": "L",
+      "residue_root_mean_square_fluctuation": 0.07084528005100041
+    },
+    {
+      "residue_index": 278,
+      "residue_name": "F",
+      "residue_root_mean_square_fluctuation": 0.05439771220730021
+    },
+    {
+      "residue_index": 279,
+      "residue_name": "L",
+      "residue_root_mean_square_fluctuation": 0.05000501407887325
+    },
+    {
+      "residue_index": 280,
+      "residue_name": "G",
+      "residue_root_mean_square_fluctuation": 0.04911835898012209
+    },
+    {
+      "residue_index": 281,
+      "residue_name": "A",
+      "residue_root_mean_square_fluctuation": 0.05473556154560887
+    },
+    {
+      "residue_index": 282,
+      "residue_name": "G",
+      "residue_root_mean_square_fluctuation": 0.056244203248484524
+    },
+    {
+      "residue_index": 283,
+      "residue_name": "S",
+      "residue_root_mean_square_fluctuation": 0.061256263860985066
+    },
+    {
+      "residue_index": 284,
+      "residue_name": "L",
+      "residue_root_mean_square_fluctuation": 0.06815014920227151
+    },
+    {
+      "residue_index": 285,
+      "residue_name": "G",
+      "residue_root_mean_square_fluctuation": 0.06351198403545984
+    },
+    {
+      "residue_index": 286,
+      "residue_name": "S",
+      "residue_root_mean_square_fluctuation": 0.05970494269259014
+    },
+    {
+      "residue_index": 287,
+      "residue_name": "T",
+      "residue_root_mean_square_fluctuation": 0.07363475586421946
+    },
+    {
+      "residue_index": 288,
+      "residue_name": "E",
+      "residue_root_mean_square_fluctuation": 0.09499004019194644
+    },
+    {
+      "residue_index": 289,
+      "residue_name": "L",
+      "residue_root_mean_square_fluctuation": 0.09053208456432425
+    },
+    {
+      "residue_index": 290,
+      "residue_name": "L",
+      "residue_root_mean_square_fluctuation": 0.08631124867197829
+    },
+    {
+      "residue_index": 291,
+      "residue_name": "V",
+      "residue_root_mean_square_fluctuation": 0.10895166809958014
+    },
+    {
+      "residue_index": 292,
+      "residue_name": "R",
+      "residue_root_mean_square_fluctuation": 0.12746976000755708
+    },
+    {
+      "residue_index": 293,
+      "residue_name": "A",
+      "residue_root_mean_square_fluctuation": 0.11997895506124848
+    },
+    {
+      "residue_index": 294,
+      "residue_name": "R",
+      "residue_root_mean_square_fluctuation": 0.13905310924611483
+    },
+    {
+      "residue_index": 295,
+      "residue_name": "D",
+      "residue_root_mean_square_fluctuation": 0.17715960594685187
+    },
+    {
+      "residue_index": 296,
+      "residue_name": "T",
+      "residue_root_mean_square_fluctuation": 0.19248311445616617
+    },
+    {
+      "residue_index": 297,
+      "residue_name": "G",
+      "residue_root_mean_square_fluctuation": 0.19174839487050255
+    },
+    {
+      "residue_index": 298,
+      "residue_name": "T",
+      "residue_root_mean_square_fluctuation": 0.15248071921960238
+    },
+    {
+      "residue_index": 299,
+      "residue_name": "L",
+      "residue_root_mean_square_fluctuation": 0.13240695374936076
+    },
+    {
+      "residue_index": 300,
+      "residue_name": "P",
+      "residue_root_mean_square_fluctuation": 0.16996008440133636
+    },
+    {
+      "residue_index": 301,
+      "residue_name": "N",
+      "residue_root_mean_square_fluctuation": 0.16005304482162475
+    },
+    {
+      "residue_index": 302,
+      "residue_name": "L",
+      "residue_root_mean_square_fluctuation": 0.1235296530108691
+    },
+    {
+      "residue_index": 303,
+      "residue_name": "N",
+      "residue_root_mean_square_fluctuation": 0.13324984585717012
+    },
+    {
+      "residue_index": 304,
+      "residue_name": "S",
+      "residue_root_mean_square_fluctuation": 0.1419512306550882
+    },
+    {
+      "residue_index": 305,
+      "residue_name": "E",
+      "residue_root_mean_square_fluctuation": 0.10925246271226484
+    },
+    {
+      "residue_index": 306,
+      "residue_name": "V",
+      "residue_root_mean_square_fluctuation": 0.09414968903170132
+    },
+    {
+      "residue_index": 307,
+      "residue_name": "G",
+      "residue_root_mean_square_fluctuation": 0.09642479383288834
+    },
+    {
+      "residue_index": 308,
+      "residue_name": "A",
+      "residue_root_mean_square_fluctuation": 0.09507030883625954
+    },
+    {
+      "residue_index": 309,
+      "residue_name": "G",
+      "residue_root_mean_square_fluctuation": 0.08317621025419324
+    },
+    {
+      "residue_index": 310,
+      "residue_name": "W",
+      "residue_root_mean_square_fluctuation": 0.07313402321269472
+    },
+    {
+      "residue_index": 311,
+      "residue_name": "G",
+      "residue_root_mean_square_fluctuation": 0.07017153178076098
+    },
+    {
+      "residue_index": 312,
+      "residue_name": "P",
+      "residue_root_mean_square_fluctuation": 0.06862525637697028
+    },
+    {
+      "residue_index": 313,
+      "residue_name": "N",
+      "residue_root_mean_square_fluctuation": 0.0641978682702162
+    },
+    {
+      "residue_index": 314,
+      "residue_name": "G",
+      "residue_root_mean_square_fluctuation": 0.07346895267541767
+    },
+    {
+      "residue_index": 315,
+      "residue_name": "N",
+      "residue_root_mean_square_fluctuation": 0.06887780027894563
+    },
+    {
+      "residue_index": 316,
+      "residue_name": "I",
+      "residue_root_mean_square_fluctuation": 0.07356920140735412
+    },
+    {
+      "residue_index": 317,
+      "residue_name": "M",
+      "residue_root_mean_square_fluctuation": 0.06983403213304126
+    },
+    {
+      "residue_index": 318,
+      "residue_name": "T",
+      "residue_root_mean_square_fluctuation": 0.07905913118343134
+    },
+    {
+      "residue_index": 319,
+      "residue_name": "A",
+      "residue_root_mean_square_fluctuation": 0.08627963570590848
+    },
+    {
+      "residue_index": 320,
+      "residue_name": "R",
+      "residue_root_mean_square_fluctuation": 0.10592828167677742
+    },
+    {
+      "residue_index": 321,
+      "residue_name": "A",
+      "residue_root_mean_square_fluctuation": 0.1297529258937193
+    },
+    {
+      "residue_index": 322,
+      "residue_name": "N",
+      "residue_root_mean_square_fluctuation": 0.14531190357333018
+    },
+    {
+      "residue_index": 323,
+      "residue_name": "H",
+      "residue_root_mean_square_fluctuation": 0.20030469638785883
+    },
+    {
+      "residue_index": 324,
+      "residue_name": "M",
+      "residue_root_mean_square_fluctuation": 0.25496098178176796
+    },
+    {
+      "residue_index": 325,
+      "residue_name": "W",
+      "residue_root_mean_square_fluctuation": 0.26533440681904996
+    },
+    {
+      "residue_index": 326,
+      "residue_name": "N",
+      "residue_root_mean_square_fluctuation": 0.16611114185843456
+    },
+    {
+      "residue_index": 327,
+      "residue_name": "P",
+      "residue_root_mean_square_fluctuation": 0.14686926428388983
+    },
+    {
+      "residue_index": 328,
+      "residue_name": "T",
+      "residue_root_mean_square_fluctuation": 0.11286841051449664
+    },
+    {
+      "residue_index": 329,
+      "residue_name": "G",
+      "residue_root_mean_square_fluctuation": 0.12584473243570715
+    },
+    {
+      "residue_index": 330,
+      "residue_name": "A",
+      "residue_root_mean_square_fluctuation": 0.12725051808533275
+    },
+    {
+      "residue_index": 331,
+      "residue_name": "H",
+      "residue_root_mean_square_fluctuation": 0.1103203546851324
+    },
+    {
+      "residue_index": 332,
+      "residue_name": "Q",
+      "residue_root_mean_square_fluctuation": 0.0902013705475519
+    },
+    {
+      "residue_index": 333,
+      "residue_name": "S",
+      "residue_root_mean_square_fluctuation": 0.07556770148093897
+    },
+    {
+      "residue_index": 334,
+      "residue_name": "S",
+      "residue_root_mean_square_fluctuation": 0.06505403859708815
+    },
+    {
+      "residue_index": 335,
+      "residue_name": "I",
+      "residue_root_mean_square_fluctuation": 0.06088377545516742
+    },
+    {
+      "residue_index": 336,
+      "residue_name": "P",
+      "residue_root_mean_square_fluctuation": 0.06162709101852762
+    },
+    {
+      "residue_index": 337,
+      "residue_name": "A",
+      "residue_root_mean_square_fluctuation": 0.0728502535220715
+    },
+    {
+      "residue_index": 338,
+      "residue_name": "L",
+      "residue_root_mean_square_fluctuation": 0.07906154851912306
+    },
+    {
+      "residue_index": 339,
+      "residue_name": "G",
+      "residue_root_mean_square_fluctuation": 0.07307535069527854
+    },
+    {
+      "residue_index": 340,
+      "residue_name": "I",
+      "residue_root_mean_square_fluctuation": 0.08356706274843795
+    },
+    {
+      "residue_index": 341,
+      "residue_name": "D",
+      "residue_root_mean_square_fluctuation": 0.09165639330641565
+    },
+    {
+      "residue_index": 342,
+      "residue_name": "A",
+      "residue_root_mean_square_fluctuation": 0.1009186576401772
+    },
+    {
+      "residue_index": 343,
+      "residue_name": "W",
+      "residue_root_mean_square_fluctuation": 0.09404791003805825
+    },
+    {
+      "residue_index": 344,
+      "residue_name": "D",
+      "residue_root_mean_square_fluctuation": 0.11781372421813477
+    },
+    {
+      "residue_index": 345,
+      "residue_name": "N",
+      "residue_root_mean_square_fluctuation": 0.10932805422915529
+    },
+    {
+      "residue_index": 346,
+      "residue_name": "S",
+      "residue_root_mean_square_fluctuation": 0.12627827044394607
+    },
+    {
+      "residue_index": 347,
+      "residue_name": "D",
+      "residue_root_mean_square_fluctuation": 0.1212088479312228
+    },
+    {
+      "residue_index": 348,
+      "residue_name": "S",
+      "residue_root_mean_square_fluctuation": 0.11832553819378137
+    },
+    {
+      "residue_index": 349,
+      "residue_name": "S",
+      "residue_root_mean_square_fluctuation": 0.09897113439385313
+    },
+    {
+      "residue_index": 350,
+      "residue_name": "V",
+      "residue_root_mean_square_fluctuation": 0.08490930464352739
+    },
+    {
+      "residue_index": 351,
+      "residue_name": "F",
+      "residue_root_mean_square_fluctuation": 0.07648232511224358
+    },
+    {
+      "residue_index": 352,
+      "residue_name": "A",
+      "residue_root_mean_square_fluctuation": 0.06715934670697417
+    },
+    {
+      "residue_index": 353,
+      "residue_name": "E",
+      "residue_root_mean_square_fluctuation": 0.06136426336878148
+    },
+    {
+      "residue_index": 354,
+      "residue_name": "I",
+      "residue_root_mean_square_fluctuation": 0.06297530634200607
+    },
+    {
+      "residue_index": 355,
+      "residue_name": "A",
+      "residue_root_mean_square_fluctuation": 0.05968711870771255
+    },
+    {
+      "residue_index": 356,
+      "residue_name": "P",
+      "residue_root_mean_square_fluctuation": 0.06767745085258374
+    },
+    {
+      "residue_index": 357,
+      "residue_name": "M",
+      "residue_root_mean_square_fluctuation": 0.07826010978300951
+    },
+    {
+      "residue_index": 358,
+      "residue_name": "P",
+      "residue_root_mean_square_fluctuation": 0.08406375813003358
+    },
+    {
+      "residue_index": 359,
+      "residue_name": "A",
+      "residue_root_mean_square_fluctuation": 0.10286377910339528
+    },
+    {
+      "residue_index": 360,
+      "residue_name": "G",
+      "residue_root_mean_square_fluctuation": 0.11177135405512047
+    },
+    {
+      "residue_index": 361,
+      "residue_name": "L",
+      "residue_root_mean_square_fluctuation": 0.1413098879517841
+    },
+    {
+      "residue_index": 362,
+      "residue_name": "E",
+      "residue_root_mean_square_fluctuation": 0.14969970617364908
+    },
+    {
+      "residue_index": 363,
+      "residue_name": "T",
+      "residue_root_mean_square_fluctuation": 0.13560786120928228
+    },
+    {
+      "residue_index": 364,
+      "residue_name": "W",
+      "residue_root_mean_square_fluctuation": 0.13136548961611608
+    },
+    {
+      "residue_index": 365,
+      "residue_name": "V",
+      "residue_root_mean_square_fluctuation": 0.10099404276219091
+    },
+    {
+      "residue_index": 366,
+      "residue_name": "S",
+      "residue_root_mean_square_fluctuation": 0.08207187578047459
+    },
+    {
+      "residue_index": 367,
+      "residue_name": "L",
+      "residue_root_mean_square_fluctuation": 0.07163092608771024
+    },
+    {
+      "residue_index": 368,
+      "residue_name": "Y",
+      "residue_root_mean_square_fluctuation": 0.061569374263330874
+    },
+    {
+      "residue_index": 369,
+      "residue_name": "L",
+      "residue_root_mean_square_fluctuation": 0.058698942785660735
+    },
+    {
+      "residue_index": 370,
+      "residue_name": "A",
+      "residue_root_mean_square_fluctuation": 0.06673160641374343
+    },
+    {
+      "residue_index": 371,
+      "residue_name": "I",
+      "residue_root_mean_square_fluctuation": 0.06806726526934165
+    },
+    {
+      "residue_index": 372,
+      "residue_name": "T",
+      "residue_root_mean_square_fluctuation": 0.07819676316753947
+    },
+    {
+      "residue_index": 373,
+      "residue_name": "K",
+      "residue_root_mean_square_fluctuation": 0.08492468829145271
+    },
+    {
+      "residue_index": 374,
+      "residue_name": "N",
+      "residue_root_mean_square_fluctuation": 0.09401306413201801
+    },
+    {
+      "residue_index": 375,
+      "residue_name": "P",
+      "residue_root_mean_square_fluctuation": 0.09759285360159256
+    },
+    {
+      "residue_index": 376,
+      "residue_name": "Q",
+      "residue_root_mean_square_fluctuation": 0.09763914876198855
+    },
+    {
+      "residue_index": 377,
+      "residue_name": "R",
+      "residue_root_mean_square_fluctuation": 0.08578476315176445
+    },
+    {
+      "residue_index": 378,
+      "residue_name": "G",
+      "residue_root_mean_square_fluctuation": 0.09021634497748915
+    },
+    {
+      "residue_index": 379,
+      "residue_name": "T",
+      "residue_root_mean_square_fluctuation": 0.0974178555379776
+    },
+    {
+      "residue_index": 380,
+      "residue_name": "F",
+      "residue_root_mean_square_fluctuation": 0.10357710435298455
+    },
+    {
+      "residue_index": 381,
+      "residue_name": "V",
+      "residue_root_mean_square_fluctuation": 0.13468837198760586
+    },
+    {
+      "residue_index": 382,
+      "residue_name": "Y",
+      "residue_root_mean_square_fluctuation": 0.15785336060894822
+    },
+    {
+      "residue_index": 383,
+      "residue_name": "D",
+      "residue_root_mean_square_fluctuation": 0.22691694746832683
+    },
+    {
+      "residue_index": 384,
+      "residue_name": "A",
+      "residue_root_mean_square_fluctuation": 0.3492068427596295
+    },
+    {
+      "residue_index": 385,
+      "residue_name": "A",
+      "residue_root_mean_square_fluctuation": 0.9792640184778808
+    },
+    {
+      "residue_index": 386,
+      "residue_name": "T",
+      "residue_root_mean_square_fluctuation": 0.5150749201284321
+    },
+    {
+      "residue_index": 387,
+      "residue_name": "D",
+      "residue_root_mean_square_fluctuation": 0.22342674183618003
+    },
+    {
+      "residue_index": 388,
+      "residue_name": "R",
+      "residue_root_mean_square_fluctuation": 0.1736314147681441
+    },
+    {
+      "residue_index": 389,
+      "residue_name": "A",
+      "residue_root_mean_square_fluctuation": 0.12723612264904882
+    },
+    {
+      "residue_index": 390,
+      "residue_name": "K",
+      "residue_root_mean_square_fluctuation": 0.1278762543117346
+    },
+    {
+      "residue_index": 391,
+      "residue_name": "L",
+      "residue_root_mean_square_fluctuation": 0.10168190309080989
+    },
+    {
+      "residue_index": 392,
+      "residue_name": "N",
+      "residue_root_mean_square_fluctuation": 0.1128061948749302
+    },
+    {
+      "residue_index": 393,
+      "residue_name": "W",
+      "residue_root_mean_square_fluctuation": 0.10334461463678674
+    },
+    {
+      "residue_index": 394,
+      "residue_name": "T",
+      "residue_root_mean_square_fluctuation": 0.12378082639996374
+    },
+    {
+      "residue_index": 395,
+      "residue_name": "R",
+      "residue_root_mean_square_fluctuation": 0.11780937146002811
+    },
+    {
+      "residue_index": 396,
+      "residue_name": "D",
+      "residue_root_mean_square_fluctuation": 0.13366972122315884
+    },
+    {
+      "residue_index": 397,
+      "residue_name": "Q",
+      "residue_root_mean_square_fluctuation": 0.11205569685048883
+    },
+    {
+      "residue_index": 398,
+      "residue_name": "N",
+      "residue_root_mean_square_fluctuation": 0.09870302447991613
+    },
+    {
+      "residue_index": 399,
+      "residue_name": "A",
+      "residue_root_mean_square_fluctuation": 0.11583316521233054
+    },
+    {
+      "residue_index": 400,
+      "residue_name": "P",
+      "residue_root_mean_square_fluctuation": 0.11255783768225688
+    },
+    {
+      "residue_index": 401,
+      "residue_name": "A",
+      "residue_root_mean_square_fluctuation": 0.09204298968959394
+    },
+    {
+      "residue_index": 402,
+      "residue_name": "V",
+      "residue_root_mean_square_fluctuation": 0.09663300179740165
+    },
+    {
+      "residue_index": 403,
+      "residue_name": "N",
+      "residue_root_mean_square_fluctuation": 0.11212387880759805
+    },
+    {
+      "residue_index": 404,
+      "residue_name": "A",
+      "residue_root_mean_square_fluctuation": 0.10222476626633539
+    },
+    {
+      "residue_index": 405,
+      "residue_name": "A",
+      "residue_root_mean_square_fluctuation": 0.08871754239574373
+    },
+    {
+      "residue_index": 406,
+      "residue_name": "K",
+      "residue_root_mean_square_fluctuation": 0.1074643331681682
+    },
+    {
+      "residue_index": 407,
+      "residue_name": "A",
+      "residue_root_mean_square_fluctuation": 0.11941430593952572
+    },
+    {
+      "residue_index": 408,
+      "residue_name": "L",
+      "residue_root_mean_square_fluctuation": 0.10777607175803383
+    },
+    {
+      "residue_index": 409,
+      "residue_name": "F",
+      "residue_root_mean_square_fluctuation": 0.1049411198322125
+    },
+    {
+      "residue_index": 410,
+      "residue_name": "D",
+      "residue_root_mean_square_fluctuation": 0.1424505883290832
+    },
+    {
+      "residue_index": 411,
+      "residue_name": "R",
+      "residue_root_mean_square_fluctuation": 0.1546811250741897
+    },
+    {
+      "residue_index": 412,
+      "residue_name": "I",
+      "residue_root_mean_square_fluctuation": 0.13620370199166396
+    },
+    {
+      "residue_index": 413,
+      "residue_name": "N",
+      "residue_root_mean_square_fluctuation": 0.15896265170552973
+    },
+    {
+      "residue_index": 414,
+      "residue_name": "K",
+      "residue_root_mean_square_fluctuation": 0.22284761467084696
+    },
+    {
+      "residue_index": 415,
+      "residue_name": "A",
+      "residue_root_mean_square_fluctuation": 0.22303334040975367
+    },
+    {
+      "residue_index": 416,
+      "residue_name": "N",
+      "residue_root_mean_square_fluctuation": 0.20124388490459877
+    },
+    {
+      "residue_index": 417,
+      "residue_name": "G",
+      "residue_root_mean_square_fluctuation": 0.23857441696675316
+    },
+    {
+      "residue_index": 418,
+      "residue_name": "T",
+      "residue_root_mean_square_fluctuation": 0.18007834363838363
+    },
+    {
+      "residue_index": 419,
+      "residue_name": "I",
+      "residue_root_mean_square_fluctuation": 0.1695588461033536
+    },
+    {
+      "residue_index": 420,
+      "residue_name": "Y",
+      "residue_root_mean_square_fluctuation": 0.1348687130275488
+    },
+    {
+      "residue_index": 421,
+      "residue_name": "R",
+      "residue_root_mean_square_fluctuation": 0.1298492044871715
+    },
+    {
+      "residue_index": 422,
+      "residue_name": "Y",
+      "residue_root_mean_square_fluctuation": 0.15079014122965187
+    },
+    {
+      "residue_index": 423,
+      "residue_name": "D",
+      "residue_root_mean_square_fluctuation": 0.16070846010294149
+    },
+    {
+      "residue_index": 424,
+      "residue_name": "L",
+      "residue_root_mean_square_fluctuation": 0.11787444029759692
+    },
+    {
+      "residue_index": 425,
+      "residue_name": "F",
+      "residue_root_mean_square_fluctuation": 0.12528851651915116
+    },
+    {
+      "residue_index": 426,
+      "residue_name": "G",
+      "residue_root_mean_square_fluctuation": 0.18939933871852757
+    },
+    {
+      "residue_index": 427,
+      "residue_name": "T",
+      "residue_root_mean_square_fluctuation": 0.6865917051752967
+    },
+    {
+      "residue_index": 428,
+      "residue_name": "Q",
+      "residue_root_mean_square_fluctuation": 0.6577367369262935
+    },
+    {
+      "residue_index": 429,
+      "residue_name": "L",
+      "residue_root_mean_square_fluctuation": 0.26004291455156137
+    },
+    {
+      "residue_index": 430,
+      "residue_name": "K",
+      "residue_root_mean_square_fluctuation": 0.14700396359244153
+    },
+    {
+      "residue_index": 431,
+      "residue_name": "A",
+      "residue_root_mean_square_fluctuation": 0.11469535914993066
+    },
+    {
+      "residue_index": 432,
+      "residue_name": "F",
+      "residue_root_mean_square_fluctuation": 0.09385244495531875
+    },
+    {
+      "residue_index": 433,
+      "residue_name": "A",
+      "residue_root_mean_square_fluctuation": 0.09258453037644333
+    },
+    {
+      "residue_index": 434,
+      "residue_name": "D",
+      "residue_root_mean_square_fluctuation": 0.09917000178024946
+    },
+    {
+      "residue_index": 435,
+      "residue_name": "D",
+      "residue_root_mean_square_fluctuation": 0.10094691130940525
+    },
+    {
+      "residue_index": 436,
+      "residue_name": "F",
+      "residue_root_mean_square_fluctuation": 0.07743447101646812
+    },
+    {
+      "residue_index": 437,
+      "residue_name": "C",
+      "residue_root_mean_square_fluctuation": 0.06850788917687375
+    },
+    {
+      "residue_index": 438,
+      "residue_name": "Y",
+      "residue_root_mean_square_fluctuation": 0.05979514457430676
+    },
+    {
+      "residue_index": 439,
+      "residue_name": "H",
+      "residue_root_mean_square_fluctuation": 0.060794458079305565
+    },
+    {
+      "residue_index": 440,
+      "residue_name": "P",
+      "residue_root_mean_square_fluctuation": 0.06431017451980443
+    },
+    {
+      "residue_index": 441,
+      "residue_name": "L",
+      "residue_root_mean_square_fluctuation": 0.06308190829559468
+    },
+    {
+      "residue_index": 442,
+      "residue_name": "G",
+      "residue_root_mean_square_fluctuation": 0.06659611964671844
+    },
+    {
+      "residue_index": 443,
+      "residue_name": "G",
+      "residue_root_mean_square_fluctuation": 0.07619761748989441
+    },
+    {
+      "residue_index": 444,
+      "residue_name": "C",
+      "residue_root_mean_square_fluctuation": 0.07015941204249229
+    },
+    {
+      "residue_index": 445,
+      "residue_name": "V",
+      "residue_root_mean_square_fluctuation": 0.07028081531105787
+    },
+    {
+      "residue_index": 446,
+      "residue_name": "L",
+      "residue_root_mean_square_fluctuation": 0.07459979506728961
+    },
+    {
+      "residue_index": 447,
+      "residue_name": "G",
+      "residue_root_mean_square_fluctuation": 0.09420682286422019
+    },
+    {
+      "residue_index": 448,
+      "residue_name": "K",
+      "residue_root_mean_square_fluctuation": 0.09801127519669604
+    },
+    {
+      "residue_index": 449,
+      "residue_name": "A",
+      "residue_root_mean_square_fluctuation": 0.08937694646474283
+    },
+    {
+      "residue_index": 450,
+      "residue_name": "T",
+      "residue_root_mean_square_fluctuation": 0.08454842760476819
+    },
+    {
+      "residue_index": 451,
+      "residue_name": "D",
+      "residue_root_mean_square_fluctuation": 0.09819988584085902
+    },
+    {
+      "residue_index": 452,
+      "residue_name": "D",
+      "residue_root_mean_square_fluctuation": 0.09287343006600622
+    },
+    {
+      "residue_index": 453,
+      "residue_name": "Y",
+      "residue_root_mean_square_fluctuation": 0.0821415194171017
+    },
+    {
+      "residue_index": 454,
+      "residue_name": "G",
+      "residue_root_mean_square_fluctuation": 0.06802134815546636
+    },
+    {
+      "residue_index": 455,
+      "residue_name": "R",
+      "residue_root_mean_square_fluctuation": 0.0796681011974784
+    },
+    {
+      "residue_index": 456,
+      "residue_name": "V",
+      "residue_root_mean_square_fluctuation": 0.0815951079229543
+    },
+    {
+      "residue_index": 457,
+      "residue_name": "A",
+      "residue_root_mean_square_fluctuation": 0.10874554981029418
+    },
+    {
+      "residue_index": 458,
+      "residue_name": "G",
+      "residue_root_mean_square_fluctuation": 0.13277252211561966
+    },
+    {
+      "residue_index": 459,
+      "residue_name": "Y",
+      "residue_root_mean_square_fluctuation": 0.11923384815812357
+    },
+    {
+      "residue_index": 460,
+      "residue_name": "K",
+      "residue_root_mean_square_fluctuation": 0.12483363302418322
+    },
+    {
+      "residue_index": 461,
+      "residue_name": "N",
+      "residue_root_mean_square_fluctuation": 0.1029190077865805
+    },
+    {
+      "residue_index": 462,
+      "residue_name": "L",
+      "residue_root_mean_square_fluctuation": 0.07507937086935103
+    },
+    {
+      "residue_index": 463,
+      "residue_name": "Y",
+      "residue_root_mean_square_fluctuation": 0.059669034010217094
+    },
+    {
+      "residue_index": 464,
+      "residue_name": "V",
+      "residue_root_mean_square_fluctuation": 0.05206173683869493
+    },
+    {
+      "residue_index": 465,
+      "residue_name": "T",
+      "residue_root_mean_square_fluctuation": 0.05266591459391508
+    },
+    {
+      "residue_index": 466,
+      "residue_name": "D",
+      "residue_root_mean_square_fluctuation": 0.05324125824062143
+    },
+    {
+      "residue_index": 467,
+      "residue_name": "G",
+      "residue_root_mean_square_fluctuation": 0.057618959354751496
+    },
+    {
+      "residue_index": 468,
+      "residue_name": "S",
+      "residue_root_mean_square_fluctuation": 0.05901700402823248
+    },
+    {
+      "residue_index": 469,
+      "residue_name": "L",
+      "residue_root_mean_square_fluctuation": 0.06112071095090581
+    },
+    {
+      "residue_index": 470,
+      "residue_name": "I",
+      "residue_root_mean_square_fluctuation": 0.05993429359906899
+    },
+    {
+      "residue_index": 471,
+      "residue_name": "P",
+      "residue_root_mean_square_fluctuation": 0.0651453500774123
+    },
+    {
+      "residue_index": 472,
+      "residue_name": "G",
+      "residue_root_mean_square_fluctuation": 0.06564447686887263
+    },
+    {
+      "residue_index": 473,
+      "residue_name": "S",
+      "residue_root_mean_square_fluctuation": 0.06382760606361083
+    },
+    {
+      "residue_index": 474,
+      "residue_name": "V",
+      "residue_root_mean_square_fluctuation": 0.06335758201906105
+    },
+    {
+      "residue_index": 475,
+      "residue_name": "G",
+      "residue_root_mean_square_fluctuation": 0.06908466026185794
+    },
+    {
+      "residue_index": 476,
+      "residue_name": "V",
+      "residue_root_mean_square_fluctuation": 0.06422582922790708
+    },
+    {
+      "residue_index": 477,
+      "residue_name": "N",
+      "residue_root_mean_square_fluctuation": 0.05939635211122688
+    },
+    {
+      "residue_index": 478,
+      "residue_name": "P",
+      "residue_root_mean_square_fluctuation": 0.056720227878152715
+    },
+    {
+      "residue_index": 479,
+      "residue_name": "F",
+      "residue_root_mean_square_fluctuation": 0.057895771967870914
+    },
+    {
+      "residue_index": 480,
+      "residue_name": "V",
+      "residue_root_mean_square_fluctuation": 0.06299138952935456
+    },
+    {
+      "residue_index": 481,
+      "residue_name": "T",
+      "residue_root_mean_square_fluctuation": 0.06128678383405706
+    },
+    {
+      "residue_index": 482,
+      "residue_name": "I",
+      "residue_root_mean_square_fluctuation": 0.05604284860187222
+    },
+    {
+      "residue_index": 483,
+      "residue_name": "T",
+      "residue_root_mean_square_fluctuation": 0.060402936263941755
+    },
+    {
+      "residue_index": 484,
+      "residue_name": "A",
+      "residue_root_mean_square_fluctuation": 0.06809117415798588
+    },
+    {
+      "residue_index": 485,
+      "residue_name": "L",
+      "residue_root_mean_square_fluctuation": 0.0644697723031188
+    },
+    {
+      "residue_index": 486,
+      "residue_name": "A",
+      "residue_root_mean_square_fluctuation": 0.06310105667901843
+    },
+    {
+      "residue_index": 487,
+      "residue_name": "E",
+      "residue_root_mean_square_fluctuation": 0.07665745666961761
+    },
+    {
+      "residue_index": 488,
+      "residue_name": "R",
+      "residue_root_mean_square_fluctuation": 0.08499376189849676
+    },
+    {
+      "residue_index": 489,
+      "residue_name": "N",
+      "residue_root_mean_square_fluctuation": 0.07931524361221304
+    },
+    {
+      "residue_index": 490,
+      "residue_name": "V",
+      "residue_root_mean_square_fluctuation": 0.0807011136677876
+    },
+    {
+      "residue_index": 491,
+      "residue_name": "E",
+      "residue_root_mean_square_fluctuation": 0.09967526743644177
+    },
+    {
+      "residue_index": 492,
+      "residue_name": "R",
+      "residue_root_mean_square_fluctuation": 0.11007547560749573
+    },
+    {
+      "residue_index": 493,
+      "residue_name": "I",
+      "residue_root_mean_square_fluctuation": 0.10129201367078695
+    },
+    {
+      "residue_index": 494,
+      "residue_name": "I",
+      "residue_root_mean_square_fluctuation": 0.1241604914272388
+    },
+    {
+      "residue_index": 495,
+      "residue_name": "K",
+      "residue_root_mean_square_fluctuation": 0.1685073238354517
+    },
+    {
+      "residue_index": 496,
+      "residue_name": "Q",
+      "residue_root_mean_square_fluctuation": 0.1674931422388597
+    },
+    {
+      "residue_index": 497,
+      "residue_name": "D",
+      "residue_root_mean_square_fluctuation": 0.13945842508168
+    },
+    {
+      "residue_index": 498,
+      "residue_name": "V",
+      "residue_root_mean_square_fluctuation": 0.14252355072652612
+    },
+    {
+      "residue_index": 499,
+      "residue_name": "T",
+      "residue_root_mean_square_fluctuation": 0.17929894813127123
+    }
+  ]
+}

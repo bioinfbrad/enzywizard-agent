@@ -1,0 +1,6294 @@
+[
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 2
+    },
+    "source_node": {
+      "node_index": 1
+    },
+    "target_node": {
+      "node_index": 176
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 2
+    },
+    "target_node": {
+      "node_index": 116
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 2
+    },
+    "target_node": {
+      "node_index": 122
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 2
+    },
+    "source_node": {
+      "node_index": 6
+    },
+    "target_node": {
+      "node_index": 120
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 6
+    },
+    "target_node": {
+      "node_index": 120
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "PIPISTACK",
+      "molecular_interaction_one_hot_encoding": [0, 0, 0, 1, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 9
+    },
+    "target_node": {
+      "node_index": 118
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 10
+    },
+    "target_node": {
+      "node_index": 81
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 11
+    },
+    "target_node": {
+      "node_index": 81
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 11
+    },
+    "target_node": {
+      "node_index": 81
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 12
+    },
+    "target_node": {
+      "node_index": 15
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 12
+    },
+    "target_node": {
+      "node_index": 16
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 2
+    },
+    "source_node": {
+      "node_index": 13
+    },
+    "target_node": {
+      "node_index": 17
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "IONIC",
+      "molecular_interaction_one_hot_encoding": [0, 1, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 13
+    },
+    "target_node": {
+      "node_index": 17
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 13
+    },
+    "target_node": {
+      "node_index": 85
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 14
+    },
+    "target_node": {
+      "node_index": 18
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 15
+    },
+    "target_node": {
+      "node_index": 18
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 16
+    },
+    "target_node": {
+      "node_index": 19
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 17
+    },
+    "target_node": {
+      "node_index": 20
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 2
+    },
+    "source_node": {
+      "node_index": 17
+    },
+    "target_node": {
+      "node_index": 20
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 17
+    },
+    "target_node": {
+      "node_index": 85
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 19
+    },
+    "target_node": {
+      "node_index": 67
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 2
+    },
+    "source_node": {
+      "node_index": 21
+    },
+    "target_node": {
+      "node_index": 65
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 21
+    },
+    "target_node": {
+      "node_index": 65
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 22
+    },
+    "target_node": {
+      "node_index": 64
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "SSBOND",
+      "molecular_interaction_one_hot_encoding": [0, 0, 0, 0, 0, 1],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 22
+    },
+    "target_node": {
+      "node_index": 64
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 23
+    },
+    "target_node": {
+      "node_index": 57
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 23
+    },
+    "target_node": {
+      "node_index": 63
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 26
+    },
+    "target_node": {
+      "node_index": 29
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 27
+    },
+    "target_node": {
+      "node_index": 90
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 30
+    },
+    "target_node": {
+      "node_index": 62
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 30
+    },
+    "target_node": {
+      "node_index": 90
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 30
+    },
+    "target_node": {
+      "node_index": 93
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 30
+    },
+    "target_node": {
+      "node_index": 93
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 31
+    },
+    "target_node": {
+      "node_index": 62
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 32
+    },
+    "target_node": {
+      "node_index": 61
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "PICATION",
+      "molecular_interaction_one_hot_encoding": [0, 0, 0, 0, 1, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 32
+    },
+    "target_node": {
+      "node_index": 61
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 32
+    },
+    "target_node": {
+      "node_index": 62
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 33
+    },
+    "target_node": {
+      "node_index": 94
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 33
+    },
+    "target_node": {
+      "node_index": 99
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 34
+    },
+    "target_node": {
+      "node_index": 61
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 34
+    },
+    "target_node": {
+      "node_index": 62
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 34
+    },
+    "target_node": {
+      "node_index": 64
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 34
+    },
+    "target_node": {
+      "node_index": 102
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 35
+    },
+    "target_node": {
+      "node_index": 100
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 35
+    },
+    "target_node": {
+      "node_index": 100
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 35
+    },
+    "target_node": {
+      "node_index": 102
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 36
+    },
+    "target_node": {
+      "node_index": 64
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 36
+    },
+    "target_node": {
+      "node_index": 64
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 37
+    },
+    "target_node": {
+      "node_index": 66
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 37
+    },
+    "target_node": {
+      "node_index": 102
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 37
+    },
+    "target_node": {
+      "node_index": 104
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 37
+    },
+    "target_node": {
+      "node_index": 107
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 38
+    },
+    "target_node": {
+      "node_index": 66
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 39
+    },
+    "target_node": {
+      "node_index": 42
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 39
+    },
+    "target_node": {
+      "node_index": 47
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 39
+    },
+    "target_node": {
+      "node_index": 72
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 39
+    },
+    "target_node": {
+      "node_index": 105
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 40
+    },
+    "target_node": {
+      "node_index": 73
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 40
+    },
+    "target_node": {
+      "node_index": 106
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 40
+    },
+    "target_node": {
+      "node_index": 106
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 40
+    },
+    "target_node": {
+      "node_index": 157
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 40
+    },
+    "target_node": {
+      "node_index": 157
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 41
+    },
+    "target_node": {
+      "node_index": 71
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 41
+    },
+    "target_node": {
+      "node_index": 71
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 41
+    },
+    "target_node": {
+      "node_index": 72
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 42
+    },
+    "target_node": {
+      "node_index": 46
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 42
+    },
+    "target_node": {
+      "node_index": 47
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 42
+    },
+    "target_node": {
+      "node_index": 71
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 42
+    },
+    "target_node": {
+      "node_index": 281
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 2
+    },
+    "source_node": {
+      "node_index": 43
+    },
+    "target_node": {
+      "node_index": 46
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 4
+    },
+    "source_node": {
+      "node_index": 43
+    },
+    "target_node": {
+      "node_index": 46
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 43
+    },
+    "target_node": {
+      "node_index": 47
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 43
+    },
+    "target_node": {
+      "node_index": 47
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 43
+    },
+    "target_node": {
+      "node_index": 67
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 44
+    },
+    "target_node": {
+      "node_index": 48
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 44
+    },
+    "target_node": {
+      "node_index": 67
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 44
+    },
+    "target_node": {
+      "node_index": 67
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 45
+    },
+    "target_node": {
+      "node_index": 49
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 45
+    },
+    "target_node": {
+      "node_index": 49
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 45
+    },
+    "target_node": {
+      "node_index": 65
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 47
+    },
+    "target_node": {
+      "node_index": 51
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 48
+    },
+    "target_node": {
+      "node_index": 51
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 48
+    },
+    "target_node": {
+      "node_index": 53
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 50
+    },
+    "target_node": {
+      "node_index": 273
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 50
+    },
+    "target_node": {
+      "node_index": 274
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 51
+    },
+    "target_node": {
+      "node_index": 54
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 51
+    },
+    "target_node": {
+      "node_index": 55
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 51
+    },
+    "target_node": {
+      "node_index": 55
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 52
+    },
+    "target_node": {
+      "node_index": 56
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 52
+    },
+    "target_node": {
+      "node_index": 56
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "PIPISTACK",
+      "molecular_interaction_one_hot_encoding": [0, 0, 0, 1, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 52
+    },
+    "target_node": {
+      "node_index": 131
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 52
+    },
+    "target_node": {
+      "node_index": 228
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 2
+    },
+    "source_node": {
+      "node_index": 52
+    },
+    "target_node": {
+      "node_index": 228
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "PIPISTACK",
+      "molecular_interaction_one_hot_encoding": [0, 0, 0, 1, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 52
+    },
+    "target_node": {
+      "node_index": 234
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 53
+    },
+    "target_node": {
+      "node_index": 57
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 53
+    },
+    "target_node": {
+      "node_index": 63
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 54
+    },
+    "target_node": {
+      "node_index": 58
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 56
+    },
+    "target_node": {
+      "node_index": 59
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 56
+    },
+    "target_node": {
+      "node_index": 61
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 56
+    },
+    "target_node": {
+      "node_index": 61
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 57
+    },
+    "target_node": {
+      "node_index": 60
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 57
+    },
+    "target_node": {
+      "node_index": 63
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 61
+    },
+    "target_node": {
+      "node_index": 100
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 66
+    },
+    "target_node": {
+      "node_index": 82
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 68
+    },
+    "target_node": {
+      "node_index": 72
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 68
+    },
+    "target_node": {
+      "node_index": 72
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 70
+    },
+    "target_node": {
+      "node_index": 73
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 2
+    },
+    "source_node": {
+      "node_index": 70
+    },
+    "target_node": {
+      "node_index": 73
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 72
+    },
+    "target_node": {
+      "node_index": 79
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 72
+    },
+    "target_node": {
+      "node_index": 106
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 72
+    },
+    "target_node": {
+      "node_index": 106
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 72
+    },
+    "target_node": {
+      "node_index": 153
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 73
+    },
+    "target_node": {
+      "node_index": 151
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 73
+    },
+    "target_node": {
+      "node_index": 152
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 73
+    },
+    "target_node": {
+      "node_index": 153
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 73
+    },
+    "target_node": {
+      "node_index": 153
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 73
+    },
+    "target_node": {
+      "node_index": 289
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 74
+    },
+    "target_node": {
+      "node_index": 79
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 74
+    },
+    "target_node": {
+      "node_index": 79
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 75
+    },
+    "target_node": {
+      "node_index": 78
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 75
+    },
+    "target_node": {
+      "node_index": 79
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 75
+    },
+    "target_node": {
+      "node_index": 79
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 75
+    },
+    "target_node": {
+      "node_index": 156
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 76
+    },
+    "target_node": {
+      "node_index": 79
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 76
+    },
+    "target_node": {
+      "node_index": 80
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 76
+    },
+    "target_node": {
+      "node_index": 106
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 76
+    },
+    "target_node": {
+      "node_index": 110
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 76
+    },
+    "target_node": {
+      "node_index": 156
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 77
+    },
+    "target_node": {
+      "node_index": 81
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 77
+    },
+    "target_node": {
+      "node_index": 296
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 77
+    },
+    "target_node": {
+      "node_index": 296
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 77
+    },
+    "target_node": {
+      "node_index": 297
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 77
+    },
+    "target_node": {
+      "node_index": 298
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 2
+    },
+    "source_node": {
+      "node_index": 77
+    },
+    "target_node": {
+      "node_index": 298
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 78
+    },
+    "target_node": {
+      "node_index": 81
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 80
+    },
+    "target_node": {
+      "node_index": 83
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 80
+    },
+    "target_node": {
+      "node_index": 83
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 80
+    },
+    "target_node": {
+      "node_index": 84
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 80
+    },
+    "target_node": {
+      "node_index": 114
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 81
+    },
+    "target_node": {
+      "node_index": 85
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 82
+    },
+    "target_node": {
+      "node_index": 86
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 82
+    },
+    "target_node": {
+      "node_index": 86
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 83
+    },
+    "target_node": {
+      "node_index": 86
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 83
+    },
+    "target_node": {
+      "node_index": 87
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 83
+    },
+    "target_node": {
+      "node_index": 87
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 84
+    },
+    "target_node": {
+      "node_index": 88
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 84
+    },
+    "target_node": {
+      "node_index": 88
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 2
+    },
+    "source_node": {
+      "node_index": 84
+    },
+    "target_node": {
+      "node_index": 118
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 85
+    },
+    "target_node": {
+      "node_index": 89
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 86
+    },
+    "target_node": {
+      "node_index": 90
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 86
+    },
+    "target_node": {
+      "node_index": 90
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 87
+    },
+    "target_node": {
+      "node_index": 91
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 87
+    },
+    "target_node": {
+      "node_index": 91
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 88
+    },
+    "target_node": {
+      "node_index": 92
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 89
+    },
+    "target_node": {
+      "node_index": 93
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 90
+    },
+    "target_node": {
+      "node_index": 94
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 91
+    },
+    "target_node": {
+      "node_index": 96
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 91
+    },
+    "target_node": {
+      "node_index": 96
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 91
+    },
+    "target_node": {
+      "node_index": 97
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 92
+    },
+    "target_node": {
+      "node_index": 95
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 94
+    },
+    "target_node": {
+      "node_index": 97
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 94
+    },
+    "target_node": {
+      "node_index": 97
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 2
+    },
+    "source_node": {
+      "node_index": 98
+    },
+    "target_node": {
+      "node_index": 126
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 99
+    },
+    "target_node": {
+      "node_index": 124
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 99
+    },
+    "target_node": {
+      "node_index": 124
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 99
+    },
+    "target_node": {
+      "node_index": 126
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 101
+    },
+    "target_node": {
+      "node_index": 127
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 101
+    },
+    "target_node": {
+      "node_index": 129
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 102
+    },
+    "target_node": {
+      "node_index": 129
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 102
+    },
+    "target_node": {
+      "node_index": 131
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 103
+    },
+    "target_node": {
+      "node_index": 107
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 103
+    },
+    "target_node": {
+      "node_index": 108
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 103
+    },
+    "target_node": {
+      "node_index": 128
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 103
+    },
+    "target_node": {
+      "node_index": 129
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 103
+    },
+    "target_node": {
+      "node_index": 131
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 104
+    },
+    "target_node": {
+      "node_index": 107
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 104
+    },
+    "target_node": {
+      "node_index": 224
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 104
+    },
+    "target_node": {
+      "node_index": 224
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "PIPISTACK",
+      "molecular_interaction_one_hot_encoding": [0, 0, 0, 1, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 104
+    },
+    "target_node": {
+      "node_index": 224
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 104
+    },
+    "target_node": {
+      "node_index": 225
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 105
+    },
+    "target_node": {
+      "node_index": 108
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 105
+    },
+    "target_node": {
+      "node_index": 131
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 106
+    },
+    "target_node": {
+      "node_index": 109
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 106
+    },
+    "target_node": {
+      "node_index": 110
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 107
+    },
+    "target_node": {
+      "node_index": 111
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 108
+    },
+    "target_node": {
+      "node_index": 111
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 108
+    },
+    "target_node": {
+      "node_index": 112
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 109
+    },
+    "target_node": {
+      "node_index": 113
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 110
+    },
+    "target_node": {
+      "node_index": 114
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 111
+    },
+    "target_node": {
+      "node_index": 115
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 112
+    },
+    "target_node": {
+      "node_index": 116
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 112
+    },
+    "target_node": {
+      "node_index": 172
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 112
+    },
+    "target_node": {
+      "node_index": 174
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 113
+    },
+    "target_node": {
+      "node_index": 116
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 113
+    },
+    "target_node": {
+      "node_index": 117
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "PIPISTACK",
+      "molecular_interaction_one_hot_encoding": [0, 0, 0, 1, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 113
+    },
+    "target_node": {
+      "node_index": 117
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 2
+    },
+    "source_node": {
+      "node_index": 113
+    },
+    "target_node": {
+      "node_index": 163
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 113
+    },
+    "target_node": {
+      "node_index": 300
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "PIPISTACK",
+      "molecular_interaction_one_hot_encoding": [0, 0, 0, 1, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 113
+    },
+    "target_node": {
+      "node_index": 300
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 114
+    },
+    "target_node": {
+      "node_index": 118
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 115
+    },
+    "target_node": {
+      "node_index": 122
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 115
+    },
+    "target_node": {
+      "node_index": 122
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 115
+    },
+    "target_node": {
+      "node_index": 176
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 115
+    },
+    "target_node": {
+      "node_index": 177
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 116
+    },
+    "target_node": {
+      "node_index": 122
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "PIPISTACK",
+      "molecular_interaction_one_hot_encoding": [0, 0, 0, 1, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 117
+    },
+    "target_node": {
+      "node_index": 300
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 117
+    },
+    "target_node": {
+      "node_index": 304
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "PIPISTACK",
+      "molecular_interaction_one_hot_encoding": [0, 0, 0, 1, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 117
+    },
+    "target_node": {
+      "node_index": 304
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 118
+    },
+    "target_node": {
+      "node_index": 121
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "PIPISTACK",
+      "molecular_interaction_one_hot_encoding": [0, 0, 0, 1, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 118
+    },
+    "target_node": {
+      "node_index": 300
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 119
+    },
+    "target_node": {
+      "node_index": 122
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 119
+    },
+    "target_node": {
+      "node_index": 122
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 121
+    },
+    "target_node": {
+      "node_index": 124
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 121
+    },
+    "target_node": {
+      "node_index": 125
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 127
+    },
+    "target_node": {
+      "node_index": 240
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 127
+    },
+    "target_node": {
+      "node_index": 243
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 128
+    },
+    "target_node": {
+      "node_index": 178
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 128
+    },
+    "target_node": {
+      "node_index": 179
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 128
+    },
+    "target_node": {
+      "node_index": 180
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 129
+    },
+    "target_node": {
+      "node_index": 180
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 130
+    },
+    "target_node": {
+      "node_index": 180
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 130
+    },
+    "target_node": {
+      "node_index": 182
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 131
+    },
+    "target_node": {
+      "node_index": 182
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 131
+    },
+    "target_node": {
+      "node_index": 233
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 132
+    },
+    "target_node": {
+      "node_index": 182
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 132
+    },
+    "target_node": {
+      "node_index": 224
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 133
+    },
+    "target_node": {
+      "node_index": 202
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 2
+    },
+    "source_node": {
+      "node_index": 133
+    },
+    "target_node": {
+      "node_index": 202
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 134
+    },
+    "target_node": {
+      "node_index": 137
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 134
+    },
+    "target_node": {
+      "node_index": 190
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 135
+    },
+    "target_node": {
+      "node_index": 181
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 135
+    },
+    "target_node": {
+      "node_index": 181
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 135
+    },
+    "target_node": {
+      "node_index": 201
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 135
+    },
+    "target_node": {
+      "node_index": 202
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 136
+    },
+    "target_node": {
+      "node_index": 198
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 136
+    },
+    "target_node": {
+      "node_index": 199
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 136
+    },
+    "target_node": {
+      "node_index": 200
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 136
+    },
+    "target_node": {
+      "node_index": 201
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 136
+    },
+    "target_node": {
+      "node_index": 201
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 137
+    },
+    "target_node": {
+      "node_index": 201
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 138
+    },
+    "target_node": {
+      "node_index": 157
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 138
+    },
+    "target_node": {
+      "node_index": 159
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 138
+    },
+    "target_node": {
+      "node_index": 189
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 138
+    },
+    "target_node": {
+      "node_index": 191
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 139
+    },
+    "target_node": {
+      "node_index": 142
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 139
+    },
+    "target_node": {
+      "node_index": 191
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 139
+    },
+    "target_node": {
+      "node_index": 191
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 140
+    },
+    "target_node": {
+      "node_index": 188
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 141
+    },
+    "target_node": {
+      "node_index": 144
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 141
+    },
+    "target_node": {
+      "node_index": 144
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 141
+    },
+    "target_node": {
+      "node_index": 145
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 141
+    },
+    "target_node": {
+      "node_index": 158
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 142
+    },
+    "target_node": {
+      "node_index": 145
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 142
+    },
+    "target_node": {
+      "node_index": 146
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 142
+    },
+    "target_node": {
+      "node_index": 146
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 143
+    },
+    "target_node": {
+      "node_index": 147
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 144
+    },
+    "target_node": {
+      "node_index": 149
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 144
+    },
+    "target_node": {
+      "node_index": 149
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 144
+    },
+    "target_node": {
+      "node_index": 150
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 145
+    },
+    "target_node": {
+      "node_index": 148
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 145
+    },
+    "target_node": {
+      "node_index": 150
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 145
+    },
+    "target_node": {
+      "node_index": 150
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 145
+    },
+    "target_node": {
+      "node_index": 158
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 145
+    },
+    "target_node": {
+      "node_index": 158
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 2
+    },
+    "source_node": {
+      "node_index": 149
+    },
+    "target_node": {
+      "node_index": 290
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 150
+    },
+    "target_node": {
+      "node_index": 291
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 151
+    },
+    "target_node": {
+      "node_index": 154
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 151
+    },
+    "target_node": {
+      "node_index": 155
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 151
+    },
+    "target_node": {
+      "node_index": 289
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 152
+    },
+    "target_node": {
+      "node_index": 155
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 152
+    },
+    "target_node": {
+      "node_index": 156
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 152
+    },
+    "target_node": {
+      "node_index": 295
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 153
+    },
+    "target_node": {
+      "node_index": 157
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 155
+    },
+    "target_node": {
+      "node_index": 158
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 155
+    },
+    "target_node": {
+      "node_index": 291
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 155
+    },
+    "target_node": {
+      "node_index": 291
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 155
+    },
+    "target_node": {
+      "node_index": 294
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 156
+    },
+    "target_node": {
+      "node_index": 161
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 156
+    },
+    "target_node": {
+      "node_index": 295
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 158
+    },
+    "target_node": {
+      "node_index": 161
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 160
+    },
+    "target_node": {
+      "node_index": 308
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 160
+    },
+    "target_node": {
+      "node_index": 308
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 161
+    },
+    "target_node": {
+      "node_index": 164
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 161
+    },
+    "target_node": {
+      "node_index": 165
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 161
+    },
+    "target_node": {
+      "node_index": 165
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 162
+    },
+    "target_node": {
+      "node_index": 166
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 162
+    },
+    "target_node": {
+      "node_index": 294
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 163
+    },
+    "target_node": {
+      "node_index": 167
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 163
+    },
+    "target_node": {
+      "node_index": 167
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 163
+    },
+    "target_node": {
+      "node_index": 294
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 164
+    },
+    "target_node": {
+      "node_index": 167
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 164
+    },
+    "target_node": {
+      "node_index": 168
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 165
+    },
+    "target_node": {
+      "node_index": 168
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 165
+    },
+    "target_node": {
+      "node_index": 169
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 166
+    },
+    "target_node": {
+      "node_index": 170
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 167
+    },
+    "target_node": {
+      "node_index": 172
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 167
+    },
+    "target_node": {
+      "node_index": 172
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 168
+    },
+    "target_node": {
+      "node_index": 171
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 168
+    },
+    "target_node": {
+      "node_index": 171
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 168
+    },
+    "target_node": {
+      "node_index": 173
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 169
+    },
+    "target_node": {
+      "node_index": 304
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 171
+    },
+    "target_node": {
+      "node_index": 174
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 173
+    },
+    "target_node": {
+      "node_index": 205
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 175
+    },
+    "target_node": {
+      "node_index": 179
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 175
+    },
+    "target_node": {
+      "node_index": 179
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 175
+    },
+    "target_node": {
+      "node_index": 204
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 175
+    },
+    "target_node": {
+      "node_index": 205
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 175
+    },
+    "target_node": {
+      "node_index": 206
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 175
+    },
+    "target_node": {
+      "node_index": 247
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 178
+    },
+    "target_node": {
+      "node_index": 246
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 178
+    },
+    "target_node": {
+      "node_index": 247
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 179
+    },
+    "target_node": {
+      "node_index": 208
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 179
+    },
+    "target_node": {
+      "node_index": 247
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 180
+    },
+    "target_node": {
+      "node_index": 248
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 181
+    },
+    "target_node": {
+      "node_index": 204
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 181
+    },
+    "target_node": {
+      "node_index": 208
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 181
+    },
+    "target_node": {
+      "node_index": 209
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 181
+    },
+    "target_node": {
+      "node_index": 209
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 181
+    },
+    "target_node": {
+      "node_index": 210
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 182
+    },
+    "target_node": {
+      "node_index": 232
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 183
+    },
+    "target_node": {
+      "node_index": 193
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 183
+    },
+    "target_node": {
+      "node_index": 200
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 183
+    },
+    "target_node": {
+      "node_index": 200
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 183
+    },
+    "target_node": {
+      "node_index": 202
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 183
+    },
+    "target_node": {
+      "node_index": 210
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 2
+    },
+    "source_node": {
+      "node_index": 183
+    },
+    "target_node": {
+      "node_index": 211
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 183
+    },
+    "target_node": {
+      "node_index": 212
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 184
+    },
+    "target_node": {
+      "node_index": 187
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 184
+    },
+    "target_node": {
+      "node_index": 213
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 184
+    },
+    "target_node": {
+      "node_index": 222
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 184
+    },
+    "target_node": {
+      "node_index": 222
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 185
+    },
+    "target_node": {
+      "node_index": 191
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 2
+    },
+    "source_node": {
+      "node_index": 185
+    },
+    "target_node": {
+      "node_index": 194
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 185
+    },
+    "target_node": {
+      "node_index": 213
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 186
+    },
+    "target_node": {
+      "node_index": 222
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 187
+    },
+    "target_node": {
+      "node_index": 190
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 187
+    },
+    "target_node": {
+      "node_index": 191
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 187
+    },
+    "target_node": {
+      "node_index": 191
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 187
+    },
+    "target_node": {
+      "node_index": 224
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 188
+    },
+    "target_node": {
+      "node_index": 224
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 188
+    },
+    "target_node": {
+      "node_index": 224
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 2
+    },
+    "source_node": {
+      "node_index": 189
+    },
+    "target_node": {
+      "node_index": 224
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 190
+    },
+    "target_node": {
+      "node_index": 224
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 191
+    },
+    "target_node": {
+      "node_index": 194
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 192
+    },
+    "target_node": {
+      "node_index": 201
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 192
+    },
+    "target_node": {
+      "node_index": 201
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 193
+    },
+    "target_node": {
+      "node_index": 200
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 2
+    },
+    "source_node": {
+      "node_index": 193
+    },
+    "target_node": {
+      "node_index": 202
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 193
+    },
+    "target_node": {
+      "node_index": 202
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 193
+    },
+    "target_node": {
+      "node_index": 211
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 195
+    },
+    "target_node": {
+      "node_index": 199
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 195
+    },
+    "target_node": {
+      "node_index": 200
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 196
+    },
+    "target_node": {
+      "node_index": 200
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 196
+    },
+    "target_node": {
+      "node_index": 200
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 2
+    },
+    "source_node": {
+      "node_index": 197
+    },
+    "target_node": {
+      "node_index": 200
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 197
+    },
+    "target_node": {
+      "node_index": 200
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 200
+    },
+    "target_node": {
+      "node_index": 203
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 204
+    },
+    "target_node": {
+      "node_index": 207
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 204
+    },
+    "target_node": {
+      "node_index": 207
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 2
+    },
+    "source_node": {
+      "node_index": 204
+    },
+    "target_node": {
+      "node_index": 209
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 204
+    },
+    "target_node": {
+      "node_index": 209
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 206
+    },
+    "target_node": {
+      "node_index": 247
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 207
+    },
+    "target_node": {
+      "node_index": 247
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 208
+    },
+    "target_node": {
+      "node_index": 250
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 208
+    },
+    "target_node": {
+      "node_index": 253
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 211
+    },
+    "target_node": {
+      "node_index": 214
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 212
+    },
+    "target_node": {
+      "node_index": 215
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 212
+    },
+    "target_node": {
+      "node_index": 215
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 212
+    },
+    "target_node": {
+      "node_index": 216
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 212
+    },
+    "target_node": {
+      "node_index": 220
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 213
+    },
+    "target_node": {
+      "node_index": 217
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 213
+    },
+    "target_node": {
+      "node_index": 217
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 213
+    },
+    "target_node": {
+      "node_index": 220
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 213
+    },
+    "target_node": {
+      "node_index": 220
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 2
+    },
+    "source_node": {
+      "node_index": 216
+    },
+    "target_node": {
+      "node_index": 220
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 216
+    },
+    "target_node": {
+      "node_index": 258
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "SSBOND",
+      "molecular_interaction_one_hot_encoding": [0, 0, 0, 0, 0, 1],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 216
+    },
+    "target_node": {
+      "node_index": 258
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 217
+    },
+    "target_node": {
+      "node_index": 220
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 217
+    },
+    "target_node": {
+      "node_index": 220
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "PIPISTACK",
+      "molecular_interaction_one_hot_encoding": [0, 0, 0, 1, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 220
+    },
+    "target_node": {
+      "node_index": 232
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 223
+    },
+    "target_node": {
+      "node_index": 226
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 223
+    },
+    "target_node": {
+      "node_index": 227
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 223
+    },
+    "target_node": {
+      "node_index": 227
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 225
+    },
+    "target_node": {
+      "node_index": 228
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 225
+    },
+    "target_node": {
+      "node_index": 229
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 226
+    },
+    "target_node": {
+      "node_index": 230
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 227
+    },
+    "target_node": {
+      "node_index": 233
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 229
+    },
+    "target_node": {
+      "node_index": 263
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 229
+    },
+    "target_node": {
+      "node_index": 274
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 229
+    },
+    "target_node": {
+      "node_index": 277
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 2
+    },
+    "source_node": {
+      "node_index": 230
+    },
+    "target_node": {
+      "node_index": 233
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 2
+    },
+    "source_node": {
+      "node_index": 230
+    },
+    "target_node": {
+      "node_index": 233
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 230
+    },
+    "target_node": {
+      "node_index": 234
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 230
+    },
+    "target_node": {
+      "node_index": 259
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 230
+    },
+    "target_node": {
+      "node_index": 262
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 231
+    },
+    "target_node": {
+      "node_index": 235
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 231
+    },
+    "target_node": {
+      "node_index": 259
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 231
+    },
+    "target_node": {
+      "node_index": 261
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 231
+    },
+    "target_node": {
+      "node_index": 264
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 231
+    },
+    "target_node": {
+      "node_index": 264
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 232
+    },
+    "target_node": {
+      "node_index": 236
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "PIPISTACK",
+      "molecular_interaction_one_hot_encoding": [0, 0, 0, 1, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 232
+    },
+    "target_node": {
+      "node_index": 253
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 232
+    },
+    "target_node": {
+      "node_index": 257
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 232
+    },
+    "target_node": {
+      "node_index": 259
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 233
+    },
+    "target_node": {
+      "node_index": 237
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 234
+    },
+    "target_node": {
+      "node_index": 238
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 234
+    },
+    "target_node": {
+      "node_index": 263
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 235
+    },
+    "target_node": {
+      "node_index": 239
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 235
+    },
+    "target_node": {
+      "node_index": 239
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 236
+    },
+    "target_node": {
+      "node_index": 239
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 236
+    },
+    "target_node": {
+      "node_index": 240
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 237
+    },
+    "target_node": {
+      "node_index": 240
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 237
+    },
+    "target_node": {
+      "node_index": 241
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 238
+    },
+    "target_node": {
+      "node_index": 242
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 239
+    },
+    "target_node": {
+      "node_index": 242
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 239
+    },
+    "target_node": {
+      "node_index": 243
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 239
+    },
+    "target_node": {
+      "node_index": 243
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 239
+    },
+    "target_node": {
+      "node_index": 249
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 239
+    },
+    "target_node": {
+      "node_index": 249
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 239
+    },
+    "target_node": {
+      "node_index": 252
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 240
+    },
+    "target_node": {
+      "node_index": 248
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 243
+    },
+    "target_node": {
+      "node_index": 246
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 243
+    },
+    "target_node": {
+      "node_index": 247
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 3
+    },
+    "source_node": {
+      "node_index": 249
+    },
+    "target_node": {
+      "node_index": 252
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "IONIC",
+      "molecular_interaction_one_hot_encoding": [0, 1, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 249
+    },
+    "target_node": {
+      "node_index": 252
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 249
+    },
+    "target_node": {
+      "node_index": 252
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 249
+    },
+    "target_node": {
+      "node_index": 253
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 250
+    },
+    "target_node": {
+      "node_index": 253
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 250
+    },
+    "target_node": {
+      "node_index": 253
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 2
+    },
+    "source_node": {
+      "node_index": 254
+    },
+    "target_node": {
+      "node_index": 257
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 255
+    },
+    "target_node": {
+      "node_index": 258
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 255
+    },
+    "target_node": {
+      "node_index": 258
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 259
+    },
+    "target_node": {
+      "node_index": 264
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 262
+    },
+    "target_node": {
+      "node_index": 271
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 263
+    },
+    "target_node": {
+      "node_index": 266
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 263
+    },
+    "target_node": {
+      "node_index": 271
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 266
+    },
+    "target_node": {
+      "node_index": 270
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 2
+    },
+    "source_node": {
+      "node_index": 267
+    },
+    "target_node": {
+      "node_index": 270
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 3
+    },
+    "source_node": {
+      "node_index": 267
+    },
+    "target_node": {
+      "node_index": 270
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 267
+    },
+    "target_node": {
+      "node_index": 271
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 268
+    },
+    "target_node": {
+      "node_index": 272
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 268
+    },
+    "target_node": {
+      "node_index": 272
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 269
+    },
+    "target_node": {
+      "node_index": 272
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 269
+    },
+    "target_node": {
+      "node_index": 273
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 270
+    },
+    "target_node": {
+      "node_index": 274
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 271
+    },
+    "target_node": {
+      "node_index": 275
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 272
+    },
+    "target_node": {
+      "node_index": 275
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 272
+    },
+    "target_node": {
+      "node_index": 276
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 274
+    },
+    "target_node": {
+      "node_index": 277
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 274
+    },
+    "target_node": {
+      "node_index": 277
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 276
+    },
+    "target_node": {
+      "node_index": 279
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 276
+    },
+    "target_node": {
+      "node_index": 279
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 276
+    },
+    "target_node": {
+      "node_index": 280
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 277
+    },
+    "target_node": {
+      "node_index": 280
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 278
+    },
+    "target_node": {
+      "node_index": 282
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 279
+    },
+    "target_node": {
+      "node_index": 283
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 280
+    },
+    "target_node": {
+      "node_index": 284
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 281
+    },
+    "target_node": {
+      "node_index": 285
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 282
+    },
+    "target_node": {
+      "node_index": 286
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 282
+    },
+    "target_node": {
+      "node_index": 286
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 283
+    },
+    "target_node": {
+      "node_index": 287
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 284
+    },
+    "target_node": {
+      "node_index": 288
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 285
+    },
+    "target_node": {
+      "node_index": 288
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 286
+    },
+    "target_node": {
+      "node_index": 290
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 291
+    },
+    "target_node": {
+      "node_index": 295
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 2
+    },
+    "source_node": {
+      "node_index": 293
+    },
+    "target_node": {
+      "node_index": 311
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "SSBOND",
+      "molecular_interaction_one_hot_encoding": [0, 0, 0, 0, 0, 1],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 293
+    },
+    "target_node": {
+      "node_index": 311
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 294
+    },
+    "target_node": {
+      "node_index": 311
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 296
+    },
+    "target_node": {
+      "node_index": 310
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 2
+    },
+    "source_node": {
+      "node_index": 296
+    },
+    "target_node": {
+      "node_index": 312
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 296
+    },
+    "target_node": {
+      "node_index": 312
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 297
+    },
+    "target_node": {
+      "node_index": 302
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 298
+    },
+    "target_node": {
+      "node_index": 301
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 298
+    },
+    "target_node": {
+      "node_index": 301
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 301
+    },
+    "target_node": {
+      "node_index": 304
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 302
+    },
+    "target_node": {
+      "node_index": 305
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 305
+    },
+    "target_node": {
+      "node_index": 308
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 2
+    },
+    "source_node": {
+      "node_index": 305
+    },
+    "target_node": {
+      "node_index": 308
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 306
+    },
+    "target_node": {
+      "node_index": 317
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 307
+    },
+    "target_node": {
+      "node_index": 315
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 307
+    },
+    "target_node": {
+      "node_index": 315
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 1
+    },
+    "source_node": {
+      "node_index": 308
+    },
+    "target_node": {
+      "node_index": 315
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "VDW",
+      "molecular_interaction_one_hot_encoding": [0, 0, 1, 0, 0, 0],
+      "interaction_count": 2
+    },
+    "source_node": {
+      "node_index": 309
+    },
+    "target_node": {
+      "node_index": 314
+    }
+  },
+  {
+    "molecular_interaction": {
+      "molecular_interaction_type": "HBOND",
+      "molecular_interaction_one_hot_encoding": [1, 0, 0, 0, 0, 0],
+      "interaction_count": 2
+    },
+    "source_node": {
+      "node_index": 310
+    },
+    "target_node": {
+      "node_index": 313
+    }
+  }
+]

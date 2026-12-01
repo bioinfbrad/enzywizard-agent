@@ -1,0 +1,10 @@
+[2026-12-01 19:37:29] [INFO] Dock processing started: /home/wmk/Python_Pro/enzywizard_tools/enzywizard-agent/examples/output/1TCA/session_12d3ce714ee84c6c9bff0ece7b2ce7fb/turn_001/plan_001/01_clean/cleaned_structure.cif
+[2026-12-01 19:37:29] [INFO] Protein name resolved: cleaned_structure
+[2026-12-01 19:37:29] [INFO] Structure loaded
+[2026-12-01 19:37:29] [INFO] Structure checked
+[2026-12-01 19:37:29] [INFO] Docking workflow started
+[2026-12-01 19:38:56] [INFO] Docking succeeded and early_stop=True, returning the first successful result.
+[2026-12-01 19:38:56] [INFO] Docking finished
+[2026-12-01 19:38:56] [INFO] Saving docking results and generating report
+[2026-12-01 19:42:14] [INFO] Report JSON saved: /home/wmk/Python_Pro/enzywizard_tools/enzywizard-agent/examples/output/1TCA/session_12d3ce714ee84c6c9bff0ece7b2ce7fb/turn_001/plan_001/03_dock/dock_report_cleaned_structure_4-nitrophenyl_butyrate.json
+[2026-12-01 19:42:14] [INFO] Dock processing finished

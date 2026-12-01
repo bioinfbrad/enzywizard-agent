@@ -1,0 +1,6 @@
+[2026-12-01 19:38:15] [INFO] Integrate processing started: input_dir=/home/wmk/Python_Pro/enzywizard_tools/enzywizard-agent/examples/output/1MXT/session_996fa25fe2b3435ab6b79a35317d9048/turn_002/plan_001/02_integrate/input_reports
+[2026-12-01 19:38:15] [INFO] Loaded report: flexibility_report_cleaned_structure.json (enzywizard_flexibility)
+[2026-12-01 19:38:15] [INFO] Report JSON saved: /home/wmk/Python_Pro/enzywizard_tools/enzywizard-agent/examples/output/1MXT/session_996fa25fe2b3435ab6b79a35317d9048/turn_002/plan_001/02_integrate/integrate_report_structure.json
+[2026-12-01 19:38:15] [INFO] Node list JSON saved: /home/wmk/Python_Pro/enzywizard_tools/enzywizard-agent/examples/output/1MXT/session_996fa25fe2b3435ab6b79a35317d9048/turn_002/plan_001/02_integrate/integrate_nodes_structure.json
+[2026-12-01 19:38:15] [INFO] Edge list JSON saved: /home/wmk/Python_Pro/enzywizard_tools/enzywizard-agent/examples/output/1MXT/session_996fa25fe2b3435ab6b79a35317d9048/turn_002/plan_001/02_integrate/integrate_edges_structure.json
+[2026-12-01 19:38:15] [INFO] Integrate processing finished
