@@ -277,6 +277,68 @@ The agent creates a `session_<id>/` directory under `--workdir`.
 When the session can continue, the agent displays `Turn N/M | Enter the next message`
 and prompts with `>`.
 
+The following example shows a recorded 1MXT run, including the structure-cleaning
+request, plan approval, and the resulting response.
+
+```text
+> Clean the input structure only.
+[INFO] Agent parameter validation started: workdir=$HOME/Python_Pro/enzywizard_tools/enzywizard-agent/examples/output/1MXT
+[INFO] Agent parameter validation finished
+[INFO] Model capability check: status=passed, strict_structured_output=True, token_usage=True
+[INFO] Planning intent classified: purpose_type=single_protein_analysis
+[INFO] Planning intent reason: The user requests cleaning a single input protein structure.
+[INFO] Planning needs tool: True
+[INFO] Tool selection result: status=tool_selection_succeeded, selected_tools=['enzywizard-clean']
+[INFO] Tool selection reason: [LLM] The request is limited to cleaning the input structure. [System] Kept only enzywizard-clean because the user requested structure preparation without analysis.
+[INFO] Default tool plan generated: calls=1
+[INFO] Parameter extraction result: status=parameter_extraction_succeeded, adjustments=0, profiles=0, unsupported=0
+[INFO] Final tool plan generated: plan_id=1, calls=1
+
+=== Tool Plan Confirmation ===
+Turn 1 | Plan 1 | 1 step
+Purpose: Single protein analysis
+Summary: Ordered single-protein plan with 1 tool calls.
+Decision basis: [LLM] The request is limited to cleaning the input structure. [System] Kept only enzywizard-clean because the user requested structure preparation without analysis.
+
+--- STEP 1/1: ENZYWIZARD-CLEAN ---
+Reason: Prepare a trusted cleaned structure, FASTA sequence, and clean report.
+Parameters:
+  1. add_H: True (default)
+  2. pH: 7.0 (default)
+  3. input_path: /home/wmk/Python_Pro/enzywizard_tools/enzywizard-agent/examples/input/1MXT/structure.cif (required, Agent-managed)
+  4. output_dir: /home/wmk/Python_Pro/enzywizard_tools/enzywizard-agent/examples/output/1MXT/session_996fa25fe2b3435ab6b79a35317d9048/turn_001/plan_001/01_clean (required, Agent-managed)
+Expected outputs:
+  1. Cleaned structure cif (required): /home/wmk/Python_Pro/enzywizard_tools/enzywizard-agent/examples/output/1MXT/session_996fa25fe2b3435ab6b79a35317d9048/turn_001/plan_001/01_clean/cleaned_structure.cif
+  2. Cleaned structure pdb (required): /home/wmk/Python_Pro/enzywizard_tools/enzywizard-agent/examples/output/1MXT/session_996fa25fe2b3435ab6b79a35317d9048/turn_001/plan_001/01_clean/cleaned_structure.pdb
+  3. Cleaned sequence fasta (required): /home/wmk/Python_Pro/enzywizard_tools/enzywizard-agent/examples/output/1MXT/session_996fa25fe2b3435ab6b79a35317d9048/turn_001/plan_001/01_clean/cleaned_structure.fasta
+  4. Clean report (required): /home/wmk/Python_Pro/enzywizard_tools/enzywizard-agent/examples/output/1MXT/session_996fa25fe2b3435ab6b79a35317d9048/turn_001/plan_001/01_clean/clean_report_structure.json
+  5. Execution log (required): /home/wmk/Python_Pro/enzywizard_tools/enzywizard-agent/examples/output/1MXT/session_996fa25fe2b3435ab6b79a35317d9048/turn_001/plan_001/01_clean/log.txt
+
+Choose [a]pprove, [m]odify, or [r]eject: a
+[INFO] Executed all 1 tool calls successfully.
+
+=== EnzyWizard-Agent ===
+Message type: Scientific result
+Status: Succeeded
+Session: Waiting for the next user message
+
+--- SCIENTIFIC ANALYSIS ---
+The cleaning report records mappings for 499 residues⁽¹⁾ and retention of all 499 residues[¹]. It reports no heterogens removed[²], residue names standardized[³], residues repaired[⁴], or heavy or hydrogen⁽²⁾ atoms added[⁵].
+
+--- EVIDENCE FOR CITED CONCLUSIONS ---
+[1] clean_report_structure.json (turn 1) → Residue mapping (original residue to cleaned residue) → Count entries: Residue mapping old to new = 499; clean_report_structure.json (turn 1) → Clean statistics / Retained residue count = 499
+[2] clean_report_structure.json (turn 1) → Clean statistics / Removed heterogen count = 0
+[3] clean_report_structure.json (turn 1) → Clean statistics / Standardized residue-name count = 0
+[4] clean_report_structure.json (turn 1) → Clean statistics / Repaired residue count = 0
+[5] clean_report_structure.json (turn 1) → Clean statistics / Added heavy-atom count = 0; clean_report_structure.json (turn 1) → Clean statistics / Added hydrogen-atom count = 0
+
+--- TERMINOLOGY SOURCES ---
+(1) residue: An amino-acid residue is the portion of an amino acid remaining after loss of the elements of water during peptide formation. (https://goldbook.iupac.org/terms/view/A00279)
+(2) hydrogen: Hydrogen is the chemical element with atomic number 1 and chemical symbol H. (http://purl.obolibrary.org/obo/CHEBI_18276)
+
+Turn 2/2 | Enter the next message
+```
+
 # Process:
 
 This command processes an enzyme-analysis request as follows:
