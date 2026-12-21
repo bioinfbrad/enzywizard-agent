@@ -1,1 +1,33 @@
-# Pending release of enzywizard-batch, enzywizard-mut-batch, and enzywizard-substrate 1.0.4 on Bioconda.
+name: enzywizard-agent
+channels:
+  - conda-forge
+  - bioconda
+  - nodefaults
+dependencies:
+  - python=3.10
+  - pip
+  - setuptools
+  - wheel
+  - langchain-core=1.6.0
+  - langchain-openai=1.6.0
+  - langgraph=1.2.11
+  - langgraph-checkpoint=4.2.0
+  - pydantic=2.13.4
+  - pyyaml=6.0.3
+  - enzywizard-aaprops=1.0.3
+  - enzywizard-batch=1.0.4
+  - enzywizard-clean=1.0.3
+  - enzywizard-conservation=1.0.3
+  - enzywizard-disorder=1.0.3
+  - enzywizard-dock=1.0.3
+  - enzywizard-embedding=1.0.3
+  - enzywizard-energy=1.0.3
+  - enzywizard-flexibility=1.0.3
+  - enzywizard-hydrocluster=1.0.3
+  - enzywizard-integrate=1.0.4
+  - enzywizard-interaction=1.0.3
+  - enzywizard-mut-batch=1.0.4
+  - enzywizard-mut-clean=1.0.4
+  - enzywizard-mut-integrate=1.0.4
+  - enzywizard-pocket=1.0.3
+  - enzywizard-substrate=1.0.4
